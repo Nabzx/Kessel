@@ -1,0 +1,1 @@
+{"checkpoint_sha256":"63e73655fe4af4674b1fccaa19ec3709fcaa78fe9f8614237d784644b62db0fd","chosen":null,"rule":"repaired if validation gates and learned value pass, otherwise passing prior, otherwise neither","threshold":0.44265692668838097,"validation_dataset_sha256":"022a6496b61b626865b0ef26c01a3f77d139d3a45f1d58a6bcd0a91d0ff7e95f"}
