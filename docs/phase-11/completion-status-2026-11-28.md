@@ -1,5 +1,10 @@
 # Controller, forecast and review preparation status
 
+The later [temporal sensor repair](sensor-temporal-repair.md) improves geometry
+and load forecasts while preserving motion weights. Its disjoint historical
+evaluation still fails complete qualification on impaired range, rubble and
+blocked-path coverage; no runtime or visual acceptance changes.
+
 The [29 November sensor repair](sensor-repair.md) improves prediction on disjoint
 historical recordings but retains failed complete family qualification. Its
 weights, common-row comparison, consumed-data diagnosis and remaining geometric/

@@ -1,5 +1,10 @@
 # Causal sensor forecast repair
 
+The later [temporal sensor repair](sensor-temporal-repair.md) uses these consumed
+recordings as development data and improves local geometry/load prediction on
+another disjoint historical cohort. Its full qualification still fails. This
+earlier study and its original failed selection remain intact.
+
 The sensor-only repair improves prediction on disjoint historical recordings,
 but **does not pass complete family qualification**. Its frozen validation
 selection is neither model nor prior, so no runtime predictor is replaced and
