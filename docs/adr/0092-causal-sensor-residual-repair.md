@@ -17,6 +17,9 @@ training, validation and evaluation are now explicitly consumed training. Preser
 their hashes and concatenate their verified causal arrays/episode identities.
 The fixed new validation and evaluation recordings are the thirteen working-policy
 episodes each at bases 19022 and 19023 in `structured-dynamics-evidence/`.
+The source container is `trajectories.zip`. A preflight filename lookup failed
+before source-capsule creation, training or held-out sensor access; the correction
+changes no cohort, observation, model setting or gate.
 Select them from report metadata and pin all trace hashes before reading sensor
 values. These complete historical recordings were not used by the previous sensor
 study. They are not globally fresh physics, new random generator samples or field

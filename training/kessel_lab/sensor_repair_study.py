@@ -42,13 +42,13 @@ def selection_metadata():
 
 def convert(split,cases,archive,seen_ids,training_bases,budget):
     collected = []; records = []
-    with zipfile.ZipFile(RECORDS/"traces.zip") as source:
+    with zipfile.ZipFile(RECORDS/"trajectories.zip") as source:
         for case in cases:
             budget.check(); raw = source.read(case["trace"])
             if sha(raw) != case["sha256"]: raise ValueError("recorded held-out trace changed")
             episode = json.loads(gzip.decompress(raw))
             if episode["scenario"]["seed"] in training_bases: raise ValueError("training base in holdout")
-            converted = from_episode(episode,archive=str((RECORDS/"traces.zip").relative_to(ROOT)),member=case["trace"],source_sha256=sha(raw))
+            converted = from_episode(episode,archive=str((RECORDS/"trajectories.zip").relative_to(ROOT)),member=case["trace"],source_sha256=sha(raw))
             header,rows,stats = parse(converted)
             if header["recording_id"] in seen_ids: raise ValueError("recording identity overlap")
             seen_ids.add(header["recording_id"]); collected.append((header,rows))
@@ -106,7 +106,7 @@ def execute():
     configure_cpu(7,threads=1); budget = Budget(240,updates=4500,physical_queries=0,policy_queries=0)
     cases = selection_metadata()
     paths = ["training/kessel_lab/"+n+".py" for n in ("sensor_repair_model","sensor_repair_study","sensor_model","sensor_records","sensor_study","observations","range_supervisor")]
-    input_paths = [OLD/n for n in ("train.npz","validation.npz","evaluation.npz","report.json","sensor.pt")]+[RECORDS/n for n in ("report.json","traces.zip")]
+    input_paths = [OLD/n for n in ("train.npz","validation.npz","evaluation.npz","report.json","sensor.pt")]+[RECORDS/n for n in ("report.json","trajectories.zip")]
     plan = begin(D,"docs/adr/0092-causal-sensor-residual-repair.md",paths,{"kind":"causal-sensor-residual-repair-v1",
         "inputs":{str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in input_paths},"held_out_recordings":cases,"historical_recordings_not_globally_fresh":True,"field_recordings":False})
     r = {"plan":plan,"complete":False,"errors":[],"budget_stop":None,"recordings":[],"datasets":{},"runtime_admitted":False,"privileged_inputs":False,"methods":{}}
