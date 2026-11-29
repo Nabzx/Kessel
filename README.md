@@ -248,3 +248,8 @@ explicit inspection toggle and checks its control wrapper separately.
 [Causal sensor repair](docs/phase-11/sensor-repair.md) improves common-row
 recorded prediction errors but retains failed range-impaired, rubble and steep
 family qualification. The old live predictor remains unchanged.
+
+[Temporal sensor repair](docs/phase-11/sensor-temporal-repair.md) reduces raw
+held-out high errors from 13.28% to 6.10% and preserves motion weights. Impaired
+range, rubble and insufficient blocked-path recording coverage still prevent
+qualification; all live runtimes remain unchanged.

@@ -39,6 +39,14 @@ and no live predictor changes. Local height on moving rough terrain and load/
 height under impaired range remain unresolved. These are recording-only results,
 not globally fresh physics or field evidence.
 
+The subsequent temporal follow-up (ADRs 0093–0095) freezes motion and adds
+six-sample calibrated geometry with learned height/load corrections and reserved
+confidence fitting. On different historical recording bases 19012/19013, raw
+high errors fall from 13.28% to 6.10% and height MAE falls by 51.72% on identical
+evaluation rows. Impaired range, rubble and insufficient blocked-path coverage
+keep qualification failed. Missing terminal sensor snapshots are explicitly
+omitted without reconstructing observations. No live model changes.
+
 Phase 10 replaces the Phase 9 presentation with a centred Earth opener,
 themed environment carousel, prepared Rwanda arrival and substantial
 roof-off mine cutaway. Four trucks and a licensed excavator illustrate the

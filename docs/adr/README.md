@@ -184,3 +184,9 @@ equivalence before the optional local wrapper may serve.
 [Sensor failure diagnosis](0091-sensor-repair-diagnosis.md) and
 [causal residual repair](0092-causal-sensor-residual-repair.md) preserve consumed
 development data, disjoint recorded holdouts and the unchanged failed family gate.
+
+[Temporal diagnosis](0093-temporal-sensor-diagnosis.md),
+[temporal residual repair](0094-temporal-height-and-load-repair.md) and
+[recording-tail completion](0095-temporal-recording-tail-completion.md) keep
+causal geometry, reserved confidence fitting, missing tails and failed
+qualification separately verifiable.
