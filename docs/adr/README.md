@@ -180,3 +180,7 @@ relaxing packet validation or changing prediction gates.
 [Experimental sensor live inspection](0090-experimental-sensor-live-inspection.md)
 keeps failed model qualification visible while requiring complete unchanged-control
 equivalence before the optional local wrapper may serve.
+
+[Sensor failure diagnosis](0091-sensor-repair-diagnosis.md) and
+[causal residual repair](0092-causal-sensor-residual-repair.md) preserve consumed
+development data, disjoint recorded holdouts and the unchanged failed family gate.

@@ -244,3 +244,7 @@ retain a failed fresh prediction gate and complete numeric lineage. These
 predictors remain separate from qualified control and field validation.
 The optional sensor live inspection keeps the failed predictor hidden until an
 explicit inspection toggle and checks its control wrapper separately.
+
+[Causal sensor repair](docs/phase-11/sensor-repair.md) improves common-row
+recorded prediction errors but retains failed range-impaired, rubble and steep
+family qualification. The old live predictor remains unchanged.

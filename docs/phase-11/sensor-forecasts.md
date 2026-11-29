@@ -1,5 +1,11 @@
 # Recorded sensor-only forecasts
 
+The later [causal residual repair](sensor-repair.md) reuses these consumed
+recordings as training development data and evaluates disjoint historical
+recordings. It improves common-row prediction but still fails complete family
+qualification. This original study, its failed result and live inspector remain
+unchanged.
+
 The strict numeric recording importer and observation-only forecasting experiment
 are implemented. The [completed study](sensor-forecast-v2-evidence/report.json)
 does **not** qualify the predictor. Validation selected an uncertainty threshold
