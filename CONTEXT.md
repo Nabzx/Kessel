@@ -30,6 +30,15 @@ experimental and hidden by default. No actual machine recording was supplied.
 These results do not change the main walkthrough's authored source or visual
 acceptance.
 
+The 29 November sensor follow-up (ADRs 0091/0092) trains residual corrections over
+an explicit conventional causal prior using the 196 consumed synthetic recordings.
+On disjoint historical recording bases 19022/19023, common-row high errors fall
+from 11.49% for the old MLP to 7.88% for the repair, with better speed prediction.
+Validation still fails complete family qualification, so neither model is selected
+and no live predictor changes. Local height on moving rough terrain and load/
+height under impaired range remain unresolved. These are recording-only results,
+not globally fresh physics or field evidence.
+
 Phase 10 replaces the Phase 9 presentation with a centred Earth opener,
 themed environment carousel, prepared Rwanda arrival and substantial
 roof-off mine cutaway. Four trucks and a licensed excavator illustrate the

@@ -1,3 +1,4 @@
+import json
 import unittest
 from unittest.mock import patch
 
@@ -5,6 +6,9 @@ import numpy as np
 
 from kessel_lab.sensor_model import observations
 from kessel_lab.sensor_repair_model import SensorRepair, causal_prior, prior_predict
+from kessel_lab.sensor_repair_model import load
+from kessel_lab.runtime import ROOT
+from kessel_training.policy import configure_cpu
 
 
 def samples():
@@ -15,6 +19,22 @@ def samples():
 
 
 class SensorRepairTests(unittest.TestCase):
+    def test_saved_weights_replay_both_recorded_holdouts_without_a_simulator(self):
+        configure_cpu(7,threads=1)
+        directory = ROOT/"docs/phase-11/sensor-repair-evidence"; model,meta = load(directory/"sensor.pt")
+        self.assertEqual(meta,json.loads((directory/"training.json").read_text()))
+        self.assertEqual(meta["updates"],4500)
+        for split in ("validation","evaluation"):
+            with np.load(directory/f"{split}.npz",allow_pickle=False) as data, np.load(directory/f"{split}-repaired.npz",allow_pickle=False) as saved:
+                ids = np.unique(np.linspace(0,len(data["action"])-1,256).astype(int))
+                with patch("kessel_training.environment.LoaderEnv.step",side_effect=AssertionError("physics oracle")), patch("kessel_training.wm_state.pack",side_effect=AssertionError("state oracle")):
+                    prediction = model.predict(observations(data["observation"][ids]),data["action"][ids],
+                        observations(data["previous_observation"][ids]),data["previous_action"][ids],data["history_present"][ids])
+                for key in ("observation","disagreement","input_usable"):
+                    np.testing.assert_allclose(prediction[key],saved[key][ids],rtol=1e-5,atol=1e-5)
+        selection = json.loads((directory/"selection.json").read_text())
+        self.assertIsNone(selection["chosen"])
+
     def test_conventional_prior_uses_only_available_past_motion_and_load(self):
         current,previous = samples(); predicted = causal_prior(current,previous,[True,False])
         np.testing.assert_allclose(predicted[:,0],[.03,.03])

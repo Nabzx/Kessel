@@ -1,5 +1,11 @@
 # Controller, forecast and review preparation status
 
+The [29 November sensor repair](sensor-repair.md) improves prediction on disjoint
+historical recordings but retains failed complete family qualification. Its
+weights, common-row comparison, consumed-data diagnosis and remaining geometric/
+range failures are independently verified. No live predictor or visual acceptance
+changes.
+
 ## Latest follow-up
 
 The qualified controller/guards and causal hybrid shadows are integrated in the
