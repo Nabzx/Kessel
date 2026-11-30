@@ -253,3 +253,7 @@ family qualification. The old live predictor remains unchanged.
 held-out high errors from 13.28% to 6.10% and preserves motion weights. Impaired
 range, rubble and insufficient blocked-path recording coverage still prevent
 qualification; all live runtimes remain unchanged.
+
+[Recording coverage and height comparison](docs/phase-11/sensor-recorded-qualification.md)
+resolves the short blocked-path evidence and selects geometric heights without
+retraining. Its first held-out gate still fails impaired-range speed prediction.
