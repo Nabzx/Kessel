@@ -261,3 +261,8 @@ retraining. Its first held-out gate still fails impaired-range speed prediction.
 [Targeted speed follow-up](docs/phase-11/sensor-speed-repair.md) completes the
 separate final recorded evaluation. Blocked-path coverage is resolved, but
 impaired range and rubble still fail qualification. No live model is admitted.
+
+[Fresh synthetic recordings](docs/phase-11/sensor-fresh-recordings.md) add 26
+current-controller rollouts within the approved resource caps. The frozen
+prospective check passes, but final impaired-range errors are 10.53% against
+the unchanged 10% limit. The failed result is retained; live admission stays closed.
