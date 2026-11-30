@@ -198,3 +198,10 @@ query and preserves the remaining impaired-range counterexample.
 [Targeted speed correction](0097-targeted-speed-repair-and-final-recordings.md)
 changes one output only and evaluates separate historical recordings, retaining
 the final failed family checks and runtime boundary.
+
+[Bounded fresh recordings](0098-bounded-fresh-sensor-recordings.md) freezes the
+current-controller cohort, resource caps and unchanged prospective sensor gates.
+[Metadata comparison erratum](0099-reserved-metadata-comparison-erratum.md)
+retains a zero-query failure and compares scenario metadata through canonical JSON.
+[Zero-query declarations](0100-zero-query-reservation-declarations.md) pins
+historical reservation receipts and preserves cumulative acquisition limits.

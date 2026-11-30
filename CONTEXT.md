@@ -357,3 +357,10 @@ The privileged initial certificate is not a controller input or field perception
 The frozen hybrid passes its fresh forecast gate on 26,325 transitions. Original
 delivery failures remain separate from the maintainer-accepted initial stop/hold
 outcome. Field/runtime admission and visual review remain separate. See docs/phase-11/harvest-qualification.md.
+
+ADRs 0098–0100 add 26 fresh recorded synthetic sensor rollouts under the frozen
+current controller and initial feasible envelope. The unchanged sensor forecast
+passes its prospective check but fails final impaired-range qualification
+(12/114 accepted predictions have high errors, 10.53% against a 10% limit).
+Older-controller failures remain failed; no sensor predictor gains live admission.
+See docs/phase-11/sensor-fresh-recordings.md.
