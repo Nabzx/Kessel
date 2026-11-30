@@ -1,5 +1,10 @@
 # Controller, forecast and review preparation status
 
+The [30 November recorded qualification](sensor-speed-repair.md) completes all
+four requested existing-recording stages. Unique blocked-path coverage is
+resolved; two separate held-out evaluations retain impaired-range failures,
+with rubble also failing the final speed follow-up. No live model is admitted.
+
 The later [temporal sensor repair](sensor-temporal-repair.md) improves geometry
 and load forecasts while preserving motion weights. Its disjoint historical
 evaluation still fails complete qualification on impaired range, rubble and

@@ -1,5 +1,9 @@
 # Recorded sensor qualification
 
+The [targeted speed follow-up](sensor-speed-repair.md) completes the later
+separate held-out evaluation. Coverage is resolved; impaired range and rubble
+remain failed, with no runtime admission. This first comparison stays unchanged.
+
 The recording coverage audit is complete. The fixed height comparison selects
 temporal geometric heights with the existing learned load/motion weights, but
 its first held-out qualification still fails impaired range. The failed result

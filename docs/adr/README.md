@@ -194,3 +194,7 @@ qualification separately verifiable.
 [Recording coverage and height comparison](0096-recording-coverage-and-height-comparison.md)
 audits disjoint source identities/unique blocked-path coverage before any model
 query and preserves the remaining impaired-range counterexample.
+
+[Targeted speed correction](0097-targeted-speed-repair-and-final-recordings.md)
+changes one output only and evaluates separate historical recordings, retaining
+the final failed family checks and runtime boundary.
