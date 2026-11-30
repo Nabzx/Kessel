@@ -257,3 +257,7 @@ qualification; all live runtimes remain unchanged.
 [Recording coverage and height comparison](docs/phase-11/sensor-recorded-qualification.md)
 resolves the short blocked-path evidence and selects geometric heights without
 retraining. Its first held-out gate still fails impaired-range speed prediction.
+
+[Targeted speed follow-up](docs/phase-11/sensor-speed-repair.md) completes the
+separate final recorded evaluation. Blocked-path coverage is resolved, but
+impaired range and rubble still fail qualification. No live model is admitted.

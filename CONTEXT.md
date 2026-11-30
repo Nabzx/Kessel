@@ -47,6 +47,14 @@ evaluation rows. Impaired range, rubble and insufficient blocked-path coverage
 keep qualification failed. Missing terminal sensor snapshots are explicitly
 omitted without reconstructing observations. No live model changes.
 
+The 30 November recorded qualification stages (ADRs 0096/0097) resolve blocked-path
+coverage with unique rows on independent bases and select geometric heights.
+A subsequent speed-only blend is evaluated on another fifteen untouched
+historical recordings. Its aggregate accepted high-error rate is 5.42%, but
+impaired range (23.06%) and rubble (10.35%) fail the unchanged family limits.
+All four recorded-data stages are complete; no passing receipt or live admission
+is claimed. Averages remain separate from per-family acceptance.
+
 Phase 10 replaces the Phase 9 presentation with a centred Earth opener,
 themed environment carousel, prepared Rwanda arrival and substantial
 roof-off mine cutaway. Four trucks and a licensed excavator illustrate the
