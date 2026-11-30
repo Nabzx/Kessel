@@ -64,14 +64,15 @@ class Audit:
         except Exception as e: self.errors.append(dict(location=location, error=type(e).__name__+': '+str(e)))
 
 
-def audit(reservation, identities, budget, output, declaration_sha):
+def audit(reservation, identities, budget, output, allowed_declarations):
     scanner = Audit(reservation, identities, budget)
     listing = subprocess.check_output(['git','rev-list','--objects','--all','--','data','docs/phase-11','training'], cwd=ROOT, text=True)
     proc = subprocess.Popen(['git','cat-file','--batch'], cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
     declarations = []
     def scan(raw, name, location):
-        if sha(raw) == declaration_sha:
-            declarations.append(location); return
+        digest = sha(raw)
+        if digest in allowed_declarations:
+            declarations.append(dict(location=location,sha256=digest,reason=allowed_declarations[digest])); return
         scanner.attempt(raw, name, location)
     try:
         for line in listing.splitlines():
@@ -99,6 +100,6 @@ def audit(reservation, identities, budget, output, declaration_sha):
         proc.stdin.close(); proc.stdout.close(); proc.wait(timeout=3)
     return dict(verified=not scanner.hits and not scanner.errors, inventory=scanner.inventory,
         reused_raw_blobs=scanner.reused, hits=scanner.hits, errors=scanner.errors,
-        declaration_locations=declarations, declaration_sha256=declaration_sha,
+        declaration_locations=declarations, allowed_declarations=allowed_declarations,
         history_listing_sha256=sha(listing.encode()), new_policy_queries=0, new_transition_queries=0,
         scope='immutable original audit plus every other available Git/current raw blob; not unretained external work')
