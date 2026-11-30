@@ -190,3 +190,7 @@ development data, disjoint recorded holdouts and the unchanged failed family gat
 [recording-tail completion](0095-temporal-recording-tail-completion.md) keep
 causal geometry, reserved confidence fitting, missing tails and failed
 qualification separately verifiable.
+
+[Recording coverage and height comparison](0096-recording-coverage-and-height-comparison.md)
+audits disjoint source identities/unique blocked-path coverage before any model
+query and preserves the remaining impaired-range counterexample.
