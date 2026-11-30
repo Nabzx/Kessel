@@ -1,6 +1,7 @@
 """Replay saved sensor predictions and commands without another physical step."""
 import gzip
 import json
+import math
 import unittest
 from unittest.mock import patch
 import zipfile
@@ -15,10 +16,26 @@ from kessel_lab.sensor_temporal_model import load, history_observations
 from kessel_lab.sensor_temporal_geometry import gather, window_indices
 from kessel_lab.sensor_speed_variant import SpeedVariant
 from kessel_lab.start_progress import StartProgressSupervisor
-from kessel_lab.study_tools import encode
 
 
 class FreshReplayTests(unittest.TestCase):
+    def assert_supervision(self,actual,expected):
+        if isinstance(expected,dict):
+            self.assertEqual(set(actual),set(expected))
+            for key in expected: self.assert_supervision(actual[key],expected[key])
+        elif isinstance(expected,list):
+            self.assertIsInstance(actual,(tuple,list)); self.assertEqual(len(actual),len(expected))
+            for a,b in zip(actual,expected): self.assert_supervision(a,b)
+        elif isinstance(expected,float):
+            self.assertIsInstance(actual,(float,np.floating))
+            self.assertTrue(math.isfinite(actual) and math.isclose(actual,expected,rel_tol=1e-12,abs_tol=1e-12),(actual,expected))
+        else: self.assertEqual(actual,expected)
+
+    def test_replay_tolerance_keeps_discrete_and_material_changes_visible(self):
+        self.assert_supervision(dict(speed=.7899999999999987,override=False,mode='carry'),dict(speed=.7899999999999986,override=False,mode='carry'))
+        for changed in (dict(speed=.79,override=True,mode='carry'),dict(speed=.79001,override=False,mode='carry'),dict(speed=.79,override=False,mode='hold')):
+            with self.assertRaises(AssertionError): self.assert_supervision(changed,dict(speed=.79,override=False,mode='carry'))
+
     def test_all_saved_predictions_without_state_or_physics(self):
         configure_cpu(7,threads=1); directory = ROOT/'docs/phase-11/sensor-fresh-qualification-evidence'
         model,_ = load(ROOT/'docs/phase-11/sensor-temporal-evidence/sensor.pt',ROOT/'docs/phase-11/sensor-repair-evidence/sensor.pt')
@@ -43,8 +60,8 @@ class FreshReplayTests(unittest.TestCase):
                     for frame in ep['frames'][:-1]:
                         observation = {k:np.asarray([v]) for k,v in frame['observation'].items()}
                         action = actor.act(observation,frame['clearance'])
-                        self.assertEqual(action[0].tolist(),frame['action'])
-                        self.assertEqual(encode(actor.last),encode(frame['supervision'])); decisions += 1
+                        np.testing.assert_allclose(action[0],frame['action'],rtol=0,atol=1e-12)
+                        self.assert_supervision(actor.last,frame['supervision']); decisions += 1
                 self.assertEqual(model.calls,case['neural_queries'])
         self.assertEqual(decisions,report['cost']['counts']['environment'])
 

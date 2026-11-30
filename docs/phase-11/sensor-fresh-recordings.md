@@ -81,6 +81,9 @@ material ledgers, resource totals, fixed selection and unchanged error gates.
 Numerical tests replay every saved forecast and all 6,516 commands/supervisor
 decisions with physical stepping and privileged state access disabled. That
 command replay is separate from physical replay and adds no simulation steps.
+Cross-platform replay permits float roundoff at `1e-12`; supervisor modes,
+override flags, keys, sequence lengths and other discrete values compare exactly.
+The original command bytes and source hashes remain immutable.
 
 Existing runtimes and walkthrough visuals are unchanged. No browser or service
 was started. Human visual review tickets #351/#385 remain open.
