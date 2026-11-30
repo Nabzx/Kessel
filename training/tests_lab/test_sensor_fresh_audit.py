@@ -9,9 +9,14 @@ import numpy as np
 
 from kessel_lab.sensor_fresh_audit import Audit
 from kessel_lab.study_tools import Budget, sha
+from kessel_lab.sensor_fresh_recordings import same_metadata
 
 
 class FreshAuditTests(unittest.TestCase):
+    def test_json_metadata_preserves_values_and_normalises_tuples(self):
+        self.assertTrue(same_metadata(dict(obstacles=()),dict(obstacles=[])))
+        self.assertFalse(same_metadata(dict(obstacles=((1,2),)),dict(obstacles=[[1,3]])))
+
     def scanner(self, baseline=None):
         state = np.arange(102,dtype=float)/113
         fingerprints = {kind+dt:sha(a.astype(dt).tobytes()) for dt in ('<f8','<f4') for kind,a in (('state',state),('pile',state[15:79]))}
