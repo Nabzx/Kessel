@@ -276,3 +276,8 @@ The final failure and all earlier evidence remain preserved.
 finds noisy data covers 6.62% of training pairs. Load-history averaging helps
 steady noisy loads but lags during changes, supporting a targeted stability-aware
 repair. The theoretical sensor-noise floor does not explain away the failed gate.
+
+[Noise-balanced stability repair](docs/phase-11/sensor-noise-repair.md) passes the
+unchanged recorded gate on thirteen untouched current-controller recordings.
+Impaired range has 9/127 accepted high errors (7.09%); every other usable family
+passes. Runtime integration remains separate, and earlier failures are preserved.

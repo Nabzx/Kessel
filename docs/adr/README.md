@@ -214,3 +214,7 @@ under the unchanged family/error gates.
 coverage, received-target errors and theoretical sensor-noise limits.
 [Diagnostic alignment erratum](0103-diagnostic-sensor-alignment-erratum.md)
 retains the zero-query stopped comparison and uses the original sensor adapter.
+
+[Noise-balanced stability repair](0104-noise-balanced-stability-load-repair.md)
+freezes one load-only gate, balanced training strata and an unused final cohort
+under the unchanged recorded qualification rules.
