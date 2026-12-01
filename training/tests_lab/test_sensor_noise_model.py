@@ -9,9 +9,20 @@ from kessel_lab.sensor_noise_model import stability, NoiseMixture, prepare_noise
 from kessel_lab.sensor_temporal_model import load, history_observations
 from kessel_lab.sensor_temporal_geometry import gather, window_indices
 from kessel_lab.sensor_speed_variant import SpeedVariant
+from kessel_lab.sensor_noise_study import sampling
 
 
 class NoiseModelTests(unittest.TestCase):
+    def test_sampler_reads_only_declared_metadata(self):
+        allowed = dict(noise_scale=np.array([0.,1.,1.]),recording_id=np.array([0,1,1]))
+        class MetadataOnly:
+            def __enter__(self): return self
+            def __exit__(self,*args): return False
+            def __getitem__(self,key): return allowed[key]
+        with patch('kessel_lab.sensor_noise_study.np.load',return_value=MetadataOnly()):
+            scales,noisy = sampling(dict(recording_id=allowed['recording_id']))
+        np.testing.assert_array_equal(scales,allowed['noise_scale']); np.testing.assert_array_equal(noisy,[False,True,True])
+
     def test_stability_is_causal_and_handles_one_sample(self):
         h = np.zeros((2,6,65)); h[0,:,8] = [50,40,30,20,10,0]; h[1,:,8] = [25,999,999,999,999,999]
         present = np.array([[1]*6,[1,0,0,0,0,0]],dtype=bool); s = stability(h,present)
