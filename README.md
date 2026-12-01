@@ -266,3 +266,8 @@ impaired range and rubble still fail qualification. No live model is admitted.
 current-controller rollouts within the approved resource caps. The frozen
 prospective check passes, but final impaired-range errors are 10.53% against
 the unchanged 10% limit. The failed result is retained; live admission stays closed.
+
+[Load-only repair](docs/phase-11/sensor-load-repair.md) fits a bounded learned
+mixture and evaluates thirteen further untouched recordings. Load MAE improves
+slightly on identical accepted pairs, but impaired range still fails at 12.30%.
+The final failure and all earlier evidence remain preserved.
