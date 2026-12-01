@@ -364,3 +364,9 @@ passes its prospective check but fails final impaired-range qualification
 (12/114 accepted predictions have high errors, 10.53% against a 10% limit).
 Older-controller failures remain failed; no sensor predictor gains live admission.
 See docs/phase-11/sensor-fresh-recordings.md.
+
+ADR-0101 fits a load-only learned mixture on the original training partition,
+then evaluates thirteen further untouched current-controller recordings.
+The final impaired-range gate remains failed at 15/122 accepted high errors
+(12.30% against 10%). Other model outputs and empirical scores remain frozen;
+no sensor predictor gains live admission. See docs/phase-11/sensor-load-repair.md.

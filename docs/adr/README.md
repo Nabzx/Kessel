@@ -205,3 +205,7 @@ current-controller cohort, resource caps and unchanged prospective sensor gates.
 retains a zero-query failure and compares scenario metadata through canonical JSON.
 [Zero-query declarations](0100-zero-query-reservation-declarations.md) pins
 historical reservation receipts and preserves cumulative acquisition limits.
+
+[Load-only mixture repair](0101-bounded-load-mixture-repair.md) bounds one fixed
+training-only load change, reused calibration and thirteen unused final rollouts
+under the unchanged family/error gates.
