@@ -370,3 +370,9 @@ then evaluates thirteen further untouched current-controller recordings.
 The final impaired-range gate remains failed at 15/122 accepted high errors
 (12.30% against 10%). Other model outputs and empirical scores remain frozen;
 no sensor predictor gains live admission. See docs/phase-11/sensor-load-repair.md.
+
+ADRs 0102–0103 audit consumed noisy-load coverage and diagnostic physical phases.
+Noisy readings cover 6.62% of training pairs. History averaging helps steady noisy
+loads but lags during changes. The clipped-normal oracle tail bound is separate
+from observed qualification and never relaxes the existing gates. Privileged
+physical labels remain diagnostic-only. See docs/phase-11/sensor-noise-diagnosis.md.

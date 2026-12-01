@@ -209,3 +209,8 @@ historical reservation receipts and preserves cumulative acquisition limits.
 [Load-only mixture repair](0101-bounded-load-mixture-repair.md) bounds one fixed
 training-only load change, reused calibration and thirteen unused final rollouts
 under the unchanged family/error gates.
+
+[Noisy-load diagnosis](0102-noisy-load-diagnosis-and-coverage.md) separates phase
+coverage, received-target errors and theoretical sensor-noise limits.
+[Diagnostic alignment erratum](0103-diagnostic-sensor-alignment-erratum.md)
+retains the zero-query stopped comparison and uses the original sensor adapter.

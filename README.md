@@ -271,3 +271,8 @@ the unchanged 10% limit. The failed result is retained; live admission stays clo
 mixture and evaluates thirteen further untouched recordings. Load MAE improves
 slightly on identical accepted pairs, but impaired range still fails at 12.30%.
 The final failure and all earlier evidence remain preserved.
+
+[Noise diagnosis and coverage audit](docs/phase-11/sensor-noise-diagnosis.md)
+finds noisy data covers 6.62% of training pairs. Load-history averaging helps
+steady noisy loads but lags during changes, supporting a targeted stability-aware
+repair. The theoretical sensor-noise floor does not explain away the failed gate.
