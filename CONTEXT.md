@@ -376,3 +376,10 @@ Noisy readings cover 6.62% of training pairs. History averaging helps steady noi
 loads but lags during changes. The clipped-normal oracle tail bound is separate
 from observed qualification and never relaxes the existing gates. Privileged
 physical labels remain diagnostic-only. See docs/phase-11/sensor-noise-diagnosis.md.
+
+ADR-0104 fits a noise-balanced load-only stability gate on the original training
+partition. All twelve usable families pass its untouched recorded synthetic
+qualification, including impaired range at 9/127 accepted high errors (7.09%).
+Missing range remains unsupported; every earlier failure stays failed. This
+finite current-controller feasible-envelope pass does not admit a runtime or
+field system. See docs/phase-11/sensor-noise-repair.md.
