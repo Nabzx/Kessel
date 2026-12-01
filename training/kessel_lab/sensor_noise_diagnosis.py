@@ -12,10 +12,19 @@ from .runtime import ROOT
 from .sensor_temporal_study import training_data
 from .sensor_load_study import D as MIXTURE
 from .sensor_load_evaluation import D as FINAL
+from .sensor_records import packet, flat
+from .observations import adapt
 from .study_tools import Budget, begin, seal, sha
 
 D = ROOT/'docs/phase-11/sensor-noise-diagnosis-evidence'
 METHODS = ('mixture','frozen','current','mean','trend')
+ABORTED = ROOT/'docs/phase-11/sensor-noise-diagnosis-aborted'
+
+
+def canonical(observation,header):
+    raw = packet(observation,0,header)
+    result,_ = adapt(raw,clock=header['clock'],calibration=header['calibration'],use_time_s=observation['proprio'][13])
+    return flat(result)
 
 
 def cdf(value): return .5*math.erfc(-value/math.sqrt(2))
@@ -61,7 +70,7 @@ def physical_labels(data,meta,lookup,budget):
             scene = episode['scenario']['scene']; scale = scene['sensor_noise']; offset = scene['load_bias_fraction']
             for i in range(e['start'],e['stop']):
                 current = by_time[float(data['observation'][i,13])]; following = by_time[float(data['next_observation'][i,13])]
-                if current['observation']['proprio'] != data['observation'][i,:15].tolist() or following['observation']['proprio'] != data['next_observation'][i,:15].tolist() or current['action'] != data['action'][i].tolist():
+                if not np.array_equal(canonical(current['observation'],h),data['observation'][i]) or not np.array_equal(canonical(following['observation'],h),data['next_observation'][i]) or current['action'] != data['action'][i].tolist():
                     raise ValueError('recorded sensor/action pair differs from physical source')
                 if len(current['state']) != 102 or len(following['state']) != 102: raise ValueError('physical diagnostic schema differs')
                 physical[i] = current['state'][7],following['state'][7]; noise[i] = scale; bias[i] = offset
@@ -109,11 +118,14 @@ def describe(a,meta):
 
 
 def execute():
-    configure_cpu(7,threads=1); budget = Budget(90,updates=0,physical_queries=0,policy_queries=0,model_queries=0)
-    names = ['training/kessel_lab/sensor_noise_diagnosis.py','training/kessel_lab/sensor_temporal_study.py','training/kessel_training/environment.py']
+    configure_cpu(7,threads=1); budget = Budget(88,updates=0,physical_queries=0,policy_queries=0,model_queries=0)
+    failed = json.loads((ABORTED/'report.json').read_bytes())
+    if failed['complete'] or any(failed['cost']['counts'].values()) or failed['cost']['wall_s']>=1: raise ValueError('zero-query first attempt within one second required')
+    names = ['training/kessel_lab/sensor_noise_diagnosis.py','training/kessel_lab/sensor_temporal_study.py','training/kessel_training/environment.py','training/kessel_lab/sensor_records.py','training/kessel_lab/observations.py','docs/adr/0102-noisy-load-diagnosis-and-coverage.md']
     inputs = [MIXTURE/'report.json',MIXTURE/'train-loads.npz',FINAL/'report.json',FINAL/'evaluation.npz',FINAL/'evaluation-mixture.npz']
     inputs += [ROOT/'docs/phase-11'/d/'report.json' for d in ('sensor-forecast-v2-evidence','sensor-repair-evidence')]
-    plan = begin(D,'docs/adr/0102-noisy-load-diagnosis-and-coverage.md',names,dict(kind='consumed-load-noise-diagnosis-v1',inputs={str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in inputs},
+    plan = begin(D,'docs/adr/0103-diagnostic-sensor-alignment-erratum.md',names,dict(kind='consumed-load-noise-diagnosis-v1',inputs={str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in inputs},
+        preceding_wall_s=failed['cost']['wall_s'],aborted_report_sha256=sha((ABORTED/'report.json').read_bytes()),
         methods=METHODS,privileged_diagnostic_labels=True,inference_or_training_uses_privileged_labels=False,field_recordings=False,artifact_cap_bytes=16*1024**2))
     r = dict(plan=plan,complete=False,errors=[],budget_stop=None,splits={},runtime_admitted=False)
     try:
