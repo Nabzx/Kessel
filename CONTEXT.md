@@ -383,3 +383,14 @@ qualification, including impaired range at 9/127 accepted high errors (7.09%).
 Missing range remains unsupported; every earlier failure stays failed. This
 finite current-controller feasible-envelope pass does not admit a runtime or
 field system. See docs/phase-11/sensor-noise-repair.md.
+
+ADR-0105 adds a separate current-source admitted sensor runtime and inspection
+view. Forty complete runs across twenty consumed cases, with forecasts off/on,
+match frozen control, raw sensors, physical trajectories and outcomes exactly.
+All 3,025 complete usable offline pairs match causal streaming. Forecasts use
+only observed numeric channels and applied action history; acceptance precedes
+the next received observation. Short terminal intervals withhold error claims.
+The optional 8098 service requires both model and runtime receipts before binding;
+verification starts no service or browser. Forecasts never influence actions,
+recorded scope stays finite and #351/#385 remain open. See
+docs/phase-11/qualified-sensor-runtime.md.
