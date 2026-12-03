@@ -281,3 +281,7 @@ repair. The theoretical sensor-noise floor does not explain away the failed gate
 unchanged recorded gate on thirteen untouched current-controller recordings.
 Impaired range has 9/127 accepted high errors (7.09%); every other usable family
 passes. Runtime integration remains separate, and earlier failures are preserved.
+
+[Qualified sensor integration](docs/phase-11/qualified-sensor-runtime.md) adds
+receipt-bound observed-history streaming. Complete runtime equivalence and the
+isolated viewer remain required before a service can be admitted.
