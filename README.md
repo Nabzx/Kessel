@@ -283,5 +283,8 @@ Impaired range has 9/127 accepted high errors (7.09%); every other usable family
 passes. Runtime integration remains separate, and earlier failures are preserved.
 
 [Qualified sensor integration](docs/phase-11/qualified-sensor-runtime.md) adds
-receipt-bound observed-history streaming. Complete runtime equivalence and the
-isolated viewer remain required before a service can be admitted.
+receipt-bound observed-history streaming and a separate local inspection view.
+Forty complete forecast-off/on runs preserve saved control exactly, with 3,025
+offline forecast pairs matching the streaming adapter. The view shows received
+errors, forecast refusals and copied trace exports. Admission is limited to the
+recorded synthetic scope; field and human visual acceptance remain separate.
