@@ -12,7 +12,7 @@ from kessel_lab.qualified_sensor_runtime import Session,QualifiedSensorRun,Handl
 
 class QualifiedSensorRuntimeTests(unittest.TestCase):
     @classmethod
-    def setUpClass(cls): cls.session = Session(verification=True)
+    def setUpClass(cls): cls.session = Session()
 
     def reset(self,**selection):
         return self.session.reset({'family':'nominal','seed':19020,'source':'learned_linear',**selection})
@@ -55,6 +55,7 @@ class QualifiedSensorRuntimeTests(unittest.TestCase):
     def test_exports_are_isolated_and_include_received_targets_and_scope(self):
         s = self.session; self.reset(); s.step({'run_id':s.run_id,'after':0}); trace = s.export_trace()
         self.assertEqual(trace['export_kind'],'executed_qualified_sensor_shadow_trace'); self.assertFalse(trace['forecast_influences_action'])
+        self.assertFalse(trace['in_process_verification_only']); self.assertTrue(trace['sensor_runtime_receipt_sha256'])
         self.assertEqual(trace['frames'][0]['next_observation'],trace['frames'][-1]['observation']); self.assertIn('forecast_model_checkpoints',trace)
         trace['frames'][0]['action'][0] = 42; trace['frames'][-1]['last_action'][0] = 43; trace['initial_admission']['supported'] = False
         trace['frames'][0]['forecast']['observation']['proprio'][0] = 999
