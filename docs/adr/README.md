@@ -226,3 +226,7 @@ receipt-bound serving and a separate local inspection view.
 [Offline sensor trace review](0106-offline-qualified-sensor-trace-review.md)
 defines bounded read-only export checks and separates exact saved-member lineage
 from internally consistent, unauthenticated later exports.
+
+[Recorded sensor playback](0107-recorded-qualified-sensor-playback.md) defines a
+separate static viewer of all forty verified traces with exact-frame playback,
+hash-checked loading and original-byte downloads.
