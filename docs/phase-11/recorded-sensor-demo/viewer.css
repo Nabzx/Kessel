@@ -1,0 +1,8 @@
+@import url('../qualified-sensor-demo/viewer.css');
+.settings .recording-setting{grid-column:1/-1}
+.recorded-timeline{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;font-size:13px;color:var(--muted);margin-top:12px}
+.recorded-timeline input{min-width:0;width:100%;accent-color:var(--ore)}
+.pace-setting{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.pace-setting select{padding:5px;color:var(--ink);background:var(--ground);border:1px solid var(--rule);font:inherit}
+.pace-setting select:focus-visible{outline:2px solid var(--ore);outline-offset:4px}
+@media(max-width:700px){.recorded-timeline{grid-template-columns:1fr;gap:4px}.playback{flex-wrap:wrap}}
