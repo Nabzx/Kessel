@@ -222,3 +222,7 @@ under the unchanged recorded qualification rules.
 [Qualified sensor integration](0105-qualified-sensor-runtime-and-inspection.md)
 defines bounded observed-history streaming, unchanged-control equivalence,
 receipt-bound serving and a separate local inspection view.
+
+[Offline sensor trace review](0106-offline-qualified-sensor-trace-review.md)
+defines bounded read-only export checks and separates exact saved-member lineage
+from internally consistent, unauthenticated later exports.
