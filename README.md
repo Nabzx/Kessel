@@ -29,6 +29,10 @@ scenarios using imitation-trained controls and disclosed rule-based phase memory
 The [study report](docs/phase-11/phase-memory-study.md) retains the 54/96 memoryless
 comparator and all data costs. Playback is finite recorded evidence.
 
+For the current sensor model, open [recorded sensor playback](docs/phase-11/recorded-sensor-demo/index.html).
+It offers all forty verified traces, measured errors, pause/scrub controls and
+original recording downloads. It needs only the static server and runs no model.
+
 ## Interactive synthetic simulation
 
 The [local interactive route](docs/phase-11/live-demo/README.md) runs new physics
@@ -293,3 +297,8 @@ recorded synthetic scope; field and human visual acceptance remain separate.
 checks downloaded exports without a simulator, separates exact saved lineage from
 unauthenticated receipt references, and preserves incomplete runs and measured
 misses. Its audit rechecks all forty saved regression traces without new inference.
+
+[Recorded sensor playback](docs/phase-11/recorded-sensor-playback.md) provides a
+separate static loader view of those forty verified traces, with paired forecast
+toggles, pause/scrub/pace and original-byte downloads. It plays recorded states,
+commands, forecasts and received errors without running the Python simulator.

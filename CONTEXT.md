@@ -403,3 +403,12 @@ delivery and recomputes received errors without inference or physical replay.
 Its forty-trace derived audit preserves all 118 accepted complete high-error
 comparisons and eight shortened comparisons. See
 docs/phase-11/qualified-sensor-trace-review.md.
+
+ADR-0107 adds a separate static viewer of all forty verified sensor-runtime
+recordings. Playback uses exact saved states and the previous decision's issued
+forecast/command, with permanent recorded-synthetic labels and no live inference.
+All twenty cases retain both forecast toggles. Hash-checked bounded loading,
+pause/seek/pace, stale-response protection and original-byte downloads preserve
+measured misses and separate stop/hold outcomes. Packaging adds no physical or
+model queries. Human visuals and publication remain open. See
+docs/phase-11/recorded-sensor-playback.md.
