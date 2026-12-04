@@ -288,3 +288,8 @@ Forty complete forecast-off/on runs preserve saved control exactly, with 3,025
 offline forecast pairs matching the streaming adapter. The view shows received
 errors, forecast refusals and copied trace exports. Admission is limited to the
 recorded synthetic scope; field and human visual acceptance remain separate.
+
+[Offline sensor trace review](docs/phase-11/qualified-sensor-trace-review.md)
+checks downloaded exports without a simulator, separates exact saved lineage from
+unauthenticated receipt references, and preserves incomplete runs and measured
+misses. Its audit rechecks all forty saved regression traces without new inference.

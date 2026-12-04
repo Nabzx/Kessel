@@ -1,0 +1,4348 @@
+{
+  "archive_sha256": "28028eeb1b57cd71bd6ef20cc63abd1fd48f218d39ddf94c53943788cf39d067",
+  "browsers_started": 0,
+  "cases": 40,
+  "kind": "qualified_sensor_saved_trace_audit_v1",
+  "model_inference_calls": 0,
+  "new_physical_decisions": 0,
+  "reviewer_sha256": "1488e360c8568d70461a0e9d2759bfbc8e9cac353cc07b3d43e62421c8854b79",
+  "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+  "sockets_bound": 0,
+  "source_kind": "recorded_synthetic",
+  "totals": {
+    "accepted": 2866,
+    "accepted_measured": 2859,
+    "accepted_measured_high_error": 118,
+    "available": 3033,
+    "decisions": 8762,
+    "measured": 3025,
+    "measured_high_error": 156,
+    "partial_withheld": 8
+  },
+  "traces": [
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "nominal",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 246,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": false,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "e4a0757e1ad2030be9b053e4642c55ffee1cbf71fc78cb9dee78c37abd89f083",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2001.1545017851486,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 246
+      },
+      "refusals": {
+        "disabled": 246
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "00-off.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "nominal",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 237,
+        "accepted_measured": 236,
+        "accepted_measured_high_error": 7,
+        "available": 246,
+        "decisions": 246,
+        "measured": 245,
+        "measured_high_error": 9,
+        "partial_withheld": 1
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": true,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "0cfdf92b3003dbc3e7bd162b979369b18466826d0c199c07ac8aeb2181a2635e",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 246,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2001.1545017851486,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 236,
+            "maximum": 49.5773949375191,
+            "mean": 2.714435592936653,
+            "p50": 0.35907575042665485,
+            "p90": 8.85822129490623
+          },
+          "position_m": {
+            "count": 236,
+            "maximum": 0.002938214968140538,
+            "mean": 0.0008266974321722355,
+            "p50": 0.0005825762640248201,
+            "p90": 0.0015213990274708755
+          },
+          "speed_m_s": {
+            "count": 236,
+            "maximum": 0.08255321668843672,
+            "mean": 0.004131801096219536,
+            "p50": 0.0007160841690584353,
+            "p90": 0.00931235453466769
+          },
+          "valid_height_mae_m": {
+            "count": 236,
+            "maximum": 0.07286713670947977,
+            "mean": 0.0031878464305774247,
+            "p50": 0.0,
+            "p90": 0.01038474918976762
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 245,
+            "maximum": 49.5773949375191,
+            "mean": 2.968175735193705,
+            "p50": 0.3810172446133038,
+            "p90": 9.328132655879493
+          },
+          "position_m": {
+            "count": 245,
+            "maximum": 0.002938214968140538,
+            "mean": 0.0008253514698323731,
+            "p50": 0.0005952458673177083,
+            "p90": 0.001499006050738229
+          },
+          "speed_m_s": {
+            "count": 245,
+            "maximum": 0.08255321668843672,
+            "mean": 0.004582485569258347,
+            "p50": 0.0007726835654166264,
+            "p90": 0.011070545598902566
+          },
+          "valid_height_mae_m": {
+            "count": 245,
+            "maximum": 0.07286713670947977,
+            "mean": 0.004079101980451391,
+            "p50": 0.0,
+            "p90": 0.013542802279243373
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 246
+      },
+      "refusals": {
+        "score_above_threshold": 9
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "00-on.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "low",
+        "pattern": null,
+        "seed": 207422,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 413,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": false,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "ab862517d543c1d3240d6d042e03cbe94c8888c2973f21f2010aac18769700c0",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2003.517528007189,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 413
+      },
+      "refusals": {
+        "disabled": 413
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "01-off.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "low",
+        "pattern": null,
+        "seed": 207422,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 412,
+        "accepted_measured": 411,
+        "accepted_measured_high_error": 8,
+        "available": 413,
+        "decisions": 413,
+        "measured": 412,
+        "measured_high_error": 8,
+        "partial_withheld": 1
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": true,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "5d3f69276fe9760902fd74c26accaa712a25fc44ca1352b9f1aa785a0eacd2e4",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 413,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2003.517528007189,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 411,
+            "maximum": 37.582729332188364,
+            "mean": 2.608128031749945,
+            "p50": 0.5418864008088349,
+            "p90": 8.923310812749605
+          },
+          "position_m": {
+            "count": 411,
+            "maximum": 0.0032517307743215166,
+            "mean": 0.0006881053205802667,
+            "p50": 0.0004218306503240159,
+            "p90": 0.001819730417126005
+          },
+          "speed_m_s": {
+            "count": 411,
+            "maximum": 0.08650238477065299,
+            "mean": 0.0041379071670186954,
+            "p50": 0.0009543239678644691,
+            "p90": 0.008295588785369734
+          },
+          "valid_height_mae_m": {
+            "count": 411,
+            "maximum": 0.04461424177150465,
+            "mean": 0.003435162704673818,
+            "p50": 0.0,
+            "p90": 0.010393453647748805
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 412,
+            "maximum": 37.582729332188364,
+            "mean": 2.6085439926663074,
+            "p50": 0.5498574422380216,
+            "p90": 8.914879867295875
+          },
+          "position_m": {
+            "count": 412,
+            "maximum": 0.0032517307743215166,
+            "mean": 0.0006935623878568857,
+            "p50": 0.00042184123672600593,
+            "p90": 0.001829051967907604
+          },
+          "speed_m_s": {
+            "count": 412,
+            "maximum": 0.08650238477065299,
+            "mean": 0.004161904897040879,
+            "p50": 0.0009583429240464132,
+            "p90": 0.008421965285820681
+          },
+          "valid_height_mae_m": {
+            "count": 412,
+            "maximum": 0.04461424177150465,
+            "mean": 0.003451792861716403,
+            "p50": 0.0,
+            "p90": 0.010388209086756616
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 413
+      },
+      "refusals": {
+        "score_above_threshold": 1
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "01-on.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "ridge",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 234,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": false,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "335875753c9f6ee7aea0d5364e449537cc313791a4b0357372cb297d2f8f53fd",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2002.411359368763,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 234
+      },
+      "refusals": {
+        "disabled": 234
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "02-off.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "ridge",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 214,
+        "accepted_measured": 214,
+        "accepted_measured_high_error": 8,
+        "available": 234,
+        "decisions": 234,
+        "measured": 234,
+        "measured_high_error": 15,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": true,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "d83eeb7e0b310a910ce63bdef60dcbc0110a64cfc33325d35217f634d45a817e",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 234,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2002.411359368763,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 214,
+            "maximum": 54.25603414467105,
+            "mean": 2.4559108421937235,
+            "p50": 0.4510852435548379,
+            "p90": 6.148142398785082
+          },
+          "position_m": {
+            "count": 214,
+            "maximum": 0.0029195163408355196,
+            "mean": 0.0007817476350864097,
+            "p50": 0.0005480788410178454,
+            "p90": 0.001602571776225892
+          },
+          "speed_m_s": {
+            "count": 214,
+            "maximum": 0.08255321668843672,
+            "mean": 0.004535457864440729,
+            "p50": 0.0007094318234200925,
+            "p90": 0.011309766104509573
+          },
+          "valid_height_mae_m": {
+            "count": 214,
+            "maximum": 0.11808230871884857,
+            "mean": 0.0033309552971714142,
+            "p50": 0.0,
+            "p90": 0.004177408805525005
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 234,
+            "maximum": 54.25603414467105,
+            "mean": 3.526353769068911,
+            "p50": 0.4833846101828385,
+            "p90": 11.370021231864545
+          },
+          "position_m": {
+            "count": 234,
+            "maximum": 0.0029195163408355196,
+            "mean": 0.0007681084809157908,
+            "p50": 0.0005546742194768594,
+            "p90": 0.001428829829351578
+          },
+          "speed_m_s": {
+            "count": 234,
+            "maximum": 0.08255321668843672,
+            "mean": 0.005149147841437848,
+            "p50": 0.0008538197760765585,
+            "p90": 0.013063370128993173
+          },
+          "valid_height_mae_m": {
+            "count": 234,
+            "maximum": 0.16174841234633114,
+            "mean": 0.006669551702436093,
+            "p50": 0.0,
+            "p90": 0.006488263928273046
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 234
+      },
+      "refusals": {
+        "score_above_threshold": 20
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "02-on.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "rubble",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 363,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": false,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "eb1e7ee2907656a07e05915767ece8ec6bd54c938968f422f837cd581c55a92c",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2002.6389144330524,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 363
+      },
+      "refusals": {
+        "disabled": 363
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "03-off.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "rubble",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 356,
+        "accepted_measured": 355,
+        "accepted_measured_high_error": 33,
+        "available": 363,
+        "decisions": 363,
+        "measured": 362,
+        "measured_high_error": 36,
+        "partial_withheld": 1
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": true,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "25c608196a4ab2fee13cb34f2a4103d71cad07ff53f29b2e515abe57ff18e8fe",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 363,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2002.6389144330524,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 355,
+            "maximum": 60.03195546887423,
+            "mean": 3.4445240111377786,
+            "p50": 0.6969364182641584,
+            "p90": 9.664017703547133
+          },
+          "position_m": {
+            "count": 355,
+            "maximum": 0.004520509286383791,
+            "mean": 0.0008806069745183854,
+            "p50": 0.0006705693804312131,
+            "p90": 0.0018380097318748117
+          },
+          "speed_m_s": {
+            "count": 355,
+            "maximum": 0.08543913433246009,
+            "mean": 0.004673696789443483,
+            "p50": 0.0011105198077765444,
+            "p90": 0.010971596805912977
+          },
+          "valid_height_mae_m": {
+            "count": 355,
+            "maximum": 0.15266084024723328,
+            "mean": 0.010279353215960138,
+            "p50": 0.0,
+            "p90": 0.03645412237911604
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 362,
+            "maximum": 60.03195546887423,
+            "mean": 3.7995475216377383,
+            "p50": 0.7264711983388565,
+            "p90": 10.890948315902035
+          },
+          "position_m": {
+            "count": 362,
+            "maximum": 0.004520509286383791,
+            "mean": 0.0009056112889915293,
+            "p50": 0.0006863470869831391,
+            "p90": 0.0018961595365397758
+          },
+          "speed_m_s": {
+            "count": 362,
+            "maximum": 0.08543913433246009,
+            "mean": 0.0049292756912007706,
+            "p50": 0.0011391689561183194,
+            "p90": 0.011419211478973759
+          },
+          "valid_height_mae_m": {
+            "count": 362,
+            "maximum": 0.15266084024723328,
+            "mean": 0.010454932191664443,
+            "p50": 0.0,
+            "p90": 0.03669189995874134
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 363
+      },
+      "refusals": {
+        "score_above_threshold": 7
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "03-on.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "steep",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 222,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": false,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "d7b2558573e87e4471c926478476e7f4faa1dddf7eefb4d2ed713ecd93d6ead5",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2021.3467497084903,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 222
+      },
+      "refusals": {
+        "disabled": 222
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "04-off.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "steep",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 204,
+        "accepted_measured": 204,
+        "accepted_measured_high_error": 18,
+        "available": 222,
+        "decisions": 222,
+        "measured": 222,
+        "measured_high_error": 25,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": true,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "b470c7ec2d5978cb59d298269cf5d13e68567b6469c90713f4aba1d8b7198976",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 222,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2021.3467497084903,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 204,
+            "maximum": 55.587240465927266,
+            "mean": 2.558200786707726,
+            "p50": 0.35535575954486376,
+            "p90": 7.749281241718566
+          },
+          "position_m": {
+            "count": 204,
+            "maximum": 0.005223746892945307,
+            "mean": 0.0008247185265502375,
+            "p50": 0.0005919737251311738,
+            "p90": 0.0016132767553048708
+          },
+          "speed_m_s": {
+            "count": 204,
+            "maximum": 0.11512240667372109,
+            "mean": 0.005346206557226947,
+            "p50": 0.0010120270657403693,
+            "p90": 0.010712718440397511
+          },
+          "valid_height_mae_m": {
+            "count": 204,
+            "maximum": 0.10074550521014224,
+            "mean": 0.004867768797210831,
+            "p50": 0.0,
+            "p90": 0.005693672634290018
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 222,
+            "maximum": 72.67688842319943,
+            "mean": 3.5148480017455546,
+            "p50": 0.4331598086998838,
+            "p90": 10.026903643415043
+          },
+          "position_m": {
+            "count": 222,
+            "maximum": 0.005223746892945307,
+            "mean": 0.0008305507619879998,
+            "p50": 0.0006076244403855294,
+            "p90": 0.0016970924672122857
+          },
+          "speed_m_s": {
+            "count": 222,
+            "maximum": 0.11512240667372109,
+            "mean": 0.006337245506692161,
+            "p50": 0.0011519640075293045,
+            "p90": 0.016252394473926846
+          },
+          "valid_height_mae_m": {
+            "count": 222,
+            "maximum": 0.1494028032229857,
+            "mean": 0.007283485626759459,
+            "p50": 0.0,
+            "p90": 0.011227917686193594
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 222
+      },
+      "refusals": {
+        "score_above_threshold": 18
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "04-on.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "receiver_far",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 263,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": false,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "9c7d131a93d1e0c8e4d423dad6e1efd418c5c4d16311d6437fe86688508da7e3",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2001.1545017851304,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 263
+      },
+      "refusals": {
+        "disabled": 263
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "05-off.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "receiver_far",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 251,
+        "accepted_measured": 250,
+        "accepted_measured_high_error": 7,
+        "available": 263,
+        "decisions": 263,
+        "measured": 262,
+        "measured_high_error": 9,
+        "partial_withheld": 1
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": true,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "3c11ce39422efb945262e0628f09f6d8ad5872ea36bc5dac1a5f6e59999b192d",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 263,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2001.1545017851304,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 250,
+            "maximum": 49.50052910036868,
+            "mean": 2.56746916963952,
+            "p50": 0.44293394450642154,
+            "p90": 8.17537794666093
+          },
+          "position_m": {
+            "count": 250,
+            "maximum": 0.0029291762493159016,
+            "mean": 0.0008744286793822421,
+            "p50": 0.0005869932010268103,
+            "p90": 0.0017264187200938118
+          },
+          "speed_m_s": {
+            "count": 250,
+            "maximum": 0.0821273854773186,
+            "mean": 0.003888525416044423,
+            "p50": 0.0006533249299068844,
+            "p90": 0.009101517598740111
+          },
+          "valid_height_mae_m": {
+            "count": 250,
+            "maximum": 0.07286713670947977,
+            "mean": 0.0029566342599130673,
+            "p50": 0.0,
+            "p90": 0.008461974719003163
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 262,
+            "maximum": 49.50052910036868,
+            "mean": 2.845675785514582,
+            "p50": 0.46574852918707654,
+            "p90": 9.022991802593424
+          },
+          "position_m": {
+            "count": 262,
+            "maximum": 0.0029291762493159016,
+            "mean": 0.0008746331419663433,
+            "p50": 0.0005959098792115256,
+            "p90": 0.0017125533765251922
+          },
+          "speed_m_s": {
+            "count": 262,
+            "maximum": 0.0821273854773186,
+            "mean": 0.0042962757583060104,
+            "p50": 0.0006925493191482241,
+            "p90": 0.010416792863384322
+          },
+          "valid_height_mae_m": {
+            "count": 262,
+            "maximum": 0.07286713670947977,
+            "mean": 0.0037506873762287855,
+            "p50": 0.0,
+            "p90": 0.011791262106172665
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 263
+      },
+      "refusals": {
+        "score_above_threshold": 12
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "05-on.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "receiver_left",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 246,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": false,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "8ac9a8ae7d35070b942cb84555ae028efd3c94f65bf53abd1e3f642cf5f52f62",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2001.1545017851486,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 246
+      },
+      "refusals": {
+        "disabled": 246
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "06-off.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "receiver_left",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 239,
+        "accepted_measured": 238,
+        "accepted_measured_high_error": 8,
+        "available": 246,
+        "decisions": 246,
+        "measured": 245,
+        "measured_high_error": 9,
+        "partial_withheld": 1
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": true,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "e7400955e9e51a581962022aac418f01cae754c8b28dbc6b6ceff9aff5b20c59",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 246,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2001.1545017851486,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 238,
+            "maximum": 48.67926877407581,
+            "mean": 2.620727482088485,
+            "p50": 0.3345743010906341,
+            "p90": 8.54148132278279
+          },
+          "position_m": {
+            "count": 238,
+            "maximum": 0.0028720290940074888,
+            "mean": 0.0007519073256373909,
+            "p50": 0.0005153852211225551,
+            "p90": 0.001441534962807529
+          },
+          "speed_m_s": {
+            "count": 238,
+            "maximum": 0.08227261347651833,
+            "mean": 0.004196387935637132,
+            "p50": 0.0008027523320746632,
+            "p90": 0.009155377805545541
+          },
+          "valid_height_mae_m": {
+            "count": 238,
+            "maximum": 0.07286713670947977,
+            "mean": 0.0034273312411489103,
+            "p50": 0.0,
+            "p90": 0.010906834926629347
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 245,
+            "maximum": 48.67926877407581,
+            "mean": 2.8798218843974532,
+            "p50": 0.3411059907507479,
+            "p90": 8.83404605840294
+          },
+          "position_m": {
+            "count": 245,
+            "maximum": 0.0028720290940074888,
+            "mean": 0.0007514996593133526,
+            "p50": 0.0005326569801835821,
+            "p90": 0.0014315541923081055
+          },
+          "speed_m_s": {
+            "count": 245,
+            "maximum": 0.08227261347651833,
+            "mean": 0.004642081704159628,
+            "p50": 0.0009034797251362137,
+            "p90": 0.01097884813897419
+          },
+          "valid_height_mae_m": {
+            "count": 245,
+            "maximum": 0.07286713670947977,
+            "mean": 0.004079101980451391,
+            "p50": 0.0,
+            "p90": 0.013542802279243373
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 246
+      },
+      "refusals": {
+        "score_above_threshold": 7
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "06-on.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "start_offset",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 250,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": false,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "007b63556bb8b80942d133ebabbf9f71d61b989b0959c8e329fba1f8a6b55a58",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2006.7524653997089,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 250
+      },
+      "refusals": {
+        "disabled": 250
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "07-off.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "start_offset",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 236,
+        "accepted_measured": 235,
+        "accepted_measured_high_error": 4,
+        "available": 250,
+        "decisions": 250,
+        "measured": 249,
+        "measured_high_error": 5,
+        "partial_withheld": 1
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": true,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "716490c76f15b30aef393f011e4a9d088a3bfc6f88deb649880d1edd5c6e0e22",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 250,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2006.7524653997089,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 235,
+            "maximum": 33.95815754171531,
+            "mean": 2.1601814185391914,
+            "p50": 0.41033824642408945,
+            "p90": 8.073675982687199
+          },
+          "position_m": {
+            "count": 235,
+            "maximum": 0.00307425972017529,
+            "mean": 0.0007807687258544116,
+            "p50": 0.00045947182805144916,
+            "p90": 0.001847887775284807
+          },
+          "speed_m_s": {
+            "count": 235,
+            "maximum": 0.0846575395750332,
+            "mean": 0.004190356213606682,
+            "p50": 0.0007606712420258344,
+            "p90": 0.009787311715176031
+          },
+          "valid_height_mae_m": {
+            "count": 235,
+            "maximum": 0.03606511778027146,
+            "mean": 0.00435652896722847,
+            "p50": 0.0,
+            "p90": 0.017717386272858463
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 249,
+            "maximum": 33.95815754171531,
+            "mean": 2.5565462822467264,
+            "p50": 0.5232449426221137,
+            "p90": 9.021649778901814
+          },
+          "position_m": {
+            "count": 249,
+            "maximum": 0.00307425972017529,
+            "mean": 0.0007826642247058076,
+            "p50": 0.0004630515291460962,
+            "p90": 0.001744926227906781
+          },
+          "speed_m_s": {
+            "count": 249,
+            "maximum": 0.0846575395750332,
+            "mean": 0.004660885006612133,
+            "p50": 0.0008270521580306944,
+            "p90": 0.010818497978813478
+          },
+          "valid_height_mae_m": {
+            "count": 249,
+            "maximum": 0.03606511778027146,
+            "mean": 0.0051064966678676955,
+            "p50": 0.0,
+            "p90": 0.019947294966412177
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 250
+      },
+      "refusals": {
+        "score_above_threshold": 14
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "07-on.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "low_grip",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 248,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": false,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "975c39d6fd80495438cffe0186f0488d6cd7b427f6991e259919ec6998936d97",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2000.7310053264757,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 248
+      },
+      "refusals": {
+        "disabled": 248
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "08-off.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "low_grip",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 241,
+        "accepted_measured": 241,
+        "accepted_measured_high_error": 4,
+        "available": 248,
+        "decisions": 248,
+        "measured": 248,
+        "measured_high_error": 6,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": true,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "675c4e0dc46c560e0aa5613f80fda296faadc1d05680963fc02e6e928747236c",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 248,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2000.7310053264757,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 241,
+            "maximum": 48.11961581723233,
+            "mean": 2.9530067002590568,
+            "p50": 0.49854568065302374,
+            "p90": 9.011937415707735
+          },
+          "position_m": {
+            "count": 241,
+            "maximum": 0.003289923895597618,
+            "mean": 0.00044197460796592785,
+            "p50": 0.00022404917254481856,
+            "p90": 0.001140430023699074
+          },
+          "speed_m_s": {
+            "count": 241,
+            "maximum": 0.06298781068601667,
+            "mean": 0.003785738706794265,
+            "p50": 0.0008194031282569014,
+            "p90": 0.010533538162941447
+          },
+          "valid_height_mae_m": {
+            "count": 241,
+            "maximum": 0.0670672123957225,
+            "mean": 0.003448937883577397,
+            "p50": 0.0,
+            "p90": 0.012944568407381417
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 248,
+            "maximum": 48.11961581723233,
+            "mean": 3.108675103352234,
+            "p50": 0.5373019333003413,
+            "p90": 9.602950065689665
+          },
+          "position_m": {
+            "count": 248,
+            "maximum": 0.003289923895597618,
+            "mean": 0.00044737036082196914,
+            "p50": 0.00022568027513925537,
+            "p90": 0.001152163155768137
+          },
+          "speed_m_s": {
+            "count": 248,
+            "maximum": 0.06673491364757367,
+            "mean": 0.004254771460331122,
+            "p50": 0.0009122745075903058,
+            "p90": 0.011023273748836656
+          },
+          "valid_height_mae_m": {
+            "count": 248,
+            "maximum": 0.07290276057412191,
+            "mean": 0.003989145866135518,
+            "p50": 0.0,
+            "p90": 0.01466492603288419
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 248
+      },
+      "refusals": {
+        "score_above_threshold": 7
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "08-on.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "high_resistance",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 248,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": false,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "8a7d87629b8e7211cbc609430fb4a2890c30f30887a520e9ede47037d7683312",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2005.3859883582445,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 248
+      },
+      "refusals": {
+        "disabled": 248
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "09-off.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "high_resistance",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 240,
+        "accepted_measured": 239,
+        "accepted_measured_high_error": 9,
+        "available": 248,
+        "decisions": 248,
+        "measured": 247,
+        "measured_high_error": 11,
+        "partial_withheld": 1
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": true,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "8c80ba1bf3c64126dad99c5c3e3b8382e309510cc72e78d8c002ea3d8a6d943f",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 248,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2005.3859883582445,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 239,
+            "maximum": 64.17054741003187,
+            "mean": 2.7099403042587342,
+            "p50": 0.39018097299958754,
+            "p90": 8.786908593805174
+          },
+          "position_m": {
+            "count": 239,
+            "maximum": 0.0029413240024743765,
+            "mean": 0.0007428039848605195,
+            "p50": 0.0005424078239170952,
+            "p90": 0.0014491352538396856
+          },
+          "speed_m_s": {
+            "count": 239,
+            "maximum": 0.08255321668843672,
+            "mean": 0.004612188834808073,
+            "p50": 0.0008340493058585086,
+            "p90": 0.012596254688449616
+          },
+          "valid_height_mae_m": {
+            "count": 239,
+            "maximum": 0.0729819657321052,
+            "mean": 0.0034732270843181963,
+            "p50": 0.0,
+            "p90": 0.010323007466303812
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 247,
+            "maximum": 64.17054741003187,
+            "mean": 2.8795644561272313,
+            "p50": 0.4434129973838026,
+            "p90": 8.874075296720184
+          },
+          "position_m": {
+            "count": 247,
+            "maximum": 0.0029413240024743765,
+            "mean": 0.0007417640500734366,
+            "p50": 0.0005514237433744602,
+            "p90": 0.001426050127388285
+          },
+          "speed_m_s": {
+            "count": 247,
+            "maximum": 0.08255321668843672,
+            "mean": 0.005001192898142486,
+            "p50": 0.0008746452408814331,
+            "p90": 0.013592053684131097
+          },
+          "valid_height_mae_m": {
+            "count": 247,
+            "maximum": 0.0729819657321052,
+            "mean": 0.003998092414680895,
+            "p50": 0.0,
+            "p90": 0.013720932555204539
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 248
+      },
+      "refusals": {
+        "score_above_threshold": 8
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "09-on.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "range_dropout",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 102,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": false,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "e5056782ddc570bade6f3cf190583d2769ff8b58618b360bc90f7fccc4812f9c",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 102
+      },
+      "refusals": {
+        "disabled": 102
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "10-off.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "range_dropout",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 102,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": true,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "e8bd3592306263bd482d701a8c2eb1f39ce6e32a065121edfc2f0c0f3b6848c8",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 102
+      },
+      "refusals": {
+        "range_unavailable": 102
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "10-on.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "range_impaired",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 257,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": false,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "72ba908da4eacb6c6f637ecb63915aa587a0f04661fd0f6f2fea21d07a1f3df5",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2000.1046429977805,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 257
+      },
+      "refusals": {
+        "disabled": 257
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "11-off.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "range_impaired",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 127,
+        "accepted_measured": 127,
+        "accepted_measured_high_error": 9,
+        "available": 191,
+        "decisions": 257,
+        "measured": 190,
+        "measured_high_error": 20,
+        "partial_withheld": 1
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": true,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "0f123db307633a9ad9f8fd01580210b46beecb750f95c8793e22f4e1d0b63a3b",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 191,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2000.1046429977805,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 127,
+            "maximum": 89.87336549147358,
+            "mean": 18.977650042233165,
+            "p50": 15.120343712592785,
+            "p90": 39.79563012926165
+          },
+          "position_m": {
+            "count": 127,
+            "maximum": 0.04325543809701685,
+            "mean": 0.017630910511574505,
+            "p50": 0.017323241674308803,
+            "p90": 0.02957364960864732
+          },
+          "speed_m_s": {
+            "count": 127,
+            "maximum": 0.0840947559870671,
+            "mean": 0.01351867328664654,
+            "p50": 0.010611362854532042,
+            "p90": 0.026208097561155656
+          },
+          "valid_height_mae_m": {
+            "count": 97,
+            "maximum": 0.0654913476509618,
+            "mean": 0.012054633573148156,
+            "p50": 0.008203537407903253,
+            "p90": 0.025480729404835416
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 190,
+            "maximum": 122.0485432030298,
+            "mean": 21.69107160094893,
+            "p50": 16.222378576585925,
+            "p90": 44.3358625863326
+          },
+          "position_m": {
+            "count": 190,
+            "maximum": 0.04325543809701685,
+            "mean": 0.01763677143181556,
+            "p50": 0.017184040348357535,
+            "p90": 0.030695430053624854
+          },
+          "speed_m_s": {
+            "count": 190,
+            "maximum": 0.08668351197221758,
+            "mean": 0.014251096275471211,
+            "p50": 0.01082440899203,
+            "p90": 0.02647593986755862
+          },
+          "valid_height_mae_m": {
+            "count": 139,
+            "maximum": 0.06937357228033472,
+            "mean": 0.012435976691366434,
+            "p50": 0.008952895094801662,
+            "p90": 0.02563334999050095
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 257
+      },
+      "refusals": {
+        "range_unavailable": 66,
+        "score_above_threshold": 64
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "11-on.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "blocked",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 109,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": false,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "0b820c63be57862391038c0067b7304dc672efdc28cd2a6fca31f234d1d4f994",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 109
+      },
+      "refusals": {
+        "disabled": 109
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "12-off.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "blocked",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 109,
+        "accepted_measured": 109,
+        "accepted_measured_high_error": 3,
+        "available": 109,
+        "decisions": 109,
+        "measured": 109,
+        "measured_high_error": 3,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": true,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "968b4fb1f29959238f2e3571456562951804cd93c92dbdd39a4893a599a00789",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 109,
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 109,
+            "maximum": 3.321226097282491,
+            "mean": 0.47598228355981137,
+            "p50": 0.4513148770322325,
+            "p90": 0.4513148770322325
+          },
+          "position_m": {
+            "count": 109,
+            "maximum": 0.004793225095022857,
+            "mean": 0.0007930035766108802,
+            "p50": 0.0007172774430028887,
+            "p90": 0.0007172774430028887
+          },
+          "speed_m_s": {
+            "count": 109,
+            "maximum": 0.11026286404803498,
+            "mean": 0.0039072153412658146,
+            "p50": 0.0005842476579256414,
+            "p90": 0.0005842476579256414
+          },
+          "valid_height_mae_m": {
+            "count": 109,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p90": 0.0
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 109,
+            "maximum": 3.321226097282491,
+            "mean": 0.47598228355981137,
+            "p50": 0.4513148770322325,
+            "p90": 0.4513148770322325
+          },
+          "position_m": {
+            "count": 109,
+            "maximum": 0.004793225095022857,
+            "mean": 0.0007930035766108802,
+            "p50": 0.0007172774430028887,
+            "p90": 0.0007172774430028887
+          },
+          "speed_m_s": {
+            "count": 109,
+            "maximum": 0.11026286404803498,
+            "mean": 0.0039072153412658146,
+            "p50": 0.0005842476579256414,
+            "p90": 0.0005842476579256414
+          },
+          "valid_height_mae_m": {
+            "count": 109,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "p50": 0.0,
+            "p90": 0.0
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 109
+      },
+      "refusals": {},
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "12-on.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "nominal",
+        "pattern": null,
+        "seed": 19020,
+        "source": "reference"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 223,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": false,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "f3e55665e98fa80b9c7fd3cf5a4e02011a372ce43f961a372afa2eb624765d66",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2014.9431329226447,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "conventional_task": 223
+      },
+      "refusals": {
+        "disabled": 223
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "13-off.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "nominal",
+        "pattern": null,
+        "seed": 19020,
+        "source": "reference"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 223,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": true,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "d2b1595b847f6c9304354466ceba17ed4cd8a7e4538a2686e8c731d1cb828bf9",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2014.9431329226447,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "conventional_task": 223
+      },
+      "refusals": {
+        "outside_recorded_scope": 223
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "13-on.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "prepared_no_progress",
+        "pattern": null,
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 133,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": false,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "9b59f63af803207b7a2086147a03f68d7dc63e92264b4ab3b0d24780a58258ba",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "accepted_refusal",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "conventional_initial_no_progress_hold": 102,
+        "learned_linear_feedback": 31
+      },
+      "refusals": {
+        "disabled": 133
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "14-off.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "prepared_no_progress",
+        "pattern": null,
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 133,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": true,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "e5c995ed82a82c522fb319e10d7bd585a1cc128e6932f739f0334c4500fdf55e",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "accepted_refusal",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "conventional_initial_no_progress_hold": 102,
+        "learned_linear_feedback": 31
+      },
+      "refusals": {
+        "outside_recorded_scope": 133
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "14-on.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "nominal",
+        "pattern": "recovery",
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 244,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": false,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "f199738d3a80ef37ae7e79ba7251bc232ccdf5be367eb403f0b6770c6fc21884",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2014.9431329226354,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 244
+      },
+      "refusals": {
+        "disabled": 244
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "15-off.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "nominal",
+        "pattern": "recovery",
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 244,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": true,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "162cd1adf4b042be44f801ed1012954d1dfd44aba00539aed54881f7230c0654",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2014.9431329226354,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 244
+      },
+      "refusals": {
+        "outside_recorded_scope": 224,
+        "range_unavailable": 20
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "15-on.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "nominal",
+        "pattern": "carry_loss",
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 200,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": false,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "350b08c4851d81fcbab0ff1ed328e10664d19e9018863c7a93dec05fde128c46",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 200
+      },
+      "refusals": {
+        "disabled": 200
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "16-off.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "nominal",
+        "pattern": "carry_loss",
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 200,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": true,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "d991ea9a6070ef439d3f45baa973fe90515c22e817e08f7e544d51aece2ff832",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 200
+      },
+      "refusals": {
+        "outside_recorded_scope": 89,
+        "range_unavailable": 111
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "16-on.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "nominal",
+        "pattern": "stale_clearance",
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 102,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": false,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "f176ac0014564b5075ade3c30a19bb441cb46b0dfbb9a2a4bb12d8557728bf99",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 102
+      },
+      "refusals": {
+        "disabled": 102
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "17-off.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "nominal",
+        "pattern": "stale_clearance",
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 102,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": true,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "13dbd91dfb4cecf6a4e96a1ea6dac50d734b6fbb282ca87aaf518d2145d95ef4",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 102
+      },
+      "refusals": {
+        "outside_recorded_scope": 102
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "17-on.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "nominal",
+        "pattern": "old_clearance",
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 139,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": false,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "8042e85a9eb62b6aeadd1790ad5ce270cebe824bdba1906c35608e5da7af75e2",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 139
+      },
+      "refusals": {
+        "disabled": 139
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "18-off.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "nominal",
+        "pattern": "old_clearance",
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 139,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": true,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "63579d6c8f09ea7db63b052e8719bb4a2e3db86f07c65b5236eb4e290e44c981",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 139
+      },
+      "refusals": {
+        "outside_recorded_scope": 139
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "18-on.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "nominal",
+        "pattern": "missing_clearance",
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 139,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": false,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "2132083f584f8d74c0c45bc9d032491a8e0f9e9c31b0dbc3fee8f05d41ff28de",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 139
+      },
+      "refusals": {
+        "disabled": 139
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "19-off.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    },
+    {
+      "authenticity": "exact saved bytes",
+      "case": {
+        "family": "nominal",
+        "pattern": "missing_clearance",
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 139,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "empirical_score_threshold": 0.508733245991731,
+      "field_validation": false,
+      "finished": true,
+      "forecast_influences_action": false,
+      "forecasts_enabled": true,
+      "in_process_verification_only": true,
+      "independent_physical_replay": false,
+      "input_sha256": "726cc0ae5012d3a730e6bccf4162804a3b45558049032851c7e026ab2fe906b3",
+      "kind": "qualified_sensor_trace_review_v1",
+      "lineage": "exact_verified_capsule_member",
+      "model_calls": 0,
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "received_errors": {
+        "accepted_only": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        },
+        "all_available": {
+          "carried_kg": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "position_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "speed_m_s": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          },
+          "valid_height_mae_m": {
+            "count": 0,
+            "maximum": null,
+            "mean": null,
+            "p50": null,
+            "p90": null
+          }
+        }
+      },
+      "recorded_proposal_sources": {
+        "learned_linear_feedback": 139
+      },
+      "refusals": {
+        "outside_recorded_scope": 139
+      },
+      "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+      "saved_member": "19-on.json.gz",
+      "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b"
+    }
+  ],
+  "training_updates": 0
+}
