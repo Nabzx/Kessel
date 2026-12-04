@@ -120,7 +120,7 @@ class SensorTraceReviewTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'trace exceeds'): REVIEW.decode(b' '*1025)
         too_many = copy.deepcopy(self.trace); too_many['frames'] = [{}]*1002
         with self.assertRaisesRegex(ValueError,'1001 frames'): self.review(too_many)
-        with tempfile.TemporaryDirectory(dir=ROOT/'.local') as directory:
+        with tempfile.TemporaryDirectory(dir=ROOT) as directory:
             link = Path(directory)/'escape'; link.symlink_to(ROOT.parent)
             with self.assertRaisesRegex(ValueError,'inside'): REVIEW.read_local(link/'outside.json')
 
