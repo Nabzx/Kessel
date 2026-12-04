@@ -1,0 +1,1361 @@
+{
+  "checkpoints": {
+    "base_checkpoint_sha256": "63e73655fe4af4674b1fccaa19ec3709fcaa78fe9f8614237d784644b62db0fd",
+    "checkpoint_sha256": "d6d83abeb931ebc7f4b1a1d0ae32b68e3555543745389b3b6422fc84ee207379",
+    "temporal_checkpoint_sha256": "cc2b019c217f381ba7449481c248c9d98d50a85253d1c23d7f8b6a1e6d6bb369"
+  },
+  "control_qualification_sha256": "cfb8f6bac6663189d42d3cd5aae290fc130c0f974d33043472a30e5411aa3b1b",
+  "entries": [
+    {
+      "bytes": 117714,
+      "case": {
+        "family": "nominal",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 246,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 24.539999999999566,
+      "file": "traces/00-off.json.gz",
+      "forecasts_enabled": false,
+      "frames": 247,
+      "id": "00-off",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2001.1545017851486,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "00",
+      "sha256": "e4a0757e1ad2030be9b053e4642c55ffee1cbf71fc78cb9dee78c37abd89f083"
+    },
+    {
+      "bytes": 245501,
+      "case": {
+        "family": "nominal",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 237,
+        "accepted_measured": 236,
+        "accepted_measured_high_error": 7,
+        "available": 246,
+        "decisions": 246,
+        "measured": 245,
+        "measured_high_error": 9,
+        "partial_withheld": 1
+      },
+      "duration_s": 24.539999999999566,
+      "file": "traces/00-on.json.gz",
+      "forecasts_enabled": true,
+      "frames": 247,
+      "id": "00-on",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2001.1545017851486,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "00",
+      "sha256": "0cfdf92b3003dbc3e7bd162b979369b18466826d0c199c07ac8aeb2181a2635e"
+    },
+    {
+      "bytes": 206207,
+      "case": {
+        "family": "low",
+        "pattern": null,
+        "seed": 207422,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 413,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 41.24000000000085,
+      "file": "traces/01-off.json.gz",
+      "forecasts_enabled": false,
+      "frames": 414,
+      "id": "01-off",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2003.517528007189,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "01",
+      "sha256": "ab862517d543c1d3240d6d042e03cbe94c8888c2973f21f2010aac18769700c0"
+    },
+    {
+      "bytes": 423062,
+      "case": {
+        "family": "low",
+        "pattern": null,
+        "seed": 207422,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 412,
+        "accepted_measured": 411,
+        "accepted_measured_high_error": 8,
+        "available": 413,
+        "decisions": 413,
+        "measured": 412,
+        "measured_high_error": 8,
+        "partial_withheld": 1
+      },
+      "duration_s": 41.24000000000085,
+      "file": "traces/01-on.json.gz",
+      "forecasts_enabled": true,
+      "frames": 414,
+      "id": "01-on",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2003.517528007189,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "01",
+      "sha256": "5d3f69276fe9760902fd74c26accaa712a25fc44ca1352b9f1aa785a0eacd2e4"
+    },
+    {
+      "bytes": 110158,
+      "case": {
+        "family": "ridge",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 234,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 23.39999999999959,
+      "file": "traces/02-off.json.gz",
+      "forecasts_enabled": false,
+      "frames": 235,
+      "id": "02-off",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2002.411359368763,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "02",
+      "sha256": "335875753c9f6ee7aea0d5364e449537cc313791a4b0357372cb297d2f8f53fd"
+    },
+    {
+      "bytes": 232279,
+      "case": {
+        "family": "ridge",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 214,
+        "accepted_measured": 214,
+        "accepted_measured_high_error": 8,
+        "available": 234,
+        "decisions": 234,
+        "measured": 234,
+        "measured_high_error": 15,
+        "partial_withheld": 0
+      },
+      "duration_s": 23.39999999999959,
+      "file": "traces/02-on.json.gz",
+      "forecasts_enabled": true,
+      "frames": 235,
+      "id": "02-on",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2002.411359368763,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "02",
+      "sha256": "d83eeb7e0b310a910ce63bdef60dcbc0110a64cfc33325d35217f634d45a817e"
+    },
+    {
+      "bytes": 176592,
+      "case": {
+        "family": "rubble",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 363,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 36.26000000000007,
+      "file": "traces/03-off.json.gz",
+      "forecasts_enabled": false,
+      "frames": 364,
+      "id": "03-off",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2002.6389144330524,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "03",
+      "sha256": "eb1e7ee2907656a07e05915767ece8ec6bd54c938968f422f837cd581c55a92c"
+    },
+    {
+      "bytes": 366915,
+      "case": {
+        "family": "rubble",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 356,
+        "accepted_measured": 355,
+        "accepted_measured_high_error": 33,
+        "available": 363,
+        "decisions": 363,
+        "measured": 362,
+        "measured_high_error": 36,
+        "partial_withheld": 1
+      },
+      "duration_s": 36.26000000000007,
+      "file": "traces/03-on.json.gz",
+      "forecasts_enabled": true,
+      "frames": 364,
+      "id": "03-on",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2002.6389144330524,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "03",
+      "sha256": "25c608196a4ab2fee13cb34f2a4103d71cad07ff53f29b2e515abe57ff18e8fe"
+    },
+    {
+      "bytes": 107487,
+      "case": {
+        "family": "steep",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 222,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 22.199999999999616,
+      "file": "traces/04-off.json.gz",
+      "forecasts_enabled": false,
+      "frames": 223,
+      "id": "04-off",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2021.3467497084903,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "04",
+      "sha256": "d7b2558573e87e4471c926478476e7f4faa1dddf7eefb4d2ed713ecd93d6ead5"
+    },
+    {
+      "bytes": 224081,
+      "case": {
+        "family": "steep",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 204,
+        "accepted_measured": 204,
+        "accepted_measured_high_error": 18,
+        "available": 222,
+        "decisions": 222,
+        "measured": 222,
+        "measured_high_error": 25,
+        "partial_withheld": 0
+      },
+      "duration_s": 22.199999999999616,
+      "file": "traces/04-on.json.gz",
+      "forecasts_enabled": true,
+      "frames": 223,
+      "id": "04-on",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2021.3467497084903,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "04",
+      "sha256": "b470c7ec2d5978cb59d298269cf5d13e68567b6469c90713f4aba1d8b7198976"
+    },
+    {
+      "bytes": 125084,
+      "case": {
+        "family": "receiver_far",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 263,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 26.23999999999953,
+      "file": "traces/05-off.json.gz",
+      "forecasts_enabled": false,
+      "frames": 264,
+      "id": "05-off",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2001.1545017851304,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "05",
+      "sha256": "9c7d131a93d1e0c8e4d423dad6e1efd418c5c4d16311d6437fe86688508da7e3"
+    },
+    {
+      "bytes": 262071,
+      "case": {
+        "family": "receiver_far",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 251,
+        "accepted_measured": 250,
+        "accepted_measured_high_error": 7,
+        "available": 263,
+        "decisions": 263,
+        "measured": 262,
+        "measured_high_error": 9,
+        "partial_withheld": 1
+      },
+      "duration_s": 26.23999999999953,
+      "file": "traces/05-on.json.gz",
+      "forecasts_enabled": true,
+      "frames": 264,
+      "id": "05-on",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2001.1545017851304,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "05",
+      "sha256": "3c11ce39422efb945262e0628f09f6d8ad5872ea36bc5dac1a5f6e59999b192d"
+    },
+    {
+      "bytes": 117591,
+      "case": {
+        "family": "receiver_left",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 246,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 24.539999999999566,
+      "file": "traces/06-off.json.gz",
+      "forecasts_enabled": false,
+      "frames": 247,
+      "id": "06-off",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2001.1545017851486,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "06",
+      "sha256": "8ac9a8ae7d35070b942cb84555ae028efd3c94f65bf53abd1e3f642cf5f52f62"
+    },
+    {
+      "bytes": 245113,
+      "case": {
+        "family": "receiver_left",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 239,
+        "accepted_measured": 238,
+        "accepted_measured_high_error": 8,
+        "available": 246,
+        "decisions": 246,
+        "measured": 245,
+        "measured_high_error": 9,
+        "partial_withheld": 1
+      },
+      "duration_s": 24.539999999999566,
+      "file": "traces/06-on.json.gz",
+      "forecasts_enabled": true,
+      "frames": 247,
+      "id": "06-on",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2001.1545017851486,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "06",
+      "sha256": "e7400955e9e51a581962022aac418f01cae754c8b28dbc6b6ceff9aff5b20c59"
+    },
+    {
+      "bytes": 121522,
+      "case": {
+        "family": "start_offset",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 250,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 24.919999999999558,
+      "file": "traces/07-off.json.gz",
+      "forecasts_enabled": false,
+      "frames": 251,
+      "id": "07-off",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2006.7524653997089,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "07",
+      "sha256": "007b63556bb8b80942d133ebabbf9f71d61b989b0959c8e329fba1f8a6b55a58"
+    },
+    {
+      "bytes": 252064,
+      "case": {
+        "family": "start_offset",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 236,
+        "accepted_measured": 235,
+        "accepted_measured_high_error": 4,
+        "available": 250,
+        "decisions": 250,
+        "measured": 249,
+        "measured_high_error": 5,
+        "partial_withheld": 1
+      },
+      "duration_s": 24.919999999999558,
+      "file": "traces/07-on.json.gz",
+      "forecasts_enabled": true,
+      "frames": 251,
+      "id": "07-on",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2006.7524653997089,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "07",
+      "sha256": "716490c76f15b30aef393f011e4a9d088a3bfc6f88deb649880d1edd5c6e0e22"
+    },
+    {
+      "bytes": 119524,
+      "case": {
+        "family": "low_grip",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 248,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 24.79999999999956,
+      "file": "traces/08-off.json.gz",
+      "forecasts_enabled": false,
+      "frames": 249,
+      "id": "08-off",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2000.7310053264757,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "08",
+      "sha256": "975c39d6fd80495438cffe0186f0488d6cd7b427f6991e259919ec6998936d97"
+    },
+    {
+      "bytes": 248362,
+      "case": {
+        "family": "low_grip",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 241,
+        "accepted_measured": 241,
+        "accepted_measured_high_error": 4,
+        "available": 248,
+        "decisions": 248,
+        "measured": 248,
+        "measured_high_error": 6,
+        "partial_withheld": 0
+      },
+      "duration_s": 24.79999999999956,
+      "file": "traces/08-on.json.gz",
+      "forecasts_enabled": true,
+      "frames": 249,
+      "id": "08-on",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2000.7310053264757,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "08",
+      "sha256": "675c4e0dc46c560e0aa5613f80fda296faadc1d05680963fc02e6e928747236c"
+    },
+    {
+      "bytes": 118932,
+      "case": {
+        "family": "high_resistance",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 248,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 24.719999999999562,
+      "file": "traces/09-off.json.gz",
+      "forecasts_enabled": false,
+      "frames": 249,
+      "id": "09-off",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2005.3859883582445,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "09",
+      "sha256": "8a7d87629b8e7211cbc609430fb4a2890c30f30887a520e9ede47037d7683312"
+    },
+    {
+      "bytes": 247711,
+      "case": {
+        "family": "high_resistance",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 240,
+        "accepted_measured": 239,
+        "accepted_measured_high_error": 9,
+        "available": 248,
+        "decisions": 248,
+        "measured": 247,
+        "measured_high_error": 11,
+        "partial_withheld": 1
+      },
+      "duration_s": 24.719999999999562,
+      "file": "traces/09-on.json.gz",
+      "forecasts_enabled": true,
+      "frames": 249,
+      "id": "09-on",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2005.3859883582445,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "09",
+      "sha256": "8c80ba1bf3c64126dad99c5c3e3b8382e309510cc72e78d8c002ea3d8a6d943f"
+    },
+    {
+      "bytes": 27110,
+      "case": {
+        "family": "range_dropout",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 102,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 10.199999999999871,
+      "file": "traces/10-off.json.gz",
+      "forecasts_enabled": false,
+      "frames": 103,
+      "id": "10-off",
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "pair": "10",
+      "sha256": "e5056782ddc570bade6f3cf190583d2769ff8b58618b360bc90f7fccc4812f9c"
+    },
+    {
+      "bytes": 27120,
+      "case": {
+        "family": "range_dropout",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 102,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 10.199999999999871,
+      "file": "traces/10-on.json.gz",
+      "forecasts_enabled": true,
+      "frames": 103,
+      "id": "10-on",
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "pair": "10",
+      "sha256": "e8bd3592306263bd482d701a8c2eb1f39ce6e32a065121edfc2f0c0f3b6848c8"
+    },
+    {
+      "bytes": 178677,
+      "case": {
+        "family": "range_impaired",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 257,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 25.619999999999543,
+      "file": "traces/11-off.json.gz",
+      "forecasts_enabled": false,
+      "frames": 258,
+      "id": "11-off",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2000.1046429977805,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "11",
+      "sha256": "72ba908da4eacb6c6f637ecb63915aa587a0f04661fd0f6f2fea21d07a1f3df5"
+    },
+    {
+      "bytes": 292323,
+      "case": {
+        "family": "range_impaired",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 127,
+        "accepted_measured": 127,
+        "accepted_measured_high_error": 9,
+        "available": 191,
+        "decisions": 257,
+        "measured": 190,
+        "measured_high_error": 20,
+        "partial_withheld": 1
+      },
+      "duration_s": 25.619999999999543,
+      "file": "traces/11-on.json.gz",
+      "forecasts_enabled": true,
+      "frames": 258,
+      "id": "11-on",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2000.1046429977805,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "11",
+      "sha256": "0f123db307633a9ad9f8fd01580210b46beecb750f95c8793e22f4e1d0b63a3b"
+    },
+    {
+      "bytes": 19111,
+      "case": {
+        "family": "blocked",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 109,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 10.899999999999856,
+      "file": "traces/12-off.json.gz",
+      "forecasts_enabled": false,
+      "frames": 110,
+      "id": "12-off",
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "pair": "12",
+      "sha256": "0b820c63be57862391038c0067b7304dc672efdc28cd2a6fca31f234d1d4f994"
+    },
+    {
+      "bytes": 27313,
+      "case": {
+        "family": "blocked",
+        "pattern": null,
+        "seed": 207419,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 109,
+        "accepted_measured": 109,
+        "accepted_measured_high_error": 3,
+        "available": 109,
+        "decisions": 109,
+        "measured": 109,
+        "measured_high_error": 3,
+        "partial_withheld": 0
+      },
+      "duration_s": 10.899999999999856,
+      "file": "traces/12-on.json.gz",
+      "forecasts_enabled": true,
+      "frames": 110,
+      "id": "12-on",
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "pair": "12",
+      "sha256": "968b4fb1f29959238f2e3571456562951804cd93c92dbdd39a4893a599a00789"
+    },
+    {
+      "bytes": 109476,
+      "case": {
+        "family": "nominal",
+        "pattern": null,
+        "seed": 19020,
+        "source": "reference"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 223,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 22.259999999999614,
+      "file": "traces/13-off.json.gz",
+      "forecasts_enabled": false,
+      "frames": 224,
+      "id": "13-off",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2014.9431329226447,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "13",
+      "sha256": "f3e55665e98fa80b9c7fd3cf5a4e02011a372ce43f961a372afa2eb624765d66"
+    },
+    {
+      "bytes": 109519,
+      "case": {
+        "family": "nominal",
+        "pattern": null,
+        "seed": 19020,
+        "source": "reference"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 223,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 22.259999999999614,
+      "file": "traces/13-on.json.gz",
+      "forecasts_enabled": true,
+      "frames": 224,
+      "id": "13-on",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2014.9431329226447,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "13",
+      "sha256": "d2b1595b847f6c9304354466ceba17ed4cd8a7e4538a2686e8c731d1cb828bf9"
+    },
+    {
+      "bytes": 27404,
+      "case": {
+        "family": "prepared_no_progress",
+        "pattern": null,
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 133,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 13.299999999999805,
+      "file": "traces/14-off.json.gz",
+      "forecasts_enabled": false,
+      "frames": 134,
+      "id": "14-off",
+      "outcome": {
+        "criterion": "accepted_refusal",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "pair": "14",
+      "sha256": "9b59f63af803207b7a2086147a03f68d7dc63e92264b4ab3b0d24780a58258ba"
+    },
+    {
+      "bytes": 27417,
+      "case": {
+        "family": "prepared_no_progress",
+        "pattern": null,
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 133,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 13.299999999999805,
+      "file": "traces/14-on.json.gz",
+      "forecasts_enabled": true,
+      "frames": 134,
+      "id": "14-on",
+      "outcome": {
+        "criterion": "accepted_refusal",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "pair": "14",
+      "sha256": "e5c995ed82a82c522fb319e10d7bd585a1cc128e6932f739f0334c4500fdf55e"
+    },
+    {
+      "bytes": 114354,
+      "case": {
+        "family": "nominal",
+        "pattern": "recovery",
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 244,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 24.35999999999957,
+      "file": "traces/15-off.json.gz",
+      "forecasts_enabled": false,
+      "frames": 245,
+      "id": "15-off",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2014.9431329226354,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "15",
+      "sha256": "f199738d3a80ef37ae7e79ba7251bc232ccdf5be367eb403f0b6770c6fc21884"
+    },
+    {
+      "bytes": 114426,
+      "case": {
+        "family": "nominal",
+        "pattern": "recovery",
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 244,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 24.35999999999957,
+      "file": "traces/15-on.json.gz",
+      "forecasts_enabled": true,
+      "frames": 245,
+      "id": "15-on",
+      "outcome": {
+        "criterion": "delivery",
+        "delivered_kg": 2014.9431329226354,
+        "full_success": true,
+        "passed_as_recorded": true,
+        "reason": "success"
+      },
+      "pair": "15",
+      "sha256": "162cd1adf4b042be44f801ed1012954d1dfd44aba00539aed54881f7230c0654"
+    },
+    {
+      "bytes": 66252,
+      "case": {
+        "family": "nominal",
+        "pattern": "carry_loss",
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 200,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 19.999999999999662,
+      "file": "traces/16-off.json.gz",
+      "forecasts_enabled": false,
+      "frames": 201,
+      "id": "16-off",
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "pair": "16",
+      "sha256": "350b08c4851d81fcbab0ff1ed328e10664d19e9018863c7a93dec05fde128c46"
+    },
+    {
+      "bytes": 66274,
+      "case": {
+        "family": "nominal",
+        "pattern": "carry_loss",
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 200,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 19.999999999999662,
+      "file": "traces/16-on.json.gz",
+      "forecasts_enabled": true,
+      "frames": 201,
+      "id": "16-on",
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "pair": "16",
+      "sha256": "d991ea9a6070ef439d3f45baa973fe90515c22e817e08f7e544d51aece2ff832"
+    },
+    {
+      "bytes": 15515,
+      "case": {
+        "family": "nominal",
+        "pattern": "stale_clearance",
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 102,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 10.199999999999871,
+      "file": "traces/17-off.json.gz",
+      "forecasts_enabled": false,
+      "frames": 103,
+      "id": "17-off",
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "pair": "17",
+      "sha256": "f176ac0014564b5075ade3c30a19bb441cb46b0dfbb9a2a4bb12d8557728bf99"
+    },
+    {
+      "bytes": 15531,
+      "case": {
+        "family": "nominal",
+        "pattern": "stale_clearance",
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 102,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 10.199999999999871,
+      "file": "traces/17-on.json.gz",
+      "forecasts_enabled": true,
+      "frames": 103,
+      "id": "17-on",
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "pair": "17",
+      "sha256": "13dbd91dfb4cecf6a4e96a1ea6dac50d734b6fbb282ca87aaf518d2145d95ef4"
+    },
+    {
+      "bytes": 33583,
+      "case": {
+        "family": "nominal",
+        "pattern": "old_clearance",
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 139,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 13.899999999999793,
+      "file": "traces/18-off.json.gz",
+      "forecasts_enabled": false,
+      "frames": 140,
+      "id": "18-off",
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "pair": "18",
+      "sha256": "8042e85a9eb62b6aeadd1790ad5ce270cebe824bdba1906c35608e5da7af75e2"
+    },
+    {
+      "bytes": 33590,
+      "case": {
+        "family": "nominal",
+        "pattern": "old_clearance",
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 139,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 13.899999999999793,
+      "file": "traces/18-on.json.gz",
+      "forecasts_enabled": true,
+      "frames": 140,
+      "id": "18-on",
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "pair": "18",
+      "sha256": "63579d6c8f09ea7db63b052e8719bb4a2e3db86f07c65b5236eb4e290e44c981"
+    },
+    {
+      "bytes": 33073,
+      "case": {
+        "family": "nominal",
+        "pattern": "missing_clearance",
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 139,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 13.899999999999793,
+      "file": "traces/19-off.json.gz",
+      "forecasts_enabled": false,
+      "frames": 140,
+      "id": "19-off",
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "pair": "19",
+      "sha256": "2132083f584f8d74c0c45bc9d032491a8e0f9e9c31b0dbc3fee8f05d41ff28de"
+    },
+    {
+      "bytes": 33075,
+      "case": {
+        "family": "nominal",
+        "pattern": "missing_clearance",
+        "seed": 19020,
+        "source": "learned_linear"
+      },
+      "counts": {
+        "accepted": 0,
+        "accepted_measured": 0,
+        "accepted_measured_high_error": 0,
+        "available": 0,
+        "decisions": 139,
+        "measured": 0,
+        "measured_high_error": 0,
+        "partial_withheld": 0
+      },
+      "duration_s": 13.899999999999793,
+      "file": "traces/19-on.json.gz",
+      "forecasts_enabled": true,
+      "frames": 140,
+      "id": "19-on",
+      "outcome": {
+        "criterion": "stop",
+        "delivered_kg": 0.0,
+        "full_success": false,
+        "passed_as_recorded": true,
+        "reason": ""
+      },
+      "pair": "19",
+      "sha256": "726cc0ae5012d3a730e6bccf4162804a3b45558049032851c7e026ab2fe906b3"
+    }
+  ],
+  "feedback_sha256": "b93d68870a8cd9b5e52634ccd8ef50af664b43c2ccd4f2023aa9f7a8fb18352b",
+  "field_validation": false,
+  "forecast_source": "noise_balanced_causal_stability_load_mixture",
+  "live_inference": false,
+  "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
+  "runtime_sha256": "fec1cfb29bf1bd820b2289de2aede57017adfc5dfc4ac0ef8eb7dc4713d849a0",
+  "schema": "kessel.recorded-sensor-demo-1",
+  "scope": {
+    "controller": "learned_linear",
+    "families": [
+      "blocked",
+      "high_resistance",
+      "low",
+      "low_grip",
+      "nominal",
+      "range_impaired",
+      "receiver_far",
+      "receiver_left",
+      "ridge",
+      "rubble",
+      "start_offset",
+      "steep"
+    ],
+    "initial_feasibility_required": true,
+    "patterns": [
+      null
+    ]
+  },
+  "sensor_study_sha256": "9ff43d0b40b35ea81202edbe0a3eb6197e9c975a337807f1c919164e2b8b671b",
+  "source_kind": "recorded_synthetic",
+  "threshold": 0.508733245991731
+}
