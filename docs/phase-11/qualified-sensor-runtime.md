@@ -105,3 +105,8 @@ reset/stale requests and normal runtime admission without binding a socket.
 Presentation tests cover measured misses, refusals, incomplete horizons and
 independent inference/visibility settings. Browser, GPU and human visual acceptance
 are outside these checks; #351/#385 remain open.
+
+[Offline trace review](qualified-sensor-trace-review.md) checks later downloaded
+exports without starting the simulator. It separates exact retained-member bytes
+from internally consistent receipt references, retains unfinished outcomes and
+measured misses, and audits all forty saved traces without new inference or physics.

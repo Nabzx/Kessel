@@ -394,3 +394,12 @@ The optional 8098 service requires both model and runtime receipts before bindin
 verification starts no service or browser. Forecasts never influence actions,
 recorded scope stays finite and #351/#385 remain open. See
 docs/phase-11/qualified-sensor-runtime.md.
+
+ADR-0106 adds read-only offline review of qualified sensor exports. Exact raw-byte
+matches to the verified runtime capsule retain saved-member identity. Later exports
+can only have internally consistent receipt references, not authenticated origin.
+The checker preserves unfinished evaluation as null, distinguishes stop/hold from
+delivery and recomputes received errors without inference or physical replay.
+Its forty-trace derived audit preserves all 118 accepted complete high-error
+comparisons and eight shortened comparisons. See
+docs/phase-11/qualified-sensor-trace-review.md.
