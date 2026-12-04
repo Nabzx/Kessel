@@ -140,6 +140,8 @@ class SensorTraceReviewTests(unittest.TestCase):
         self.assertEqual(json.loads(out.getvalue())['saved_member'],'00-on.json.gz'); self.assertEqual(err.getvalue(),'')
         with patch.object(REVIEW,'load_context') as load,contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(REVIEW.main(['--trace',str(ROOT.parent/'outside.json')]),1); load.assert_not_called()
+        with patch.object(REVIEW,'load_context') as load,patch.object(REVIEW,'read_local',return_value=b'\x1f\x8b\x08\x00'+b'\x00'*6+b'\x07'),contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(REVIEW.main(['--trace','.local/corrupt.json.gz']),1); load.assert_not_called()
         with patch.object(REVIEW,'load_context',return_value=self.context),contextlib.redirect_stderr(io.StringIO()),contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(REVIEW.main(['--saved','../bad']),1)
         self.assertNotIn('torch',sys.modules); self.assertNotIn('kessel_lab.qualified_sensor_runtime',sys.modules)

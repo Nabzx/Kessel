@@ -5,7 +5,7 @@
   "kind": "qualified_sensor_saved_trace_audit_v1",
   "model_inference_calls": 0,
   "new_physical_decisions": 0,
-  "reviewer_sha256": "fc1848e0ece486a247cae093ddfe8c809dd6c10fe21657b742e6c9cb0c5e06ec",
+  "reviewer_sha256": "1488e360c8568d70461a0e9d2759bfbc8e9cac353cc07b3d43e62421c8854b79",
   "runtime_receipt_sha256": "8516c1ce37ebc7191d90af54f8de276fb058197f1e9e31e109560261f9e23860",
   "sockets_bound": 0,
   "source_kind": "recorded_synthetic",

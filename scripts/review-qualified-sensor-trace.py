@@ -11,6 +11,7 @@ import math
 from pathlib import Path
 import sys
 import zipfile
+import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
 D = ROOT/'docs/phase-11/qualified-sensor-live-evidence'
@@ -273,7 +274,7 @@ def main(argv=None):
             print('Qualified sensor trace audit: forty saved traces checked without inference or physics')
         else: print(json.dumps(result,sort_keys=True,indent=2,allow_nan=False))
         return 0
-    except (ValueError,KeyError,TypeError,IndexError,OSError,EOFError,RecursionError,AssertionError,zipfile.BadZipFile) as error:
+    except (ValueError,KeyError,TypeError,IndexError,OSError,EOFError,RecursionError,AssertionError,zipfile.BadZipFile,zlib.error) as error:
         print('Trace review refused: '+str(error),file=sys.stderr); return 1
 
 
