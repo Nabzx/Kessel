@@ -26,6 +26,12 @@ pause playback. The final recorded frame stops without looping or selecting
 another case. Replay is explicit. Native controls preserve keyboard operation;
 reduced-motion changes pause playback and there is no automatic opening motion.
 
+If 3D graphics cannot start, the viewer shows an error and a reload control rather
+than leaving a broken page. If the graphics context is lost, playback stops,
+pending recording loads are cancelled, prior readouts are cleared and the animation
+loop stops. Late responses cannot restore stale data. Recovery requires choosing
+Reload viewer; the page never reloads itself or resumes playback automatically.
+
 ## What the scene shows
 
 The solid loader and material surface use the exact saved physical state. There
@@ -79,7 +85,7 @@ metadata, modifies frozen evidence or calls a model/physical kernel.
 
     python3 scripts/prepare-recorded-sensor-demo.py --check
     node --check docs/phase-11/recorded-sensor-demo/viewer.js
-    node --test scripts/tests/recorded-sensor.test.mjs
+    node --test scripts/tests/recorded-sensor.test.mjs scripts/tests/recorded-sensor-startup.test.mjs
 
 `--check` is read-only. To reproduce the data copies intentionally, use `--write`;
 this writes only the fixed catalogue, manifest and forty trace paths in the
@@ -91,6 +97,11 @@ Tests check all forty recordings, exact forecast/command-to-frame alignment,
 accepted measured misses, withheld terminal comparisons, separate hold outcomes,
 control equality across toggles, pause/seek/pace, stale responses, original-byte
 downloads, bad integrity, bounded decompression, markup and local dependencies.
+The startup regression harness executes the actual viewer entry point with
+in-process DOM and graphics stubs. It covers renderer-construction failure,
+context loss during playback/catalogue/trace loading, cancellation, late responses
+and explicit reload recovery. It creates no real DOM, browser or graphics context
+and does not establish rendering or GPU compatibility.
 No browser, screenshot, GPU or human visual acceptance is claimed. Visual reviews
 #351/#385 and publication remain open. See
 [ADR-0107](../adr/0107-recorded-qualified-sensor-playback.md).
