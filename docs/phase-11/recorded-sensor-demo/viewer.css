@@ -5,4 +5,5 @@
 .pace-setting{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
 .pace-setting select{padding:5px;color:var(--ink);background:var(--ground);border:1px solid var(--rule);font:inherit}
 .pace-setting select:focus-visible{outline:2px solid var(--ore);outline-offset:4px}
+.recorded-link{display:inline-block;margin-top:8px;font-size:13px}
 @media(max-width:700px){.recorded-timeline{grid-template-columns:1fr;gap:4px}.playback{flex-wrap:wrap}}

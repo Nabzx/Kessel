@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import vm from 'node:vm';
 import {RecordingSelection,snapshot} from '../../docs/phase-11/recorded-sensor-demo/recording.mjs';
+import {readLink,linkFor} from '../../docs/phase-11/recorded-sensor-demo/links.mjs';
 import {present,command,ghostForecast} from '../../docs/phase-11/qualified-sensor-demo/presentation.mjs';
 
 const base=new URL('../../docs/phase-11/recorded-sensor-demo/',import.meta.url);
@@ -15,7 +16,8 @@ const source=readFileSync(new URL('viewer.js',base),'utf8').replace(/^import [^\
 const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return {promise,resolve,reject};};
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 
-function harness({failGraphics=false,loadCatalogue=async()=>catalogue,loadRecording=async()=>({trace,raw,entry})}={}){
+function recordingFor(selected){const bytes=readFileSync(new URL(selected.file,base));return {trace:JSON.parse(gunzipSync(bytes)),raw:bytes,entry:selected};}
+function harness({failGraphics=false,loadCatalogue=async()=>catalogue,loadRecording=async selected=>recordingFor(selected),href='https://example.test/docs/phase-11/recorded-sensor-demo/'}={}){
   const events=new Map(),frames=new Map(),elements=new Map();let nextFrame=0,reloads=0,fetches=0;
   class Element{
     constructor(id=''){this.id=id;this.value=id==='forecast-arm'?'on':id==='pace'?'1':'0';this.children=[];this.dataset={};this.attributes={};this.handlers={};this.checked=true;this.hidden=false;this.textContent='';}
@@ -25,7 +27,7 @@ function harness({failGraphics=false,loadCatalogue=async()=>catalogue,loadRecord
     append(child){this.children.push(child);if(this.value==='')this.value=child.value;}
     getBoundingClientRect(){return {left:this.id==='story'?900:0,top:this.id==='controls'?600:0,height:800};}
   }
-  const html=readFileSync(new URL('index.html',base),'utf8');for(const [,id] of html.matchAll(/\bid="([^"]+)"/g))elements.set(id,new Element(id));
+  const html=readFileSync(new URL('index.html',base),'utf8');for(const [tag,id] of html.matchAll(/<[^>]+\bid="([^"]+)"[^>]*>/g)){const node=new Element(id);node.hidden=/\shidden(?:\s|>)/.test(tag);node.disabled=/\sdisabled(?:\s|>)/.test(tag);elements.set(id,node);}
   elements.get('phases').children=Array.from({length:5},()=>new Element());
   const body=new Element(),document={body,hidden:false,fonts:{ready:Promise.resolve()},getElementById:id=>elements.get(id),querySelector:name=>{if(!elements.has(name))elements.set(name,new Element(name));return elements.get(name);},createElement:()=>new Element(),addEventListener:(name,callback)=>events.set(name,callback)};
   class Vector{
@@ -39,13 +41,13 @@ function harness({failGraphics=false,loadCatalogue=async()=>catalogue,loadRecord
   class Camera{constructor(){this.position=new Vector();}setViewOffset(){}lookAt(){}updateMatrixWorld(){}updateProjectionMatrix(){}}
   class Renderer{constructor(){if(failGraphics)throw Error('WebGL unavailable');this.shadowMap={};}setPixelRatio(){}setSize(){}render(){}}
   const THREE={Scene:Group,Group,Color:class{},WebGLRenderer:Renderer,PerspectiveCamera:Camera,Vector3:Vector,Mesh,BufferGeometry:Geometry,PlaneGeometry:Geometry,Float32BufferAttribute:class{},MeshStandardMaterial:Material,MeshBasicMaterial:Material};
-  const sandbox={THREE,RecordingSelection,snapshot,loadCatalogue,loadRecording:(e,c,options)=>loadRecording(e,options),present,command,ghostForecast,
+  const sandbox={THREE,RecordingSelection,snapshot,readLink,linkFor,loadCatalogue,loadRecording:(e,c,options)=>loadRecording(e,options),present,command,ghostForecast,
     lightRig(){},box(size,position,material,parent){parent.add(new Mesh(new Geometry(),material));},heightField:()=>({volume:0,positions:[]}),
     createReferenceLoader:()=>({root:new Group(),apply(){}}),texture:async()=>null,authoredAsset:async()=>null,
     fetch:async()=>{fetches++;return {ok:true,json:async()=>({assets:{ore:'ore',floor:'floor',loader:'loader'},visuals:{authored:{reference_loader:'rig'}}})};},
     document,innerWidth:1280,innerHeight:800,devicePixelRatio:1,Float32Array,URL,Blob,AbortController,setTimeout,
     addEventListener:(name,callback)=>events.set(name,callback),matchMedia:()=>({addEventListener:(name,callback)=>events.set('motion',callback)}),
-    location:{reload(){reloads++;}},requestAnimationFrame:callback=>{frames.set(++nextFrame,callback);return nextFrame;},cancelAnimationFrame:id=>frames.delete(id)};
+    location:{href,reload(){reloads++;}},requestAnimationFrame:callback=>{frames.set(++nextFrame,callback);return nextFrame;},cancelAnimationFrame:id=>frames.delete(id)};
   const context=vm.createContext(sandbox);let uncaught=null;try{vm.runInContext(source,context,{timeout:1000});}catch(error){uncaught=error;}
   return {elements,frames,events,document,uncaught,get reloads(){return reloads;},get fetches(){return fetches;},loss(){let prevented=false;elements.get('world').handlers.webglcontextlost?.({preventDefault(){prevented=true;}});return prevented;}};
 }
@@ -63,6 +65,7 @@ test('context loss clears active playback and leaves recovery to an explicit rel
   const lateTick=[...h.frames.values()][0];assert.equal(h.loss(),true);assert.equal(h.frames.size,0);
   assert.equal(h.elements.get('play').disabled,true);assert.equal(h.elements.get('export').disabled,true);assert.equal(h.elements.get('recording').disabled,true);
   assert.equal(h.document.body.dataset.ready,'false');assert.match(h.elements.get('error').textContent,/graphics|3D|context/i);
+  assert.equal(h.elements.get('permalink').hidden,true);
   lateTick(1000);assert.equal(h.frames.size,0);assert.equal(h.elements.get('payload').textContent,'Not loaded');
   assert.equal(h.reloads,0);h.elements.get('retry').onclick();assert.equal(h.reloads,1);
 });
@@ -84,4 +87,38 @@ test('a late catalogue failure cannot replace the graphics-loss recovery message
   const pending=deferred(),h=harness({loadCatalogue:()=>pending.promise});h.loss();const message=h.elements.get('error').textContent;
   pending.reject(Error('late network failure'));await settle();assert.equal(h.elements.get('error').textContent,message);
   assert.equal(h.frames.size,0);assert.equal(h.reloads,0);
+});
+
+test('an exact decision link restores the recording, pace and visibility while paused',async()=>{
+  const h=harness({href:'https://example.test/docs/phase-11/recorded-sensor-demo/?recording=00-off&decision=7&pace=2&forecast=hide'});await settle();
+  assert.equal(h.uncaught,null);assert.equal(h.document.body.dataset.ready,'true');assert.equal(h.elements.get('forecast-arm').value,'off');
+  assert.equal(Number(h.elements.get('timeline').value),7);assert.equal(h.elements.get('pace').value,'2');assert.equal(h.elements.get('show-forecast').checked,false);
+  assert.equal(h.elements.get('play').textContent,'Play recording');assert.equal(h.elements.get('permalink').hidden,false);
+  const link=readLink(h.elements.get('permalink').href,catalogue);assert.equal(link.entry.id,'00-off');assert.equal(link.decision,7);assert.equal(link.showForecast,false);
+});
+
+test('a terminal decision link stays at the terminal frame until explicit replay',async()=>{
+  const last=trace.frames.length-1,h=harness({href:`https://example.test/docs/phase-11/recorded-sensor-demo/?decision=${last}`});await settle();
+  assert.equal(Number(h.elements.get('timeline').value),last);assert.equal(h.elements.get('play').textContent,'Replay recording');assert.equal(h.elements.get('step').disabled,true);
+  h.elements.get('play').onclick();assert.equal(Number(h.elements.get('timeline').value),0);assert.equal(h.elements.get('play').textContent,'Pause');
+});
+
+test('invalid links display no recording and allow explicit selection recovery',async()=>{
+  let loads=0;const h=harness({href:'https://example.test/docs/phase-11/recorded-sensor-demo/?decision=9999',loadRecording:async selected=>{loads++;return recordingFor(selected);}});await settle();
+  assert.equal(loads,0);assert.equal(h.document.body.dataset.ready,'false');assert.match(h.elements.get('error').textContent,/Invalid recording link/);assert.equal(h.elements.get('permalink').hidden,true);
+  await h.elements.get('retry').onclick();assert.equal(loads,1);assert.equal(h.document.body.dataset.ready,'true');assert.equal(Number(h.elements.get('timeline').value),0);
+  assert.equal(readLink(h.elements.get('permalink').href,catalogue).decision,0);assert.equal(h.reloads,0);
+});
+
+test('retry after a failed linked download retains its requested decision',async()=>{
+  let loads=0;const h=harness({href:'https://example.test/docs/phase-11/recorded-sensor-demo/?decision=7&pace=2',loadRecording:async selected=>{if(!loads++)throw Error('download unavailable');return recordingFor(selected);}});await settle();
+  assert.equal(h.document.body.dataset.ready,'false');assert.equal(h.elements.get('permalink').hidden,true);
+  await h.elements.get('retry').onclick();assert.equal(Number(h.elements.get('timeline').value),7);assert.equal(h.elements.get('pace').value,'2');assert.equal(h.elements.get('play').textContent,'Play recording');
+});
+
+test('a late linked selection cannot change the replacement recording or its share link',async()=>{
+  const pending=deferred();const h=harness({href:'https://example.test/docs/phase-11/recorded-sensor-demo/?decision=7',loadRecording:async selected=>selected.id==='00-on'?pending.promise:recordingFor(selected)});await settle();
+  h.elements.get('recording').value='13';await h.elements.get('recording').onchange();
+  assert.equal(readLink(h.elements.get('permalink').href,catalogue).entry.id,'13-on');assert.equal(Number(h.elements.get('timeline').value),0);
+  pending.resolve({trace,raw,entry});await settle();assert.equal(readLink(h.elements.get('permalink').href,catalogue).entry.id,'13-on');assert.equal(Number(h.elements.get('timeline').value),0);
 });
