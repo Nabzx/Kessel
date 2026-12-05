@@ -124,7 +124,7 @@ jobs:
       - name: Review saved qualified sensor exports without simulation
         run: python3 scripts/review-qualified-sensor-trace.py --audit --check docs/phase-11/qualified-sensor-trace-audit.json
       - name: Verify static recorded sensor playback
-        run: python3 scripts/prepare-recorded-sensor-demo.py --check && node --check docs/phase-11/recorded-sensor-demo/viewer.js && node --test scripts/tests/recorded-sensor.test.mjs scripts/tests/recorded-sensor-startup.test.mjs
+        run: python3 scripts/prepare-recorded-sensor-demo.py --check && node --check docs/phase-11/recorded-sensor-demo/viewer.js && node --test scripts/tests/recorded-sensor.test.mjs scripts/tests/recorded-sensor-startup.test.mjs scripts/tests/recorded-sensor-links.test.mjs
       - name: Verify bounded walkthrough acceptance review
         run: python3 scripts/verify-acceptance-review.py && node --check docs/phase-11/acceptance-review/review.js
       - name: Verify recorded demo bundles
