@@ -4,10 +4,11 @@ import {authoredAsset} from '../../../js/authored-assets.js';
 import {texture,box,lightRig} from '../../../js/scene-utils.js';
 import {heightField} from '../../../js/height-field.js';
 import {loadCatalogue,loadRecording,RecordingSelection,snapshot} from './recording.mjs';
+import {readLink,linkFor} from './links.mjs';
 import {present,command,ghostForecast} from '../qualified-sensor-demo/presentation.mjs';
 const $=id=>document.getElementById(id);
 const selection=new RecordingSelection((entry,options)=>loadRecording(entry,catalogue,options));
-let loader,ghost,pile,receiver,frame,boundRun=null,catalogue=null,scene,root,renderer,camera,boundaries,graphicsFailed=true,graphicsError=null,animationFrame=null;
+let loader,ghost,pile,receiver,frame,boundRun=null,catalogue=null,scene,root,renderer,camera,boundaries,graphicsFailed=true,graphicsError=null,animationFrame=null,requestedDecision=0;
 function initialiseGraphics(){
 scene=new THREE.Scene();scene.background=new THREE.Color('#050a0c');
 root=new THREE.Group();root.visible=false;scene.add(root);lightRig(root,22,'mine');
@@ -39,6 +40,7 @@ function controls(){
 function draw(){
   controls();const value=selection.value;
   if(graphicsFailed||!value||!loader){if(root)root.visible=false;if(!graphicsFailed&&renderer&&camera)renderer.render(scene,camera);$('clock').textContent='0.00 s';$('timeline').value=0;
+    $('permalink').hidden=true;
     $('timeline').max=0;$('timeline').setAttribute('aria-valuetext','No recording loaded');$('description').textContent=selection.pending?'Checking the selected recording.':'Choose a saved run to inspect.';
     [...$('phases').children].forEach(element=>element.setAttribute('aria-current','false'));document.querySelector('.forecast-summary').dataset.error='false';
     for(const id of ['payload','delivered','forecast-position','forecast-speed','forecast-load','forecast-height','forecast-score','forecast-history','identity','decision-count'])$(id).textContent='Not loaded';
@@ -63,15 +65,17 @@ function draw(){
   $('decision-count').textContent=`Recorded decision ${selection.clock.index} of ${trace.frames.length-1}. Seed ${trace.scenario.seed}.`;
   $('identity').textContent=`Saved member ${entry.id}.json.gz. Recording SHA-256 ${entry.sha256}. Sensor checkpoint SHA-256 ${trace.forecast_checkpoint_sha256}. Runtime receipt SHA-256 ${catalogue.runtime_receipt_sha256}. Sensor study SHA-256 ${trace.sensor_study_sha256}.`;
   $('timeline').max=trace.frames.length-1;$('timeline').value=selection.clock.index;$('timeline').setAttribute('aria-valuetext',`Recorded decision ${selection.clock.index} of ${trace.frames.length-1}, ${frame.t_s.toFixed(2)} seconds`);
+  $('permalink').href=linkFor(location.href,{entry,decision:selection.clock.index,pace:selection.clock.pace,showForecast:$('show-forecast').checked});$('permalink').hidden=false;
   [...$('phases').children].forEach((element,index)=>element.setAttribute('aria-current',index===frame.phase?'step':'false'));renderer.render(scene,camera);
 }
 function error(e){selection.clock?.pause();$('error').hidden=false;$('error').textContent=`Recording unavailable. ${e.message}`;$('retry').hidden=false;$('retry').textContent=graphicsFailed||!loader?'Reload viewer':'Retry recording';document.body.dataset.error='true';draw();}
 function graphicsLoss(event){event.preventDefault();graphicsFailed=true;selection.clear();if(animationFrame!==null)cancelAnimationFrame(animationFrame);animationFrame=null;graphicsError=Error('The 3D graphics context was lost. Playback stopped. Reload the viewer to restore it.');error(graphicsError);}
-async function choose(){
+async function choose(decision=0){
   if(graphicsFailed)return;
+  requestedDecision=decision;
   $('error').hidden=$('retry').hidden=true;document.body.dataset.error='false';
   const entry=catalogue.entries.find(e=>e.id===`${$('recording').value}-${$('forecast-arm').value}`);
-  try{const pending=selection.select(entry);draw();const loaded=await pending;if(!loaded||graphicsFailed)return;selection.clock.setPace(Number($('pace').value));boundRun=null;draw();}
+  try{const pending=selection.select(entry);draw();const loaded=await pending;if(!loaded||graphicsFailed)return;selection.clock.setPace(Number($('pace').value));selection.clock.seek(decision);boundRun=null;draw();}
   catch(e){error(e);}
 }
 function download(){const {raw,entry}=selection.download();draw();const url=URL.createObjectURL(new Blob([raw],{type:'application/gzip'})),link=document.createElement('a');link.href=url;link.download=`kessel-recorded-${entry.id}.json.gz`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
@@ -86,10 +90,12 @@ async function start(){
     if(graphicsFailed)return;
     loader=createReferenceLoader(model,ore,asset);root.add(loader.root);ghost=createReferenceLoader(model,ore,asset?.clone()||null);ghost.root.traverse(o=>{if(o.isMesh){o.material=new THREE.MeshBasicMaterial({color:0xd6a867,wireframe:true,transparent:true,opacity:.6,depthTest:false});o.renderOrder=2;}});ghost.root.visible=false;root.add(ghost.root);pile=surface(ore,0xb1a08a);receiver=surface(ore,0xa99c86);
     const ground=new THREE.Mesh(new THREE.PlaneGeometry(36,14),new THREE.MeshStandardMaterial({map:floor,color:0x67736d,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.set(3,-.012,0);ground.receiveShadow=true;root.add(ground);
-    await document.fonts.ready;if(graphicsFailed)return;await choose();document.body.dataset.ready=String(!graphicsFailed&&!!selection.value);
+    await document.fonts.ready;if(graphicsFailed)return;
+    const link=readLink(location.href,catalogue);$('recording').value=link.entry.pair;$('forecast-arm').value=link.entry.forecasts_enabled?'on':'off';$('pace').value=String(link.pace);$('show-forecast').checked=link.showForecast;
+    await choose(link.decision);document.body.dataset.ready=String(!graphicsFailed&&!!selection.value);
   }catch(e){if(!graphicsError)error(e);}
 }
-$('recording').onchange=$('forecast-arm').onchange=choose;$('retry').onclick=()=>!graphicsFailed&&catalogue&&loader?choose():location.reload();$('show-forecast').onchange=draw;
+$('recording').onchange=$('forecast-arm').onchange=()=>choose();$('retry').onclick=()=>!graphicsFailed&&catalogue&&loader?choose(requestedDecision):location.reload();$('show-forecast').onchange=draw;
 $('timeline').oninput=()=>{selection.clock?.seek(Number($('timeline').value));draw();};$('step').onclick=()=>{selection.clock?.step();draw();};
 $('play').onclick=()=>{const c=selection.clock;if(!c)return;c.paused?c.play():c.pause();draw();};$('pace').onchange=()=>{selection.clock?.setPace(Number($('pace').value));draw();};$('export').onclick=download;
 addEventListener('resize',fit);document.addEventListener('visibilitychange',()=>{if(document.hidden){selection.clock?.pause();draw();}});matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{selection.clock?.pause();draw();});

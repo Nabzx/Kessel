@@ -230,3 +230,6 @@ from internally consistent, unauthenticated later exports.
 [Recorded sensor playback](0107-recorded-qualified-sensor-playback.md) defines a
 separate static viewer of all forty verified traces with exact-frame playback,
 hash-checked loading and original-byte downloads.
+
+[Recorded decision links](0108-recorded-decision-links.md) adds paused exact-frame
+links through catalogue IDs, with strict bounds and native browser sharing.

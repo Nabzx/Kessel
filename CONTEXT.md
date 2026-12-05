@@ -412,3 +412,10 @@ pause/seek/pace, stale-response protection and original-byte downloads preserve
 measured misses and separate stop/hold outcomes. Packaging adds no physical or
 model queries. Human visuals and publication remain open. See
 docs/phase-11/recorded-sensor-playback.md.
+
+ADR-0108 adds exact-decision links to the isolated recorded viewer. Links resolve
+only existing catalogue IDs and bounded saved-frame indices, preserve pace/pose
+visibility and always open paused. Native sharing adds no external service or
+clipboard prompt. Invalid links require explicit recovery; download retry retains
+the requested frame and stale responses cannot replace the current link. Existing
+recordings, numerical sources and open human visual reviews remain unchanged.

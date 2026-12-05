@@ -26,6 +26,26 @@ pause playback. The final recorded frame stops without looping or selecting
 another case. Replay is explicit. Native controls preserve keyboard operation;
 reduced-motion changes pause playback and there is no automatic opening motion.
 
+Use Link to this decision beside the timeline to open or copy the displayed
+recording and decision. The link also preserves pace and forecast-pose visibility.
+It always opens paused, including a link to the final frame. It uses ordinary
+browser navigation and copy-link commands, with no clipboard prompt or automatic
+address-bar updates. The link is hidden while data is unavailable or graphics fail.
+
+For example, on the same static server:
+
+    /docs/phase-11/recorded-sensor-demo/?recording=00-on&decision=7&pace=2&forecast=hide
+
+This selects decision 7 of the nominal forecast-on recording, with 2x pace ready
+for explicit playback and the forecast pose hidden. Query IDs are catalogue IDs,
+never file paths. Duplicate/malformed known parameters, unknown IDs and decisions
+outside that recording show an error without displaying a substitute. Choose a
+recording or use Retry recording to recover explicitly. A failed valid download
+retries at the same requested decision. Links without parameters keep the existing
+defaults. Unrelated query data, credentials and fragments are omitted from new
+share links. There is no autoplay parameter. See
+[ADR-0108](../adr/0108-recorded-decision-links.md).
+
 If 3D graphics cannot start, the viewer shows an error and a reload control rather
 than leaving a broken page. If the graphics context is lost, playback stops,
 pending recording loads are cancelled, prior readouts are cleared and the animation
@@ -85,7 +105,7 @@ metadata, modifies frozen evidence or calls a model/physical kernel.
 
     python3 scripts/prepare-recorded-sensor-demo.py --check
     node --check docs/phase-11/recorded-sensor-demo/viewer.js
-    node --test scripts/tests/recorded-sensor.test.mjs scripts/tests/recorded-sensor-startup.test.mjs
+    node --test scripts/tests/recorded-sensor.test.mjs scripts/tests/recorded-sensor-startup.test.mjs scripts/tests/recorded-sensor-links.test.mjs
 
 `--check` is read-only. To reproduce the data copies intentionally, use `--write`;
 this writes only the fixed catalogue, manifest and forty trace paths in the
@@ -102,6 +122,9 @@ in-process DOM and graphics stubs. It covers renderer-construction failure,
 context loss during playback/catalogue/trace loading, cancellation, late responses
 and explicit reload recovery. It creates no real DOM, browser or graphics context
 and does not establish rendering or GPU compatibility.
+Link tests cover all forty recordings' initial/middle/final bounds, settings,
+malformed/ambiguous parameters, exact paused restoration, terminal replay, explicit
+invalid-link recovery, download retry and stale responses.
 No browser, screenshot, GPU or human visual acceptance is claimed. Visual reviews
 #351/#385 and publication remain open. See
 [ADR-0107](../adr/0107-recorded-qualified-sensor-playback.md).
