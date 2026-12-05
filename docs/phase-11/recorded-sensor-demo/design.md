@@ -24,3 +24,8 @@ Start paused, with keyboard-accessible native controls and no automatic page-loa
 motion. Keep focus, responsive layout and reduced motion. Review uses pure tests
 and source/dependency checks; browser review is excluded by the standing user
 instruction, so no visual or GPU acceptance is asserted.
+
+Decision links use a single native text anchor beside the playback timeline.
+Retain the scene and instrument rail as the visual hierarchy. No share dialog,
+clipboard prompt, new panel or decorative treatment is needed. The link refers
+only to the displayed verified decision and opens paused.
