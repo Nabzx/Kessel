@@ -1,0 +1,87 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import vm from 'node:vm';
+import {RecordingSelection,snapshot} from '../../docs/phase-11/recorded-sensor-demo/recording.mjs';
+import {present,command,ghostForecast} from '../../docs/phase-11/qualified-sensor-demo/presentation.mjs';
+
+const base=new URL('../../docs/phase-11/recorded-sensor-demo/',import.meta.url);
+const catalogue=JSON.parse(readFileSync(new URL('catalogue.json',base))),entry=catalogue.entries.find(e=>e.id==='00-on');
+const raw=readFileSync(new URL(entry.file,base)),trace=JSON.parse(gunzipSync(raw));
+// Evaluate the actual viewer entry point with its imported hardware dependencies
+// injected below. This creates no browser, WebGL context, socket or animation loop.
+const source=readFileSync(new URL('viewer.js',base),'utf8').replace(/^import [^\n]+\n/gm,'');
+const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return {promise,resolve,reject};};
+const settle=()=>new Promise(resolve=>setImmediate(resolve));
+
+function harness({failGraphics=false,loadCatalogue=async()=>catalogue,loadRecording=async()=>({trace,raw,entry})}={}){
+  const events=new Map(),frames=new Map(),elements=new Map();let nextFrame=0,reloads=0,fetches=0;
+  class Element{
+    constructor(id=''){this.id=id;this.value=id==='forecast-arm'?'on':id==='pace'?'1':'0';this.children=[];this.dataset={};this.attributes={};this.handlers={};this.checked=true;this.hidden=false;this.textContent='';}
+    addEventListener(name,callback){this.handlers[name]=callback;}
+    setAttribute(name,value){this.attributes[name]=value;}
+    replaceChildren(){this.children=[];this.value='';}
+    append(child){this.children.push(child);if(this.value==='')this.value=child.value;}
+    getBoundingClientRect(){return {left:this.id==='story'?900:0,top:this.id==='controls'?600:0,height:800};}
+  }
+  const html=readFileSync(new URL('index.html',base),'utf8');for(const [,id] of html.matchAll(/\bid="([^"]+)"/g))elements.set(id,new Element(id));
+  elements.get('phases').children=Array.from({length:5},()=>new Element());
+  const body=new Element(),document={body,hidden:false,fonts:{ready:Promise.resolve()},getElementById:id=>elements.get(id),querySelector:name=>{if(!elements.has(name))elements.set(name,new Element(name));return elements.get(name);},createElement:()=>new Element(),addEventListener:(name,callback)=>events.set(name,callback)};
+  class Vector{
+    constructor(x=0,y=0,z=0){Object.assign(this,{x,y,z});}
+    normalize(){return this;}copy(){return this;}addScaledVector(){return this;}clone(){return new Vector();}project(){return new Vector();}set(){return this;}
+  }
+  class Group{constructor(){this.children=[];this.position=new Vector();this.rotation={};}add(o){this.children.push(o);}remove(o){this.children.splice(this.children.indexOf(o),1);}traverse(fn){fn(this);}}
+  class Geometry{dispose(){}setAttribute(){}computeVertexNormals(){}}
+  class Material{dispose(){}}
+  class Mesh extends Group{constructor(geometry,material){super();this.geometry=geometry;this.material=material;}}
+  class Camera{constructor(){this.position=new Vector();}setViewOffset(){}lookAt(){}updateMatrixWorld(){}updateProjectionMatrix(){}}
+  class Renderer{constructor(){if(failGraphics)throw Error('WebGL unavailable');this.shadowMap={};}setPixelRatio(){}setSize(){}render(){}}
+  const THREE={Scene:Group,Group,Color:class{},WebGLRenderer:Renderer,PerspectiveCamera:Camera,Vector3:Vector,Mesh,BufferGeometry:Geometry,PlaneGeometry:Geometry,Float32BufferAttribute:class{},MeshStandardMaterial:Material,MeshBasicMaterial:Material};
+  const sandbox={THREE,RecordingSelection,snapshot,loadCatalogue,loadRecording:(e,c,options)=>loadRecording(e,options),present,command,ghostForecast,
+    lightRig(){},box(size,position,material,parent){parent.add(new Mesh(new Geometry(),material));},heightField:()=>({volume:0,positions:[]}),
+    createReferenceLoader:()=>({root:new Group(),apply(){}}),texture:async()=>null,authoredAsset:async()=>null,
+    fetch:async()=>{fetches++;return {ok:true,json:async()=>({assets:{ore:'ore',floor:'floor',loader:'loader'},visuals:{authored:{reference_loader:'rig'}}})};},
+    document,innerWidth:1280,innerHeight:800,devicePixelRatio:1,Float32Array,URL,Blob,AbortController,setTimeout,
+    addEventListener:(name,callback)=>events.set(name,callback),matchMedia:()=>({addEventListener:(name,callback)=>events.set('motion',callback)}),
+    location:{reload(){reloads++;}},requestAnimationFrame:callback=>{frames.set(++nextFrame,callback);return nextFrame;},cancelAnimationFrame:id=>frames.delete(id)};
+  const context=vm.createContext(sandbox);let uncaught=null;try{vm.runInContext(source,context,{timeout:1000});}catch(error){uncaught=error;}
+  return {elements,frames,events,document,uncaught,get reloads(){return reloads;},get fetches(){return fetches;},loss(){let prevented=false;elements.get('world').handlers.webglcontextlost?.({preventDefault(){prevented=true;}});return prevented;}};
+}
+
+test('renderer startup failure becomes an accessible paused error without an animation loop',async()=>{
+  const h=harness({failGraphics:true});await settle();assert.equal(h.uncaught,null);
+  assert.equal(h.elements.get('error').hidden,false);assert.match(h.elements.get('error').textContent,/WebGL unavailable/);
+  assert.equal(h.elements.get('play').disabled,true);assert.equal(h.frames.size,0);assert.equal(h.document.body.dataset.ready,'false');
+  h.elements.get('retry').onclick();assert.equal(h.reloads,1);
+});
+
+test('context loss clears active playback and leaves recovery to an explicit reload',async()=>{
+  const h=harness();await settle();assert.equal(h.uncaught,null);assert.equal(h.document.body.dataset.ready,'true');
+  h.elements.get('play').onclick();assert.equal(h.elements.get('play').textContent,'Pause');assert.equal(h.frames.size,1);
+  const lateTick=[...h.frames.values()][0];assert.equal(h.loss(),true);assert.equal(h.frames.size,0);
+  assert.equal(h.elements.get('play').disabled,true);assert.equal(h.elements.get('export').disabled,true);assert.equal(h.elements.get('recording').disabled,true);
+  assert.equal(h.document.body.dataset.ready,'false');assert.match(h.elements.get('error').textContent,/graphics|3D|context/i);
+  lateTick(1000);assert.equal(h.frames.size,0);assert.equal(h.elements.get('payload').textContent,'Not loaded');
+  assert.equal(h.reloads,0);h.elements.get('retry').onclick();assert.equal(h.reloads,1);
+});
+
+test('context loss while the catalogue loads cannot start later scene or recording work',async()=>{
+  const pending=deferred();let loads=0;const h=harness({loadCatalogue:()=>pending.promise,loadRecording:async()=>{loads++;return {trace,raw,entry};}});
+  assert.equal(h.loss(),true);pending.resolve(catalogue);await settle();assert.equal(loads,0);assert.equal(h.fetches,0);
+  assert.equal(h.frames.size,0);assert.equal(h.document.body.dataset.ready,'false');assert.equal(h.elements.get('play').disabled,true);
+});
+
+test('a recording resolving after context loss is discarded and its request is cancelled',async()=>{
+  const pending=deferred();let signal;const h=harness({loadRecording:(e,options)=>{signal=options.signal;return pending.promise;}});
+  await settle();assert.ok(signal);assert.equal(signal.aborted,false);assert.equal(h.loss(),true);assert.equal(signal.aborted,true);
+  pending.resolve({trace,raw,entry});await settle();assert.equal(h.frames.size,0);assert.equal(h.document.body.dataset.ready,'false');
+  assert.equal(h.elements.get('payload').textContent,'Not loaded');assert.equal(h.elements.get('play').disabled,true);
+});
+
+test('a late catalogue failure cannot replace the graphics-loss recovery message',async()=>{
+  const pending=deferred(),h=harness({loadCatalogue:()=>pending.promise});h.loss();const message=h.elements.get('error').textContent;
+  pending.reject(Error('late network failure'));await settle();assert.equal(h.elements.get('error').textContent,message);
+  assert.equal(h.frames.size,0);assert.equal(h.reloads,0);
+});

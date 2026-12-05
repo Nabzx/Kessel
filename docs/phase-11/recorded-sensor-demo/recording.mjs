@@ -125,6 +125,7 @@ export class ReplayClock{
 
 export class RecordingSelection{
   constructor(load){this.load=load;this.value=null;this.clock=null;this.pending=false;this.generation=0;this.abort=null;}
+  clear(){this.generation++;this.clock?.pause();this.abort?.abort();this.abort=null;this.value=null;this.clock=null;this.pending=false;}
   async select(entry){const generation=++this.generation;this.clock?.pause();this.abort?.abort();this.abort=new AbortController();this.value=null;this.clock=null;this.pending=true;
     try{const value=await this.load(entry,{signal:this.abort.signal});if(generation!==this.generation)return null;this.value=value;this.clock=new ReplayClock(value.trace);this.pending=false;return value;}
     catch(error){if(generation!==this.generation)return null;this.pending=false;throw error;}}
