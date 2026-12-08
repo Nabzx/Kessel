@@ -88,4 +88,4 @@ Run headless user journeys across all forty cases and relevant failures, coverin
 
 ## Verification and completion
 
-Work is in progress. Items #478–#482 are implemented and awaiting a checked merge; the other fifteen remain open. Exact issue/status/commit references are retained in [the batch ledger](recorded-demo-engineering-batch.json). Tests use existing recorded data and in-process stubs only; no browser, GPU, model, physics or service is started.
+Work is in progress. Items #478–#482 are merged in PR #499. The next five (#483 and #485–#488) are implemented and awaiting a checked merge; the other ten remain open. Exact issue/status/commit references are retained in [the batch ledger](recorded-demo-engineering-batch.json). Tests use existing recorded data and in-process stubs only; no browser, GPU, model, physics or service is started.
