@@ -10,7 +10,7 @@ import {present,command,ghostForecast} from '../qualified-sensor-demo/presentati
 const $=id=>document.getElementById(id);
 const selection=new RecordingSelection((entry,options)=>loadRecording(entry,catalogue,options));
 let loader,ghost,pile,receiver,frame,boundRun=null,physicalKey=null,catalogue=null,scene,root,renderer,camera,boundaries,graphicsFailed=true,graphicsError=null,requestedDecision=0;
-const playback=new PlaybackLoop(requestAnimationFrame,cancelAnimationFrame,advance,error);
+const playback=new PlaybackLoop(requestAnimationFrame,cancelAnimationFrame,advance,graphicsFailure);
 function initialiseGraphics(){
 scene=new THREE.Scene();scene.background=new THREE.Color('#050a0c');
 root=new THREE.Group();root.visible=false;scene.add(root);lightRig(root,22,'mine');
@@ -25,7 +25,8 @@ camera.setViewOffset(w,h,w/2-(safe.l+safe.r)/2,h/2-(safe.t+safe.b)/2,w,h);
 const centre=new THREE.Vector3(3.5,1,0),direction=new THREE.Vector3(21,20.5,28).normalize();
 const corners=[];for(const x of [-11,18])for(const y of [0,3.4])for(const z of [-6,6])corners.push(new THREE.Vector3(x,y,z));
 let lo=5,hi=220;for(let i=0;i<36;i++){const d=(lo+hi)/2;camera.position.copy(centre).addScaledVector(direction,d);camera.lookAt(centre);camera.updateMatrixWorld();camera.updateProjectionMatrix();const p=corners.map(v=>v.clone().project(camera));if(p.every(v=>(v.x+1)*w/2>=safe.l&&(v.x+1)*w/2<=safe.r&&(1-v.y)*h/2>=safe.t&&(1-v.y)*h/2<=safe.b))hi=d;else lo=d;}
-renderer.render(scene,camera);}
+render();}
+function render(){if(graphicsFailed)return;try{renderer.render(scene,camera);}catch(error){graphicsFailure(Error(`3D rendering failed. Reload the viewer to restore it. ${error.message}`));}}
 function rebuild(){while(boundaries.children.length){const o=boundaries.children[0];boundaries.remove(o);o.geometry?.dispose();o.material?.dispose();}const s=frame.state,steel=new THREE.MeshStandardMaterial({color:0x596560,roughness:.8});for(const side of [-1,1])box([2*s[90],.5,.12],[s[88],.25,-s[89]+side*s[91]],steel,boundaries);box([.12,.5,2*s[91]],[s[88]+s[90],.25,-s[89]],steel,boundaries);
 for(const b of selection.value.trace.scenario.scene.obstacles)box([b[1]-b[0],2.8,b[3]-b[2]],[(b[0]+b[1])/2,1.4,-(b[2]+b[3])/2],new THREE.MeshStandardMaterial({color:0x8a6d52,roughness:1}),boundaries);}
 function controls(){
@@ -40,7 +41,7 @@ function controls(){
 }
 function draw(){
   controls();const value=selection.value;
-  if(graphicsFailed||!value||!loader){if(root)root.visible=false;if(!graphicsFailed&&renderer&&camera)renderer.render(scene,camera);$('clock').textContent='0.00 s';$('timeline').value=0;
+  if(graphicsFailed||!value||!loader){if(root)root.visible=false;if(!graphicsFailed&&renderer&&camera)render();$('clock').textContent='0.00 s';$('timeline').value=0;
     physicalKey=null;
     $('permalink').hidden=true;
     $('timeline').max=0;$('timeline').setAttribute('aria-valuetext','No recording loaded');$('description').textContent=selection.pending?'Checking the selected recording.':'Choose a saved run to inspect.';
@@ -52,6 +53,7 @@ function draw(){
     $('source').textContent=selection.pending?'Loading and checking recorded synthetic data.':'Recorded synthetic playback. No live inference.';return;}
   const {trace,entry}=value,{run,frame:display}=snapshot(trace,selection.clock.index);frame=display;root.visible=true;
   if(boundRun!==entry.id){boundRun=entry.id;rebuild();fit();}
+  if(graphicsFailed)return;
   const s=frame.state,p=present(run,frame),t=run.telemetry;
   const key=`${entry.id}:${selection.clock.index}`;
   if(physicalKey!==key){loader.apply(s.slice(0,7),frame.wheel_angles_rad,s[7]);pile(s.slice(15,79),s[79],s[80]);receiver(Array(64).fill(s[8]/(s[81]*4*s[90]*s[91])),s[88]-s[90],s[89]-s[91],s[90]/4,s[91]/4);physicalKey=key;}
@@ -69,10 +71,11 @@ function draw(){
   $('identity').textContent=`Saved member ${entry.id}.json.gz. Recording SHA-256 ${entry.sha256}. Sensor checkpoint SHA-256 ${trace.forecast_checkpoint_sha256}. Runtime receipt SHA-256 ${catalogue.runtime_receipt_sha256}. Sensor study SHA-256 ${trace.sensor_study_sha256}.`;
   $('timeline').max=trace.frames.length-1;$('timeline').value=selection.clock.index;$('timeline').setAttribute('aria-valuetext',`Recorded decision ${selection.clock.index} of ${trace.frames.length-1}, ${frame.t_s.toFixed(2)} seconds`);
   $('permalink').href=linkFor(location.href,{entry,decision:selection.clock.index,pace:selection.clock.pace,showForecast:$('show-forecast').checked});$('permalink').hidden=false;
-  [...$('phases').children].forEach((element,index)=>element.setAttribute('aria-current',index===frame.phase?'step':'false'));renderer.render(scene,camera);
+  [...$('phases').children].forEach((element,index)=>element.setAttribute('aria-current',index===frame.phase?'step':'false'));render();
 }
 function error(e){selection.clock?.pause();$('error').hidden=false;$('error').textContent=`Recording unavailable. ${e.message}`;$('retry').hidden=false;$('retry').textContent=graphicsFailed||!loader?'Reload viewer':'Retry recording';document.body.dataset.error='true';draw();}
-function graphicsLoss(event){event.preventDefault();graphicsFailed=true;selection.clear();playback.stop();graphicsError=Error('The 3D graphics context was lost. Playback stopped. Reload the viewer to restore it.');error(graphicsError);}
+function graphicsFailure(reason){graphicsFailed=true;selection.clear();playback.stop();graphicsError=reason;error(reason);}
+function graphicsLoss(event){event.preventDefault();graphicsFailure(Error('The 3D graphics context was lost. Playback stopped. Reload the viewer to restore it.'));}
 async function choose(decision=0){
   if(graphicsFailed)return;
   playback.stop();

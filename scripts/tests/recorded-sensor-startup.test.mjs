@@ -19,7 +19,7 @@ const settle=()=>new Promise(resolve=>setImmediate(resolve));
 
 function recordingFor(selected){const bytes=readFileSync(new URL(selected.file,base));return {trace:JSON.parse(gunzipSync(bytes)),raw:bytes,entry:selected};}
 function harness({failGraphics=false,loadCatalogue=async()=>catalogue,loadRecording=async selected=>recordingFor(selected),href='https://example.test/docs/phase-11/recorded-sensor-demo/'}={}){
-  const events=new Map(),frames=new Map(),elements=new Map();let nextFrame=0,reloads=0,fetches=0,loaderCalls=0,materialCalls=0,rigs=0;
+  const events=new Map(),frames=new Map(),elements=new Map();let nextFrame=0,reloads=0,fetches=0,loaderCalls=0,materialCalls=0,rigs=0,renderFailure=false;
   class Element{
     constructor(id=''){this.id=id;this.value=id==='forecast-arm'?'on':id==='pace'?'1':'0';this.children=[];this.dataset={};this.attributes={};this.handlers={};this.checked=true;this.hidden=false;this.textContent='';}
     addEventListener(name,callback){this.handlers[name]=callback;}
@@ -40,7 +40,7 @@ function harness({failGraphics=false,loadCatalogue=async()=>catalogue,loadRecord
   class Material{dispose(){}}
   class Mesh extends Group{constructor(geometry,material){super();this.geometry=geometry;this.material=material;}}
   class Camera{constructor(){this.position=new Vector();}setViewOffset(){}lookAt(){}updateMatrixWorld(){}updateProjectionMatrix(){}}
-  class Renderer{constructor(){if(failGraphics)throw Error('WebGL unavailable');this.shadowMap={};}setPixelRatio(){}setSize(){}render(){}}
+  class Renderer{constructor(){if(failGraphics)throw Error('WebGL unavailable');this.shadowMap={};}setPixelRatio(){}setSize(){}render(){if(renderFailure)throw Error('draw unavailable');}}
   const THREE={Scene:Group,Group,Color:class{},WebGLRenderer:Renderer,PerspectiveCamera:Camera,Vector3:Vector,Mesh,BufferGeometry:Geometry,PlaneGeometry:Geometry,Float32BufferAttribute:class{},MeshStandardMaterial:Material,MeshBasicMaterial:Material};
   const sandbox={THREE,RecordingSelection,snapshot,readLink,linkFor,PlaybackLoop,loadCatalogue,loadRecording:(e,c,options)=>loadRecording(e,options),present,command,ghostForecast,
     lightRig(){},box(size,position,material,parent){parent.add(new Mesh(new Geometry(),material));},createMaterialSurface:()=>()=>{materialCalls++;},
@@ -50,7 +50,7 @@ function harness({failGraphics=false,loadCatalogue=async()=>catalogue,loadRecord
     addEventListener:(name,callback)=>events.set(name,callback),matchMedia:()=>({addEventListener:(name,callback)=>events.set('motion',callback)}),
     location:{href,reload(){reloads++;}},requestAnimationFrame:callback=>{frames.set(++nextFrame,callback);return nextFrame;},cancelAnimationFrame:id=>frames.delete(id)};
   const context=vm.createContext(sandbox);let uncaught=null;try{vm.runInContext(source,context,{timeout:1000});}catch(error){uncaught=error;}
-  return {elements,frames,events,document,uncaught,get reloads(){return reloads;},get fetches(){return fetches;},get loaderCalls(){return loaderCalls;},get materialCalls(){return materialCalls;},loss(){let prevented=false;elements.get('world').handlers.webglcontextlost?.({preventDefault(){prevented=true;}});return prevented;}};
+  return {elements,frames,events,document,uncaught,failRender(){renderFailure=true;},get reloads(){return reloads;},get fetches(){return fetches;},get loaderCalls(){return loaderCalls;},get materialCalls(){return materialCalls;},loss(){let prevented=false;elements.get('world').handlers.webglcontextlost?.({preventDefault(){prevented=true;}});return prevented;}};
 }
 
 test('renderer startup failure becomes an accessible paused error without an animation loop',async()=>{
@@ -137,4 +137,8 @@ test('nonphysical controls do not rebuild unchanged recorded material or loader 
   h.elements.get('show-forecast').checked=false;h.elements.get('show-forecast').onchange();h.elements.get('pace').value='2';h.elements.get('pace').onchange();
   h.elements.get('play').onclick();h.elements.get('play').onclick();assert.equal(h.loaderCalls,1);assert.equal(h.materialCalls,2);
   h.elements.get('step').onclick();assert.equal(h.loaderCalls,2);assert.equal(h.materialCalls,4);
+});
+
+test('render failures during playback and resize clear data without recursive recovery errors',async()=>{
+  for(const trigger of ['play','resize']){const h=harness();await settle();h.failRender();assert.doesNotThrow(()=>trigger==='play'?h.elements.get('play').onclick():h.events.get('resize')());assert.equal(h.frames.size,0);assert.equal(h.document.body.dataset.ready,'false');assert.equal(h.elements.get('permalink').hidden,true);assert.match(h.elements.get('error').textContent,/rendering failed/);assert.equal(h.reloads,0);}
 });
