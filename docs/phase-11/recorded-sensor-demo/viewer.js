@@ -50,6 +50,7 @@ function draw(){
   if(graphicsFailed||!value||!loader){if(root)root.visible=false;if(!graphicsFailed&&renderer&&camera)render();$('clock').textContent='0.00 s';$('timeline').value=0;
     physicalKey=null;
     $('permalink').hidden=true;
+    $('command-description').textContent='No recorded controller is displayed.';
     $('recording-results').hidden=true;
     $('input-history').hidden=true;$('local-range').hidden=true;
     $('moment').replaceChildren();moments=[];

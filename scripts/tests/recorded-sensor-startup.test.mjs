@@ -71,6 +71,7 @@ test('context loss clears active playback and leaves recovery to an explicit rel
   assert.equal(h.elements.get('play').disabled,true);assert.equal(h.elements.get('export').disabled,true);assert.equal(h.elements.get('recording').disabled,true);
   assert.equal(h.document.body.dataset.ready,'false');assert.match(h.elements.get('error').textContent,/graphics|3D|context/i);
   assert.equal(h.elements.get('permalink').hidden,true);
+  assert.equal(h.elements.get('command-description').textContent,'No recorded controller is displayed.');
   lateTick(1000);assert.equal(h.frames.size,0);assert.equal(h.elements.get('payload').textContent,'Not loaded');
   assert.equal(h.reloads,0);h.elements.get('retry').onclick();assert.equal(h.reloads,1);
 });

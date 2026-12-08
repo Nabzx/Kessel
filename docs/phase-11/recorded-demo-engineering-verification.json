@@ -1,9 +1,9 @@
 {
   "kind": "verified_recorded_preview_v1",
   "files": 81,
-  "payload_bytes": 8875311,
-  "archive_bytes": 6335551,
-  "archive_sha256": "3bd5c683b627a27883d173704add48420d09f0fa5d2a6f7d97d21b41536dd691",
+  "payload_bytes": 8875392,
+  "archive_bytes": 6335561,
+  "archive_sha256": "4d1c04788acb87f064f14859bfe7417811c33433801ce11730d0dcd48c909b9e",
   "recordings": 40,
   "model_inference_calls": 0,
   "new_physical_decisions": 0,
@@ -16,5 +16,5 @@
   "headless_all_case_journeys": true,
   "native_visual_acceptance": false,
   "field_validation": false,
-  "artifact_path": ".local/demo-engineering-preview-final.zip"
+  "artifact_path": ".local/demo-engineering-preview-complete.zip"
 }
