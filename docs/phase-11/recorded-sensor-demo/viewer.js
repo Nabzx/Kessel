@@ -6,11 +6,13 @@ import {createMaterialSurface} from './material.mjs';
 import {loadCatalogue,loadRecording,RecordingSelection,snapshot} from './recording.mjs';
 import {readLink,linkFor} from './links.mjs';
 import {PlaybackLoop} from './playback.mjs';
+import {SceneDisposal} from './resources.mjs';
 import {present,command,ghostForecast} from '../qualified-sensor-demo/presentation.mjs';
 const $=id=>document.getElementById(id);
 const selection=new RecordingSelection((entry,options)=>loadRecording(entry,catalogue,options));
 let loader,ghost,pile,receiver,frame,boundRun=null,physicalKey=null,catalogue=null,scene,root,renderer,camera,boundaries,graphicsFailed=true,graphicsError=null,requestedDecision=0;
 const playback=new PlaybackLoop(requestAnimationFrame,cancelAnimationFrame,advance,graphicsFailure);
+const resources=new SceneDisposal();let pageLeft=false;
 function initialiseGraphics(){
 scene=new THREE.Scene();scene.background=new THREE.Color('#050a0c');
 root=new THREE.Group();root.visible=false;scene.add(root);lightRig(root,22,'mine');
@@ -76,6 +78,7 @@ function draw(){
 function error(e){selection.clock?.pause();$('error').hidden=false;$('error').textContent=`Recording unavailable. ${e.message}`;$('retry').hidden=false;$('retry').textContent=graphicsFailed||!loader?'Reload viewer':'Retry recording';document.body.dataset.error='true';draw();}
 function graphicsFailure(reason){graphicsFailed=true;selection.clear();playback.stop();graphicsError=reason;error(reason);}
 function graphicsLoss(event){event.preventDefault();graphicsFailure(Error('The 3D graphics context was lost. Playback stopped. Reload the viewer to restore it.'));}
+function leave(){if(pageLeft)return;pageLeft=true;graphicsFailure(Error('The viewer was left. Reload it to inspect recordings again.'));resources.release(root,renderer);root?.clear?.();loader=ghost=pile=receiver=frame=scene=root=renderer=camera=boundaries=catalogue=null;}
 async function choose(decision=0){
   if(graphicsFailed)return;
   playback.stop();
@@ -107,5 +110,6 @@ $('timeline').oninput=()=>{playback.stop();selection.clock?.seek(Number($('timel
 $('play').onclick=()=>{const c=selection.clock;if(!c)return;if(c.paused){c.play();playback.start();}else{c.pause();playback.stop();}draw();};$('pace').onchange=()=>{selection.clock?.setPace(Number($('pace').value));draw();};$('export').onclick=download;
 addEventListener('resize',fit);document.addEventListener('visibilitychange',()=>{if(document.hidden){playback.stop();selection.clock?.pause();draw();}});matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{playback.stop();selection.clock?.pause();draw();});
 $('world').addEventListener('webglcontextlost',graphicsLoss);
+addEventListener('pagehide',leave);addEventListener('pageshow',()=>{if(pageLeft)error(graphicsError);});
 function advance(dt){const c=selection.clock;if(graphicsFailed||document.hidden||!c||c.paused)return false;const index=c.index;c.update(dt);if(c.index!==index||c.paused)draw();return !c.paused&&!graphicsFailed;}
 start();
