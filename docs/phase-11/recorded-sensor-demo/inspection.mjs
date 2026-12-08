@@ -1,0 +1,19 @@
+import {present} from '../qualified-sensor-demo/presentation.mjs';
+export function recordedPresent(run,frame){const result=present(run,frame);return {...result,forecastStatus:!frame.forecast?(run.forecasts_enabled?'No forecast had been issued before this recorded decision.':'Forecast computation was disabled in this recording.'):result.forecastStatus.replace('control continues','recorded control continued').replace('Forecast computation is off for this run.','Forecast computation was disabled in this recording.').replace('waiting for the next sensor reading','no comparable next reading was recorded')};}
+export function controllerDescription(source){return source==='reference'?'Recorded controller: conventional feedback and planning. The table compares the recorded task proposal and applied commands.':'Recorded controller: fitted feedback with conventional planning and guards. The table compares the recorded task proposal and applied commands.';}
+export function eventsFor(trace){
+  const events=[{kind:'initial',index:0,label:'Initial state'}],seen=new Set(['initial']);
+  const add=(kind,index,label)=>{if(!seen.has(kind)){seen.add(kind);events.push({kind,index,label});}};
+  for(let i=0;i<trace.frames.length-1;i++){const row=trace.frames[i],f=row.forecast,index=i+1;
+    if(row.transfer.loaded_kg>1e-8)add('pickup',index,'First material pickup');
+    if(row.transfer.delivered_kg>1e-8)add('delivery',index,'First material delivery');
+    if(row.supervision.override)add('guard',index,'First guard takeover');
+    if(i&&trace.frames[i-1].supervision.override&&!row.supervision.override)add('recovery',index,'Guard recovery');
+    if(f.enabled&&f.refusal_reason)add('withheld',index,'First withheld forecast');
+    if(f.accepted&&f.measured_error?.within_recorded_error_limits===false)add('miss',index,'First accepted forecast miss');
+    if(f.comparison_scope==='partial_interval_outside_sensor_horizon')add('partial',index,'Short terminal comparison');
+  }
+  const criterion=trace.scenario_evaluation.criterion;add('final',trace.frames.length-1,criterion==='delivery'?'Recorded delivery outcome':criterion==='accepted_refusal'?'Recorded no-progress hold outcome':'Recorded stop outcome');
+  return events.sort((a,b)=>a.index-b.index);
+}
+export function summaryFor(entry){const c=entry.counts;return {available:`${c.available} / ${c.decisions} recorded decisions`,accepted:`${c.accepted} / ${c.available} available forecasts`,compared:`${c.accepted_measured} accepted complete comparisons`,highErrors:c.accepted_measured?`${c.accepted_measured_high_error} / ${c.accepted_measured} accepted complete comparisons`:'No accepted complete comparisons',shortened:`${c.partial_withheld} available comparisons withheld`,note:'Counts describe this saved recording. Acceptance is an input filter, not measured accuracy.'};}

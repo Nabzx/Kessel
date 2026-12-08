@@ -1,3 +1,4 @@
+import {recordedPresent,controllerDescription,eventsFor,summaryFor} from './inspection.mjs';
 import * as THREE from 'three';
 import {createReferenceLoader} from '../../../js/loader-stage.js';
 import {authoredAsset} from '../../../js/authored-assets.js';
@@ -7,10 +8,10 @@ import {loadCatalogue,loadRecording,RecordingSelection,snapshot} from './recordi
 import {readLink,linkFor} from './links.mjs';
 import {PlaybackLoop} from './playback.mjs';
 import {SceneDisposal} from './resources.mjs';
-import {present,command,ghostForecast} from '../qualified-sensor-demo/presentation.mjs';
+import {command,ghostForecast} from '../qualified-sensor-demo/presentation.mjs';
 const $=id=>document.getElementById(id);
 const selection=new RecordingSelection((entry,options)=>loadRecording(entry,catalogue,options));
-let loader,ghost,pile,receiver,frame,boundRun=null,physicalKey=null,catalogue=null,scene,root,renderer,camera,boundaries,graphicsFailed=true,graphicsError=null,requestedDecision=0;
+let loader,ghost,pile,receiver,frame,boundRun=null,physicalKey=null,catalogue=null,scene,root,renderer,camera,boundaries,graphicsFailed=true,graphicsError=null,requestedDecision=0,moments=[];
 const playback=new PlaybackLoop(requestAnimationFrame,cancelAnimationFrame,advance,graphicsFailure);
 const resources=new SceneDisposal();let pageLeft=false;
 const catalogueRequest=new AbortController();
@@ -35,7 +36,7 @@ for(const b of selection.value.trace.scenario.scene.obstacles)box([b[1]-b[0],2.8
 function controls(){
   const ready=!graphicsFailed&&!!selection.value&&!!loader&&!selection.pending,clock=selection.clock;
   $('recording').disabled=$('forecast-arm').disabled=graphicsFailed||!catalogue||!loader;
-  for(const id of ['play','timeline','export','step','pace','show-forecast'])$(id).disabled=!ready;
+  for(const id of ['play','timeline','export','step','pace','show-forecast','moment'])$(id).disabled=!ready;
   for(const id of ['control-mode','sensor-health','forecast-status','outcome'])$(id).setAttribute('aria-live',!ready||!clock.paused?'off':'polite');
   $('clock').setAttribute('aria-live','off');$('story').setAttribute('aria-busy',String(selection.pending));
   if(ready)$('step').disabled=clock.index===selection.value.trace.frames.length-1;
@@ -49,6 +50,8 @@ function draw(){
   if(graphicsFailed||!value||!loader){if(root)root.visible=false;if(!graphicsFailed&&renderer&&camera)render();$('clock').textContent='0.00 s';$('timeline').value=0;
     physicalKey=null;
     $('permalink').hidden=true;
+    $('recording-results').hidden=true;
+    $('moment').replaceChildren();moments=[];
     $('timeline').max=0;$('timeline').setAttribute('aria-valuetext','No recording loaded');$('description').textContent=selection.pending?'Checking the selected recording.':'Choose a saved run to inspect.';
     [...$('phases').children].forEach(element=>element.setAttribute('aria-current','false'));document.querySelector('.forecast-summary').dataset.error='false';
     for(const id of ['payload','delivered','forecast-position','forecast-speed','forecast-load','forecast-height','forecast-score','forecast-history','identity','decision-count'])$(id).textContent='Not loaded';
@@ -59,7 +62,8 @@ function draw(){
   const {trace,entry}=value,{run,frame:display}=snapshot(trace,selection.clock.index);frame=display;root.visible=true;
   if(boundRun!==entry.id){boundRun=entry.id;rebuild();fit();}
   if(graphicsFailed)return;
-  const s=frame.state,p=present(run,frame),t=run.telemetry;
+  const s=frame.state,p=recordedPresent(run,frame),t=run.telemetry;
+  const summary=summaryFor(entry);$('recording-results').hidden=false;for(const key of ['available','accepted','compared','highErrors','shortened','note'])$(`summary-${key}`).textContent=summary[key];
   const key=`${entry.id}:${selection.clock.index}`;
   if(physicalKey!==key){loader.apply(s.slice(0,7),frame.wheel_angles_rad,s[7]);pile(s.slice(15,79),s[79],s[80]);receiver(Array(64).fill(s[8]/(s[81]*4*s[90]*s[91])),s[88]-s[90],s[89]-s[91],s[90]/4,s[91]/4);physicalKey=key;}
   const inspection=ghostForecast(frame.forecast,$('show-forecast').checked);ghost.root.visible=!!inspection;if(inspection)ghost.apply(inspection.pose,frame.wheel_angles_rad,inspection.load);
@@ -68,6 +72,7 @@ function draw(){
   document.querySelector('.forecast-summary').dataset.error=String(p.forecastMiss);
   $('payload').textContent=`${(s[7]/1000).toFixed(2)} t`;$('delivered').textContent=`${(s[8]/1000).toFixed(2)} t`;$('clock').textContent=`${frame.t_s.toFixed(2)} s`;
   $('description').textContent=`${entry.case.family.replaceAll('_',' ')}${entry.case.pattern?`: ${entry.case.pattern.replaceAll('_',' ')}`:''}.`;
+  $('command-description').textContent=controllerDescription(trace.source);
   $('source').textContent=`Recorded synthetic execution. ${trace.source==='learned_linear'?'Fitted feedback with conventional planning.':'Conventional feedback and planning.'} No live inference.`;
   $('control-mode').textContent=p.mode;$('control-owner').textContent=p.owner;$('sensor-health').textContent=p.sensor;$('coverage').textContent=p.coverage;$('range-age').textContent=p.age;$('input-time').textContent=p.inputTime;
   const status=document.querySelector('.runtime-status');status.dataset.override=String(p.override);status.dataset.unusable=String(!t.sensor.usable);$('outcome').textContent=!run.playback.finished&&trace.scenario_evaluation.criterion!=='delivery'?'Recorded stop and hold. No delivery scored.':p.outcome;
@@ -75,6 +80,7 @@ function draw(){
   $('decision-count').textContent=`Recorded decision ${selection.clock.index} of ${trace.frames.length-1}. Seed ${trace.scenario.seed}.`;
   $('identity').textContent=`Saved member ${entry.id}.json.gz. Recording SHA-256 ${entry.sha256}. Sensor checkpoint SHA-256 ${trace.forecast_checkpoint_sha256}. Runtime receipt SHA-256 ${catalogue.runtime_receipt_sha256}. Sensor study SHA-256 ${trace.sensor_study_sha256}.`;
   $('timeline').max=trace.frames.length-1;$('timeline').value=selection.clock.index;$('timeline').setAttribute('aria-valuetext',`Recorded decision ${selection.clock.index} of ${trace.frames.length-1}, ${frame.t_s.toFixed(2)} seconds`);
+  const chosen=moments.find(e=>e.kind===$('moment').value&&e.index===selection.clock.index)||moments.find(e=>e.index===selection.clock.index);$('moment').value=chosen?.kind||'';
   $('permalink').href=linkFor(location.href,{entry,decision:selection.clock.index,pace:selection.clock.pace,showForecast:$('show-forecast').checked});$('permalink').hidden=false;
   [...$('phases').children].forEach((element,index)=>element.setAttribute('aria-current',index===frame.phase?'step':'false'));render();
 }
@@ -88,7 +94,7 @@ async function choose(decision=0){
   requestedDecision=decision;
   $('error').hidden=$('retry').hidden=true;document.body.dataset.error='false';
   const entry=catalogue.entries.find(e=>e.id===`${$('recording').value}-${$('forecast-arm').value}`);
-  try{const pending=selection.select(entry);draw();const loaded=await pending;if(!loaded||graphicsFailed)return;selection.clock.setPace(Number($('pace').value));selection.clock.seek(decision);boundRun=null;draw();}
+  try{const pending=selection.select(entry);draw();const loaded=await pending;if(!loaded||graphicsFailed)return;selection.clock.setPace(Number($('pace').value));selection.clock.seek(decision);moments=eventsFor(loaded.trace);$('moment').replaceChildren();const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose a recorded moment';$('moment').append(placeholder);for(const event of moments){const option=document.createElement('option');option.value=event.kind;option.textContent=`${event.label} / decision ${event.index}`;$('moment').append(option);}boundRun=null;draw();}
   catch(e){error(e);}
 }
 function download(){playback.stop();const {raw,entry}=selection.download();draw();const url=URL.createObjectURL(new Blob([raw],{type:'application/gzip'})),link=document.createElement('a');link.href=url;link.download=`kessel-recorded-${entry.id}.json.gz`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
@@ -108,8 +114,9 @@ async function start(){
     await choose(link.decision);document.body.dataset.ready=String(!graphicsFailed&&!!selection.value);
   }catch(e){if(!graphicsError)error(e);}
 }
-$('recording').onchange=$('forecast-arm').onchange=()=>choose();$('retry').onclick=()=>!graphicsFailed&&catalogue&&loader?choose(requestedDecision):location.reload();$('show-forecast').onchange=draw;
+$('recording').onchange=()=>choose();$('forecast-arm').onchange=()=>choose(selection.clock?.index??requestedDecision);$('retry').onclick=()=>!graphicsFailed&&catalogue&&loader?choose(requestedDecision):location.reload();$('show-forecast').onchange=draw;
 $('timeline').oninput=()=>{playback.stop();selection.clock?.seek(Number($('timeline').value));draw();};$('step').onclick=()=>{playback.stop();selection.clock?.step();draw();};
+$('moment').onchange=()=>{const event=moments.find(e=>e.kind===$('moment').value);if(event){playback.stop();selection.clock?.seek(event.index);draw();}};
 $('play').onclick=()=>{const c=selection.clock;if(!c)return;if(c.paused){c.play();playback.start();}else{c.pause();playback.stop();}draw();};$('pace').onchange=()=>{selection.clock?.setPace(Number($('pace').value));draw();};$('export').onclick=download;
 addEventListener('resize',fit);document.addEventListener('visibilitychange',()=>{if(document.hidden){playback.stop();selection.clock?.pause();draw();}});matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{playback.stop();selection.clock?.pause();draw();});
 $('world').addEventListener('webglcontextlost',graphicsLoss);

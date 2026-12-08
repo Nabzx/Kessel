@@ -134,8 +134,10 @@
       "number": 489,
       "url": "https://github.com/Nabzx/Kessel/issues/489",
       "parent": 484,
-      "status": "open",
-      "commits": []
+      "status": "implemented",
+      "commits": [
+        "eabfc42"
+      ]
     },
     {
       "key": "event-index",
@@ -144,8 +146,10 @@
       "number": 490,
       "url": "https://github.com/Nabzx/Kessel/issues/490",
       "parent": 484,
-      "status": "open",
-      "commits": []
+      "status": "implemented",
+      "commits": [
+        "2c596e9"
+      ]
     },
     {
       "key": "event-jump",
@@ -154,8 +158,10 @@
       "number": 491,
       "url": "https://github.com/Nabzx/Kessel/issues/491",
       "parent": 484,
-      "status": "open",
-      "commits": []
+      "status": "implemented",
+      "commits": [
+        "0aedd7a"
+      ]
     },
     {
       "key": "paired-position",
@@ -164,8 +170,10 @@
       "number": 492,
       "url": "https://github.com/Nabzx/Kessel/issues/492",
       "parent": 484,
-      "status": "open",
-      "commits": []
+      "status": "implemented",
+      "commits": [
+        "4e0ae34"
+      ]
     },
     {
       "key": "recorded-summary",
@@ -174,8 +182,10 @@
       "number": 493,
       "url": "https://github.com/Nabzx/Kessel/issues/493",
       "parent": 484,
-      "status": "open",
-      "commits": []
+      "status": "implemented",
+      "commits": [
+        "5289446"
+      ]
     },
     {
       "key": "input-history",
