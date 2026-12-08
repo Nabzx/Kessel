@@ -1,3 +1,4 @@
+import {recordedPresent,controllerDescription} from './inspection.mjs';
 import * as THREE from 'three';
 import {createReferenceLoader} from '../../../js/loader-stage.js';
 import {authoredAsset} from '../../../js/authored-assets.js';
@@ -7,7 +8,7 @@ import {loadCatalogue,loadRecording,RecordingSelection,snapshot} from './recordi
 import {readLink,linkFor} from './links.mjs';
 import {PlaybackLoop} from './playback.mjs';
 import {SceneDisposal} from './resources.mjs';
-import {present,command,ghostForecast} from '../qualified-sensor-demo/presentation.mjs';
+import {command,ghostForecast} from '../qualified-sensor-demo/presentation.mjs';
 const $=id=>document.getElementById(id);
 const selection=new RecordingSelection((entry,options)=>loadRecording(entry,catalogue,options));
 let loader,ghost,pile,receiver,frame,boundRun=null,physicalKey=null,catalogue=null,scene,root,renderer,camera,boundaries,graphicsFailed=true,graphicsError=null,requestedDecision=0;
@@ -59,7 +60,7 @@ function draw(){
   const {trace,entry}=value,{run,frame:display}=snapshot(trace,selection.clock.index);frame=display;root.visible=true;
   if(boundRun!==entry.id){boundRun=entry.id;rebuild();fit();}
   if(graphicsFailed)return;
-  const s=frame.state,p=present(run,frame),t=run.telemetry;
+  const s=frame.state,p=recordedPresent(run,frame),t=run.telemetry;
   const key=`${entry.id}:${selection.clock.index}`;
   if(physicalKey!==key){loader.apply(s.slice(0,7),frame.wheel_angles_rad,s[7]);pile(s.slice(15,79),s[79],s[80]);receiver(Array(64).fill(s[8]/(s[81]*4*s[90]*s[91])),s[88]-s[90],s[89]-s[91],s[90]/4,s[91]/4);physicalKey=key;}
   const inspection=ghostForecast(frame.forecast,$('show-forecast').checked);ghost.root.visible=!!inspection;if(inspection)ghost.apply(inspection.pose,frame.wheel_angles_rad,inspection.load);
@@ -68,6 +69,7 @@ function draw(){
   document.querySelector('.forecast-summary').dataset.error=String(p.forecastMiss);
   $('payload').textContent=`${(s[7]/1000).toFixed(2)} t`;$('delivered').textContent=`${(s[8]/1000).toFixed(2)} t`;$('clock').textContent=`${frame.t_s.toFixed(2)} s`;
   $('description').textContent=`${entry.case.family.replaceAll('_',' ')}${entry.case.pattern?`: ${entry.case.pattern.replaceAll('_',' ')}`:''}.`;
+  $('command-description').textContent=controllerDescription(trace.source);
   $('source').textContent=`Recorded synthetic execution. ${trace.source==='learned_linear'?'Fitted feedback with conventional planning.':'Conventional feedback and planning.'} No live inference.`;
   $('control-mode').textContent=p.mode;$('control-owner').textContent=p.owner;$('sensor-health').textContent=p.sensor;$('coverage').textContent=p.coverage;$('range-age').textContent=p.age;$('input-time').textContent=p.inputTime;
   const status=document.querySelector('.runtime-status');status.dataset.override=String(p.override);status.dataset.unusable=String(!t.sensor.usable);$('outcome').textContent=!run.playback.finished&&trace.scenario_evaluation.criterion!=='delivery'?'Recorded stop and hold. No delivery scored.':p.outcome;
