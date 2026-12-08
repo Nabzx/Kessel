@@ -54,7 +54,7 @@ test('bounded decompression rejects a gzip bomb even with matching compressed by
   await assert.rejects(loadRecording(e,c,{base,fetcher:async()=>new Response(bomb)}),/byte limit/);
 });
 test('corrupt clock, command, forecast acceptance, received errors and provenance are refused',()=>{
-  const changes=[v=>v.frames[1].state[0]++,v=>v.frames[0].action[0]=2,v=>v.frames[0].forecast.accepted=false,v=>v.frames[0].forecast.measured_error.speed_m_s=0,v=>v.frames[0].forecast.history_times_s.push(.1),v=>v.frames[0].forecast.privileged_inputs=true,v=>v.frames.at(-2).forecast.measured_error={...v.frames[0].forecast.measured_error},v=>v.in_process_verification_only=false];
+  const changes=[v=>v.frames[1].state[0]++,v=>v.frames[0].action[0]=2,v=>v.frames[0].forecast.accepted=false,v=>v.frames[0].forecast.measured_error.speed_m_s=0,v=>v.frames[0].forecast.history_times_s.push(.1),v=>v.frames[0].forecast.privileged_inputs=true,v=>v.frames.at(-2).forecast.measured_error={...v.frames[0].forecast.measured_error},v=>v.in_process_verification_only=false,v=>v.frames[0].observation.proprio[12]=.5,v=>v.frames[0].phase=9,v=>v.frames[0].supervision.override=1,v=>v.outcome.done=false];
   for(const change of changes){const v=structuredClone(nominal);change(v);assert.throws(()=>validateTrace(v,entry,catalogue));}
 });
 test('the isolated view binds its controls, labels recorded sources and keeps dependencies local',()=>{

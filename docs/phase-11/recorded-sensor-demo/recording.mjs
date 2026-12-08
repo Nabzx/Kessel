@@ -61,7 +61,7 @@ function observation(o,predicted=false){
   need(p.slice(15,40).every(v=>v>=0)&&p.slice(40).every(v=>predicted?v>=0&&v<=1:v===0||v===1),'Invalid height or range mask');
   need(p[11]>=0&&p[12]>=0&&p[12]<=1&&p[14]>=0&&p[14]<=1&&Math.abs(Math.hypot(p[2],p[3])-1)<=1e-5,'Invalid sensor bounds');
   if(predicted)need(p[4]>=-1.5&&p[4]<=2&&p[8]>=0&&p[8]<=3500,'Forecast outside recorded bounds');
-  else{const age=p[13]-(p[13]-p[11]),mask=p.slice(40).map(v=>age<=.2?v:0);p[11]=age;p[12]=Number(age<=.2&&mask.some(Boolean));for(let i=0;i<25;i++){p[15+i]*=mask[i];p[40+i]=mask[i];}}
+  else{need(p[12]===0||p[12]===1,'Nonboolean recorded freshness');const age=p[13]-(p[13]-p[11]),mask=p.slice(40).map(v=>age<=.2?v:0);p[11]=age;p[12]=Number(age<=.2&&mask.some(Boolean));for(let i=0;i<25;i++){p[15+i]*=mask[i];p[40+i]=mask[i];}}
   return p;
 }
 function errors(q,y){const mask=y.slice(40),n=mask.reduce((a,b)=>a+b,0),position=Math.hypot(q[0]-y[0],q[1]-y[1]),speed=Math.abs(q[4]-y[4]),load=Math.abs(q[8]-y[8]),height=n?mask.reduce((s,m,i)=>s+Math.abs(q[15+i]-y[15+i])*m,0)/n:null;return {position_m:position,speed_m_s:speed,carried_kg:load,valid_height_mae_m:height,target_valid_cells:n,validity_brier:mask.reduce((s,m,i)=>s+(q[40+i]-m)**2,0)/25,freshness_brier:(q[12]-y[12])**2,within_recorded_error_limits:position<=.05&&speed<=.05&&load<=50&&(height===null||height<=.05)};}
@@ -78,12 +78,12 @@ export function validateTrace(v,e,c){
   const counts={decisions:n,available:0,accepted:0,partial_withheld:0,measured:0,measured_high_error:0,accepted_measured:0,accepted_measured_high_error:0};let calls=0;
   const observed=frames.map(f=>observation(f.observation));
   frames.forEach((frame,i)=>{
-    const s=frame.state;need(vec(s,102)&&vec(frame.wheel_angles_rad,4)&&frame.step_index===i&&close(frame.t_s,s[10])&&close(frame.t_s,observed[i][13]),'Invalid recorded state or clock');
+    const s=frame.state;need(vec(s,102)&&vec(frame.wheel_angles_rad,4)&&frame.step_index===i&&Number.isInteger(frame.phase)&&frame.phase>=0&&frame.phase<=4&&close(frame.t_s,s[10])&&close(frame.t_s,observed[i][13]),'Invalid recorded state or clock');
     need(s.slice(7,10).concat(s.slice(15,79)).every(v=>v>=0)&&s[81]>0&&close(s.slice(15,79).reduce((a,b)=>a+b,0)*.25*s[81]+s[7]+s[8]+s[9],s[82]),'Recorded material ledger differs');
     if(i)need(same(frames[i-1].next_state,s)&&same(frames[i-1].next_observation,frame.observation)&&frame.t_s>frames[i-1].t_s&&frame.t_s-frames[i-1].t_s<=.1+1e-7&&same(frame.last_action,frames[i-1].action),'Recorded continuity differs');
     else need(frame.t_s===0&&frame.last_action===null,'Recorded initial frame differs');
     if(i===n){need(same(frame.forecast,n?frames[i-1].forecast:null),'Final recorded forecast differs');return;}
-    need(vec(frame.action,4)&&frame.action.every(a=>Math.abs(a)<=1)&&same(frame.action,frame.supervision?.applied_action),'Recorded command differs');
+    need(vec(frame.action,4)&&frame.action.every(a=>Math.abs(a)<=1)&&same(frame.action,frame.supervision?.applied_action)&&typeof frame.supervision.override==='boolean'&&typeof frame.supervision.proposal_source==='string'&&Number.isFinite(frame.reward),'Recorded command differs');
     const next=frame.next_state,transfer=frame.transfer;need(vec(next,102)&&['loaded_kg','delivered_kg','spilled_kg'].every(k=>Number.isFinite(transfer?.[k])&&transfer[k]>=-1e-8)&&close(next[8]-s[8],transfer.delivered_kg)&&close(next[9]-s[9],transfer.spilled_kg)&&close(next[7]-s[7],transfer.loaded_kg-transfer.delivered_kg-transfer.spilled_kg),'Recorded transfer differs');
     const f=frame.forecast,x=observed[i],y=observed[i+1],usable=x[12]===1&&x[11]<=.2+1e-9&&x.slice(40).reduce((a,b)=>a+b,0)>=5;
     need(f?.source===SOURCE&&f.model_gate_passed===true&&f.privileged_inputs===false&&f.influences_action===false&&f.enabled===v.forecasts_enabled&&typeof f.available==='boolean'&&typeof f.accepted==='boolean','Recorded forecast provenance differs');
@@ -102,6 +102,7 @@ export function validateTrace(v,e,c){
   });
   need(v.model_calls===calls&&same(counts,e.counts),'Recorded forecast counts differ');
   const outcome=e.outcome,s=frames.at(-1).state;need(v.scenario_evaluation.criterion===outcome.criterion&&v.scenario_evaluation.passed===outcome.passed_as_recorded&&v.outcome.full_success===outcome.full_success&&v.outcome.reason===outcome.reason&&close(v.outcome.delivered_kg,outcome.delivered_kg),'Recorded outcome differs');
+  need(typeof v.outcome.done==='boolean'&&typeof v.outcome.collision==='boolean'&&(!v.outcome.full_success||v.outcome.done&&!v.outcome.collision&&v.outcome.delivered_kg>=2000),'Recorded success flags differ');
   need(close(v.outcome.carried_kg,s[7])&&close(v.outcome.delivered_kg,s[8])&&close(v.outcome.spilled_kg,s[9])&&close(v.outcome.cycle_s,s[10]),'Recorded final outcome differs');return v;
 }
 
