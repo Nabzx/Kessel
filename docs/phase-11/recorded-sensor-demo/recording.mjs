@@ -1,3 +1,4 @@
+import {readAsset,readStream} from './reads.mjs';
 import {SOURCE} from '../qualified-sensor-demo/presentation.mjs';
 const BASE=new URL('./',import.meta.url),LIMIT=16*1024*1024;
 const need=(v,message)=>{if(!v)throw Error(message);};
@@ -9,13 +10,8 @@ const close=(a,b)=>Number.isFinite(a)&&Math.abs(a-b)<=1e-9+1e-8*Math.abs(b);
 const finite=v=>{if(typeof v==='number')need(Number.isFinite(v),'Nonfinite recording value');else if(v&&typeof v==='object')Object.values(v).forEach(finite);};
 export const digest=async bytes=>{need(globalThis.crypto?.subtle,'Recorded playback requires HTTPS or localhost for integrity checks.');return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(v=>v.toString(16).padStart(2,'0')).join('');};
 
-async function bounded(stream,limit){
-  need(stream?.getReader,'Readable recording stream required');const reader=stream.getReader(),chunks=[];let size=0;
-  try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit){await reader.cancel();throw Error('Recording exceeds its byte limit');}chunks.push(value);}}
-  finally{reader.releaseLock();}
-  const bytes=new Uint8Array(size);let at=0;for(const chunk of chunks){bytes.set(chunk,at);at+=chunk.length;}return bytes;
-}
-async function read(url,fetcher,limit,signal){const response=await fetcher(url,{cache:'no-store',signal});need(response.ok,'Recorded asset unavailable');return bounded(response.body,limit);}
+const bounded=readStream;
+const read=(url,fetcher,limit,signal)=>readAsset(url,{fetcher,limit,signal});
 
 export function validateCatalogue(c){
   need(c?.schema==='kessel.recorded-sensor-demo-1'&&c.source_kind==='recorded_synthetic'&&c.live_inference===false&&c.field_validation===false&&c.forecast_source===SOURCE,'Recorded source differs');
@@ -35,10 +31,10 @@ export function validateCatalogue(c){
   return c;
 }
 
-export async function loadCatalogue(base=BASE,fetcher=fetch){
-  const manifest=JSON.parse(new TextDecoder().decode(await read(new URL('manifest.json',base),fetcher,1024*1024)));
+export async function loadCatalogue(base=BASE,fetcher=fetch,{signal}={}){
+  const manifest=JSON.parse(new TextDecoder().decode(await read(new URL('manifest.json',base),fetcher,1024*1024,signal)));
   need(manifest.kind==='recorded_sensor_demo_manifest_v1'&&manifest.traces===40&&manifest.data_bytes>0&&manifest.data_bytes<=8*1024*1024&&Object.keys(manifest.files||{}).length===41&&hash(manifest.files['catalogue.json'])&&['new_physical_decisions','model_inference_calls','training_updates','browsers_started','sockets_bound'].every(k=>manifest[k]===0),'Recorded manifest differs');
-  const raw=await read(new URL('catalogue.json',base),fetcher,1024*1024);need(await digest(raw)===manifest.files['catalogue.json'],'Recording catalogue checksum differs');
+  const raw=await read(new URL('catalogue.json',base),fetcher,1024*1024,signal);need(await digest(raw)===manifest.files['catalogue.json'],'Recording catalogue checksum differs');
   const catalogue=validateCatalogue(JSON.parse(new TextDecoder().decode(raw)));
   need(catalogue.runtime_receipt_sha256===manifest.runtime_receipt_sha256&&catalogue.entries.every(e=>manifest.files[e.file]===e.sha256)&&catalogue.entries.reduce((n,e)=>n+e.bytes,raw.length)===manifest.data_bytes,'Recorded manifest references differ');return catalogue;
 }
