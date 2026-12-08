@@ -36,4 +36,8 @@ class PortableRecordedPreviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):PACK.write(self.files,ROOT.parent/'outside-preview')
         with self.assertRaises(ValueError):PACK.write(self.files,self.root/'preview')
         with self.assertRaises(ValueError):PACK.write({'../escape.txt':b'bad'},self.root/'unsafe')
+    def test_verifier_never_follows_source_symlinks(self):
+        with tempfile.TemporaryDirectory(dir=ROOT/'assets') as directory:
+            link=Path(directory)/'outside.json';link.symlink_to(ROOT.parent/'package.json')
+            with self.assertRaisesRegex(ValueError,'symlink or escaped'):CHECK.source_bytes(link.relative_to(ROOT).as_posix())
 if __name__=='__main__':unittest.main()

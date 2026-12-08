@@ -27,6 +27,10 @@ class Links(HTMLParser):
         if tag=='base':return
         for key,value in attrs:
             if key in ('href','src') and value:self.paths.append(value)
+def source_bytes(name):
+    safe(name);path=ROOT/name
+    need(path.resolve().is_relative_to(ROOT) and not any(p.is_symlink() for p in (path,*path.parents) if p.is_relative_to(ROOT)),'symlink or escaped source copy')
+    need(path.is_file(),'source copy missing');return path.read_bytes()
 def verify(path):
     path=Path(path).resolve();need(path.is_relative_to(ROOT) and path.is_file() and path.stat().st_size<=CAP,'bounded repository-local archive required')
     with zipfile.ZipFile(path) as z:
@@ -40,7 +44,7 @@ def verify(path):
     for name in payload:need(sha(files[name])==m['files'][name],'package checksum differs: '+name)
     need(m['source_manifest_sha256']==sha((ROOT/VIEW/'manifest.json').read_bytes()) and m['source_catalogue_sha256']==sha((ROOT/VIEW/'catalogue.json').read_bytes()),'recorded source references differ')
     need(m['packer_sha256']==sha((ROOT/'scripts/package-recorded-sensor-demo.py').read_bytes()),'package producer reference differs')
-    for name in payload-GENERATED:need((ROOT/name).is_file() and files[name]==(ROOT/name).read_bytes(),'source copy differs: '+name)
+    for name in payload-GENERATED:need(files[name]==source_bytes(name),'source copy differs: '+name)
     html=files[VIEW+'/index.html'].decode();expected=(ROOT/VIEW/'index.html').read_text().replace('href="docs/phase-11/phase-memory-demo/">Recorded evaluation','href="docs/phase-11/recorded-sensor-playback.md">Recorded scope');need(html==expected,'preview HTML source differs')
     need('Recorded synthetic playback' in html and 'No live inference' in html and '<meta http-equiv' not in files['index.html'].decode().lower(),'recorded labels or explicit landing navigation differ')
     imports=json.loads(re.search(r'<script type="importmap">(.*?)</script>',html,re.S)[1])['imports'];required={'package-manifest.json','index.html','README.txt','data/experience.json','docs/phase-11/recorded-sensor-playback.md','LICENSE','assets/README.md','assets/authored/README.md','assets/textures/README.md','assets/vendor/THREE-LICENSE.txt'};visited=set()

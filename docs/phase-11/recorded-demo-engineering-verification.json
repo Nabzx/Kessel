@@ -12,7 +12,7 @@
   "engineering_tickets": 20,
   "covered_recordings": 40,
   "local_javascript_tests": 83,
-  "local_python_script_tests": 21,
+  "local_python_script_tests": 22,
   "headless_all_case_journeys": true,
   "native_visual_acceptance": false,
   "field_validation": false,
