@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {PlaybackLoop} from '../../docs/phase-11/recorded-sensor-demo/playback.mjs';
+function harness(advance){let id=0;const frames=new Map(),errors=[];const loop=new PlaybackLoop(fn=>{frames.set(++id,fn);return id;},id=>frames.delete(id),advance,e=>errors.push(e));return {loop,frames,errors,tick(now){const [id,fn]=frames.entries().next().value;frames.delete(id);fn(now);}};}
+test('idle loops schedule nothing and repeated play requests keep one callback',()=>{const h=harness(()=>true);assert.equal(h.frames.size,0);h.loop.start();h.loop.start();assert.equal(h.frames.size,1);h.tick(100);assert.equal(h.frames.size,1);h.loop.stop();assert.equal(h.frames.size,0);});
+test('restart resets elapsed time and cancelled callbacks cannot restart the loop',()=>{const dt=[],h=harness(value=>{dt.push(value);return true;});h.loop.start();h.tick(100);const stale=[...h.frames.values()][0];h.loop.stop();h.loop.start();stale(50000);assert.equal(h.frames.size,1);h.tick(50000);assert.deepEqual(dt,[0,0]);h.tick(50100);assert.equal(dt[2],.1);h.loop.stop();});
+test('terminal and failing advances stop without recurring callbacks',()=>{const end=harness(()=>false);end.loop.start();end.tick(1);assert.equal(end.frames.size,0);const bad=harness(()=>{throw Error('render failed');});bad.loop.start();bad.tick(1);assert.equal(bad.frames.size,0);assert.equal(bad.errors[0].message,'render failed');});
+test('an advance invalidated while running cannot schedule a replacement',()=>{let h;h=harness(()=>{h.loop.stop();return true;});h.loop.start();h.tick(1);assert.equal(h.frames.size,0);});

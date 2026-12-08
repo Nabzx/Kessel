@@ -2,13 +2,17 @@ import * as THREE from 'three';
 import {createReferenceLoader} from '../../../js/loader-stage.js';
 import {authoredAsset} from '../../../js/authored-assets.js';
 import {texture,box,lightRig} from '../../../js/scene-utils.js';
-import {heightField} from '../../../js/height-field.js';
+import {createMaterialSurface} from './material.mjs';
 import {loadCatalogue,loadRecording,RecordingSelection,snapshot} from './recording.mjs';
 import {readLink,linkFor} from './links.mjs';
+import {PlaybackLoop} from './playback.mjs';
+import {SceneDisposal} from './resources.mjs';
 import {present,command,ghostForecast} from '../qualified-sensor-demo/presentation.mjs';
 const $=id=>document.getElementById(id);
 const selection=new RecordingSelection((entry,options)=>loadRecording(entry,catalogue,options));
-let loader,ghost,pile,receiver,frame,boundRun=null,catalogue=null,scene,root,renderer,camera,boundaries,graphicsFailed=true,graphicsError=null,animationFrame=null,requestedDecision=0;
+let loader,ghost,pile,receiver,frame,boundRun=null,physicalKey=null,catalogue=null,scene,root,renderer,camera,boundaries,graphicsFailed=true,graphicsError=null,requestedDecision=0;
+const playback=new PlaybackLoop(requestAnimationFrame,cancelAnimationFrame,advance,graphicsFailure);
+const resources=new SceneDisposal();let pageLeft=false;
 function initialiseGraphics(){
 scene=new THREE.Scene();scene.background=new THREE.Color('#050a0c');
 root=new THREE.Group();root.visible=false;scene.add(root);lightRig(root,22,'mine');
@@ -17,14 +21,14 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enable
 renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
 camera=new THREE.PerspectiveCamera(42,1,.1,200);boundaries=new THREE.Group();root.add(boundaries);graphicsFailed=false;
 }
-function surface(map,colour){const mesh=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshStandardMaterial({map,color:colour,roughness:1}));root.add(mesh);mesh.receiveShadow=mesh.castShadow=true;return(cells,x,y,dx=.5,dy=.5)=>{const f=heightField(cells,8,8,dx,dy);mesh.visible=f.volume>1e-12;mesh.geometry.dispose();mesh.geometry=new THREE.BufferGeometry();mesh.geometry.setAttribute('position',new THREE.Float32BufferAttribute(f.positions,3));const uv=[];for(let i=0;i<f.positions.length;i+=3)uv.push(f.positions[i],-f.positions[i+2]);mesh.geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));mesh.geometry.computeVertexNormals();mesh.position.set(x,.008,-y);};}
 function fit(){if(graphicsFailed||!renderer||!camera)return;const mobile=innerWidth<=700,rect=$('world').getBoundingClientRect(),panel=$('story').getBoundingClientRect(),controls=$('controls').getBoundingClientRect();const w=innerWidth,h=mobile?rect.height:innerHeight;
 renderer.setSize(w,h,false);camera.aspect=w/h;const safe=mobile?{l:12,r:w-12,t:15,b:h-15}:{l:24,r:panel.left-24,t:90,b:controls.top-16};
 camera.setViewOffset(w,h,w/2-(safe.l+safe.r)/2,h/2-(safe.t+safe.b)/2,w,h);
 const centre=new THREE.Vector3(3.5,1,0),direction=new THREE.Vector3(21,20.5,28).normalize();
 const corners=[];for(const x of [-11,18])for(const y of [0,3.4])for(const z of [-6,6])corners.push(new THREE.Vector3(x,y,z));
 let lo=5,hi=220;for(let i=0;i<36;i++){const d=(lo+hi)/2;camera.position.copy(centre).addScaledVector(direction,d);camera.lookAt(centre);camera.updateMatrixWorld();camera.updateProjectionMatrix();const p=corners.map(v=>v.clone().project(camera));if(p.every(v=>(v.x+1)*w/2>=safe.l&&(v.x+1)*w/2<=safe.r&&(1-v.y)*h/2>=safe.t&&(1-v.y)*h/2<=safe.b))hi=d;else lo=d;}
-renderer.render(scene,camera);}
+render();}
+function render(){if(graphicsFailed)return;try{renderer.render(scene,camera);}catch(error){graphicsFailure(Error(`3D rendering failed. Reload the viewer to restore it. ${error.message}`));}}
 function rebuild(){while(boundaries.children.length){const o=boundaries.children[0];boundaries.remove(o);o.geometry?.dispose();o.material?.dispose();}const s=frame.state,steel=new THREE.MeshStandardMaterial({color:0x596560,roughness:.8});for(const side of [-1,1])box([2*s[90],.5,.12],[s[88],.25,-s[89]+side*s[91]],steel,boundaries);box([.12,.5,2*s[91]],[s[88]+s[90],.25,-s[89]],steel,boundaries);
 for(const b of selection.value.trace.scenario.scene.obstacles)box([b[1]-b[0],2.8,b[3]-b[2]],[(b[0]+b[1])/2,1.4,-(b[2]+b[3])/2],new THREE.MeshStandardMaterial({color:0x8a6d52,roughness:1}),boundaries);}
 function controls(){
@@ -39,7 +43,8 @@ function controls(){
 }
 function draw(){
   controls();const value=selection.value;
-  if(graphicsFailed||!value||!loader){if(root)root.visible=false;if(!graphicsFailed&&renderer&&camera)renderer.render(scene,camera);$('clock').textContent='0.00 s';$('timeline').value=0;
+  if(graphicsFailed||!value||!loader){if(root)root.visible=false;if(!graphicsFailed&&renderer&&camera)render();$('clock').textContent='0.00 s';$('timeline').value=0;
+    physicalKey=null;
     $('permalink').hidden=true;
     $('timeline').max=0;$('timeline').setAttribute('aria-valuetext','No recording loaded');$('description').textContent=selection.pending?'Checking the selected recording.':'Choose a saved run to inspect.';
     [...$('phases').children].forEach(element=>element.setAttribute('aria-current','false'));document.querySelector('.forecast-summary').dataset.error='false';
@@ -50,9 +55,11 @@ function draw(){
     $('source').textContent=selection.pending?'Loading and checking recorded synthetic data.':'Recorded synthetic playback. No live inference.';return;}
   const {trace,entry}=value,{run,frame:display}=snapshot(trace,selection.clock.index);frame=display;root.visible=true;
   if(boundRun!==entry.id){boundRun=entry.id;rebuild();fit();}
+  if(graphicsFailed)return;
   const s=frame.state,p=present(run,frame),t=run.telemetry;
-  loader.apply(s.slice(0,7),frame.wheel_angles_rad,s[7]);const inspection=ghostForecast(frame.forecast,$('show-forecast').checked);ghost.root.visible=!!inspection;if(inspection)ghost.apply(inspection.pose,frame.wheel_angles_rad,inspection.load);
-  pile(s.slice(15,79),s[79],s[80]);receiver(Array(64).fill(s[8]/(s[81]*4*s[90]*s[91])),s[88]-s[90],s[89]-s[91],s[90]/4,s[91]/4);
+  const key=`${entry.id}:${selection.clock.index}`;
+  if(physicalKey!==key){loader.apply(s.slice(0,7),frame.wheel_angles_rad,s[7]);pile(s.slice(15,79),s[79],s[80]);receiver(Array(64).fill(s[8]/(s[81]*4*s[90]*s[91])),s[88]-s[90],s[89]-s[91],s[90]/4,s[91]/4);physicalKey=key;}
+  const inspection=ghostForecast(frame.forecast,$('show-forecast').checked);ghost.root.visible=!!inspection;if(inspection)ghost.apply(inspection.pose,frame.wheel_angles_rad,inspection.load);
   $('forecast-status').textContent=p.forecastStatus;$('forecast-time').textContent=p.forecastTime;
   for(const [id,key] of [['forecast-position','positionError'],['forecast-speed','speedError'],['forecast-load','loadError'],['forecast-height','heightError'],['forecast-score','forecastScore'],['forecast-history','forecastHistory']])$(id).textContent=p[key];
   document.querySelector('.forecast-summary').dataset.error=String(p.forecastMiss);
@@ -66,29 +73,32 @@ function draw(){
   $('identity').textContent=`Saved member ${entry.id}.json.gz. Recording SHA-256 ${entry.sha256}. Sensor checkpoint SHA-256 ${trace.forecast_checkpoint_sha256}. Runtime receipt SHA-256 ${catalogue.runtime_receipt_sha256}. Sensor study SHA-256 ${trace.sensor_study_sha256}.`;
   $('timeline').max=trace.frames.length-1;$('timeline').value=selection.clock.index;$('timeline').setAttribute('aria-valuetext',`Recorded decision ${selection.clock.index} of ${trace.frames.length-1}, ${frame.t_s.toFixed(2)} seconds`);
   $('permalink').href=linkFor(location.href,{entry,decision:selection.clock.index,pace:selection.clock.pace,showForecast:$('show-forecast').checked});$('permalink').hidden=false;
-  [...$('phases').children].forEach((element,index)=>element.setAttribute('aria-current',index===frame.phase?'step':'false'));renderer.render(scene,camera);
+  [...$('phases').children].forEach((element,index)=>element.setAttribute('aria-current',index===frame.phase?'step':'false'));render();
 }
 function error(e){selection.clock?.pause();$('error').hidden=false;$('error').textContent=`Recording unavailable. ${e.message}`;$('retry').hidden=false;$('retry').textContent=graphicsFailed||!loader?'Reload viewer':'Retry recording';document.body.dataset.error='true';draw();}
-function graphicsLoss(event){event.preventDefault();graphicsFailed=true;selection.clear();if(animationFrame!==null)cancelAnimationFrame(animationFrame);animationFrame=null;graphicsError=Error('The 3D graphics context was lost. Playback stopped. Reload the viewer to restore it.');error(graphicsError);}
+function graphicsFailure(reason){graphicsFailed=true;selection.clear();playback.stop();graphicsError=reason;error(reason);}
+function graphicsLoss(event){event.preventDefault();graphicsFailure(Error('The 3D graphics context was lost. Playback stopped. Reload the viewer to restore it.'));}
+function leave(){if(pageLeft)return;pageLeft=true;graphicsFailure(Error('The viewer was left. Reload it to inspect recordings again.'));resources.release(root,renderer);root?.clear?.();loader=ghost=pile=receiver=frame=scene=root=renderer=camera=boundaries=catalogue=null;}
 async function choose(decision=0){
   if(graphicsFailed)return;
+  playback.stop();
   requestedDecision=decision;
   $('error').hidden=$('retry').hidden=true;document.body.dataset.error='false';
   const entry=catalogue.entries.find(e=>e.id===`${$('recording').value}-${$('forecast-arm').value}`);
   try{const pending=selection.select(entry);draw();const loaded=await pending;if(!loaded||graphicsFailed)return;selection.clock.setPace(Number($('pace').value));selection.clock.seek(decision);boundRun=null;draw();}
   catch(e){error(e);}
 }
-function download(){const {raw,entry}=selection.download();draw();const url=URL.createObjectURL(new Blob([raw],{type:'application/gzip'})),link=document.createElement('a');link.href=url;link.download=`kessel-recorded-${entry.id}.json.gz`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function download(){playback.stop();const {raw,entry}=selection.download();draw();const url=URL.createObjectURL(new Blob([raw],{type:'application/gzip'})),link=document.createElement('a');link.href=url;link.download=`kessel-recorded-${entry.id}.json.gz`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 async function start(){
   try{
-    initialiseGraphics();animationFrame=requestAnimationFrame(tick);
+    initialiseGraphics();
     catalogue=await loadCatalogue();if(graphicsFailed)return;$('recording').replaceChildren();
     for(const entry of catalogue.entries.filter(e=>e.forecasts_enabled)){const option=document.createElement('option');option.value=entry.pair;option.textContent=`${entry.case.family.replaceAll('_',' ')} / ${entry.case.source==='reference'?'reference':'fitted'}${entry.case.pattern?' / '+entry.case.pattern.replaceAll('_',' '):''}`;$('recording').append(option);}
     const response=await fetch('data/experience.json');if(!response.ok)throw Error('Scene configuration unavailable');const config=await response.json();
     if(graphicsFailed)return;
     const [ore,floor,model,asset]=await Promise.all([texture(config.assets.ore),texture(config.assets.floor,8),fetch(config.assets.loader).then(r=>{if(!r.ok)throw Error('Loader model unavailable');return r.json();}),authoredAsset(config.visuals.authored.reference_loader)]);
     if(graphicsFailed)return;
-    loader=createReferenceLoader(model,ore,asset);root.add(loader.root);ghost=createReferenceLoader(model,ore,asset?.clone()||null);ghost.root.traverse(o=>{if(o.isMesh){o.material=new THREE.MeshBasicMaterial({color:0xd6a867,wireframe:true,transparent:true,opacity:.6,depthTest:false});o.renderOrder=2;}});ghost.root.visible=false;root.add(ghost.root);pile=surface(ore,0xb1a08a);receiver=surface(ore,0xa99c86);
+    loader=createReferenceLoader(model,ore,asset);root.add(loader.root);ghost=createReferenceLoader(model,ore,asset?.clone()||null);ghost.root.traverse(o=>{if(o.isMesh){o.material=new THREE.MeshBasicMaterial({color:0xd6a867,wireframe:true,transparent:true,opacity:.6,depthTest:false});o.renderOrder=2;}});ghost.root.visible=false;root.add(ghost.root);pile=createMaterialSurface(THREE,root,ore,0xb1a08a);receiver=createMaterialSurface(THREE,root,ore,0xa99c86);
     const ground=new THREE.Mesh(new THREE.PlaneGeometry(36,14),new THREE.MeshStandardMaterial({map:floor,color:0x67736d,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.set(3,-.012,0);ground.receiveShadow=true;root.add(ground);
     await document.fonts.ready;if(graphicsFailed)return;
     const link=readLink(location.href,catalogue);$('recording').value=link.entry.pair;$('forecast-arm').value=link.entry.forecasts_enabled?'on':'off';$('pace').value=String(link.pace);$('show-forecast').checked=link.showForecast;
@@ -96,8 +106,10 @@ async function start(){
   }catch(e){if(!graphicsError)error(e);}
 }
 $('recording').onchange=$('forecast-arm').onchange=()=>choose();$('retry').onclick=()=>!graphicsFailed&&catalogue&&loader?choose(requestedDecision):location.reload();$('show-forecast').onchange=draw;
-$('timeline').oninput=()=>{selection.clock?.seek(Number($('timeline').value));draw();};$('step').onclick=()=>{selection.clock?.step();draw();};
-$('play').onclick=()=>{const c=selection.clock;if(!c)return;c.paused?c.play():c.pause();draw();};$('pace').onchange=()=>{selection.clock?.setPace(Number($('pace').value));draw();};$('export').onclick=download;
-addEventListener('resize',fit);document.addEventListener('visibilitychange',()=>{if(document.hidden){selection.clock?.pause();draw();}});matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{selection.clock?.pause();draw();});
+$('timeline').oninput=()=>{playback.stop();selection.clock?.seek(Number($('timeline').value));draw();};$('step').onclick=()=>{playback.stop();selection.clock?.step();draw();};
+$('play').onclick=()=>{const c=selection.clock;if(!c)return;if(c.paused){c.play();playback.start();}else{c.pause();playback.stop();}draw();};$('pace').onchange=()=>{selection.clock?.setPace(Number($('pace').value));draw();};$('export').onclick=download;
+addEventListener('resize',fit);document.addEventListener('visibilitychange',()=>{if(document.hidden){playback.stop();selection.clock?.pause();draw();}});matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{playback.stop();selection.clock?.pause();draw();});
 $('world').addEventListener('webglcontextlost',graphicsLoss);
-let previous=null;function tick(now){if(graphicsFailed){animationFrame=null;return;}const dt=previous===null?0:Math.min((now-previous)/1000,.25);previous=now;const c=selection.clock;if(c&&!c.paused){const index=c.index;c.update(dt);if(c.index!==index||c.paused)draw();}animationFrame=requestAnimationFrame(tick);}start();
+addEventListener('pagehide',leave);addEventListener('pageshow',()=>{if(pageLeft)error(graphicsError);});
+function advance(dt){const c=selection.clock;if(graphicsFailed||document.hidden||!c||c.paused)return false;const index=c.index;c.update(dt);if(c.index!==index||c.paused)draw();return !c.paused&&!graphicsFailed;}
+start();
