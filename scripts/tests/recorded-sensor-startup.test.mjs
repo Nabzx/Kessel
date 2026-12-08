@@ -1,4 +1,4 @@
-import {recordedPresent,controllerDescription} from '../../docs/phase-11/recorded-sensor-demo/inspection.mjs';
+import {recordedPresent,controllerDescription,eventsFor} from '../../docs/phase-11/recorded-sensor-demo/inspection.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -44,7 +44,7 @@ function harness({failGraphics=false,loadCatalogue=async()=>catalogue,loadRecord
   class Camera{constructor(){this.position=new Vector();}setViewOffset(){}lookAt(){}updateMatrixWorld(){}updateProjectionMatrix(){}}
   class Renderer{constructor(){if(failGraphics)throw Error('WebGL unavailable');this.shadowMap={};}setPixelRatio(){}setSize(){}render(){if(renderFailure)throw Error('draw unavailable');}}
   const THREE={Scene:Group,Group,Color:class{},WebGLRenderer:Renderer,PerspectiveCamera:Camera,Vector3:Vector,Mesh,BufferGeometry:Geometry,PlaneGeometry:Geometry,Float32BufferAttribute:class{},MeshStandardMaterial:Material,MeshBasicMaterial:Material};
-  const sandbox={recordedPresent,controllerDescription,THREE,RecordingSelection,snapshot,readLink,linkFor,PlaybackLoop,SceneDisposal,loadCatalogue,loadRecording:(e,c,options)=>loadRecording(e,options),present,command,ghostForecast,
+  const sandbox={recordedPresent,controllerDescription,eventsFor,THREE,RecordingSelection,snapshot,readLink,linkFor,PlaybackLoop,SceneDisposal,loadCatalogue,loadRecording:(e,c,options)=>loadRecording(e,options),present,command,ghostForecast,
     lightRig(){},box(size,position,material,parent){parent.add(new Mesh(new Geometry(),material));},createMaterialSurface:()=>()=>{materialCalls++;},
     createReferenceLoader:()=>{const solid=rigs++===0;return {root:new Group(),apply(){if(solid)loaderCalls++;}};},texture:async()=>null,authoredAsset:async()=>null,
     fetch:async()=>{fetches++;return {ok:true,json:async()=>({assets:{ore:'ore',floor:'floor',loader:'loader'},visuals:{authored:{reference_loader:'rig'}}})};},
@@ -155,3 +155,5 @@ test('continuous playback quiets live regions and paused inspection restores ann
   h.elements.get('step').onclick();assert.equal(h.elements.get('forecast-status').attributes['aria-live'],'polite');assert.equal(h.elements.get('clock').attributes['aria-live'],'off');
   h.loss();assert.equal(h.elements.get('pace').disabled,true);assert.equal(h.elements.get('show-forecast').disabled,true);
 });
+
+test('recorded moment jumps pause at exact saved facts and update the decision link',async()=>{const h=harness();await settle();h.elements.get('play').onclick();h.elements.get('moment').value='pickup';h.elements.get('moment').onchange();const event=eventsFor(trace).find(e=>e.kind==='pickup');assert.equal(Number(h.elements.get('timeline').value),event.index);assert.equal(h.frames.size,0);assert.equal(readLink(h.elements.get('permalink').href,catalogue).decision,event.index);h.loss();assert.equal(h.elements.get('moment').disabled,true);});
