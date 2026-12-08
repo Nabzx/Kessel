@@ -112,7 +112,7 @@ async function start(){
     await choose(link.decision);document.body.dataset.ready=String(!graphicsFailed&&!!selection.value);
   }catch(e){if(!graphicsError)error(e);}
 }
-$('recording').onchange=$('forecast-arm').onchange=()=>choose();$('retry').onclick=()=>!graphicsFailed&&catalogue&&loader?choose(requestedDecision):location.reload();$('show-forecast').onchange=draw;
+$('recording').onchange=()=>choose();$('forecast-arm').onchange=()=>choose(selection.clock?.index??requestedDecision);$('retry').onclick=()=>!graphicsFailed&&catalogue&&loader?choose(requestedDecision):location.reload();$('show-forecast').onchange=draw;
 $('timeline').oninput=()=>{playback.stop();selection.clock?.seek(Number($('timeline').value));draw();};$('step').onclick=()=>{playback.stop();selection.clock?.step();draw();};
 $('moment').onchange=()=>{const event=moments.find(e=>e.kind===$('moment').value);if(event){playback.stop();selection.clock?.seek(event.index);draw();}};
 $('play').onclick=()=>{const c=selection.clock;if(!c)return;if(c.paused){c.play();playback.start();}else{c.pause();playback.stop();}draw();};$('pace').onchange=()=>{selection.clock?.setPace(Number($('pace').value));draw();};$('export').onclick=download;
