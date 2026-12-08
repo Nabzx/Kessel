@@ -95,7 +95,7 @@ export async function loadRecording(entry,catalogue,{fetcher=fetch,base=BASE,sig
   need(raw.length===entry.bytes&&await digest(raw)===entry.sha256,'Recording checksum or byte count differs');
   signal?.throwIfAborted();
   need(typeof DecompressionStream==='function','This browser cannot decode the recorded gzip traces');
-  const decoded=await bounded(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')),LIMIT);
+  const decoded=await bounded(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')),LIMIT,signal);
   signal?.throwIfAborted();
   const trace=validateTrace(JSON.parse(new TextDecoder().decode(decoded)),entry,catalogue);return {trace,raw,entry};
 }
