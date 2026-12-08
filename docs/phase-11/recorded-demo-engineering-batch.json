@@ -1,0 +1,216 @@
+{
+  "parent": 484,
+  "phase_map": 197,
+  "items": [
+    {
+      "key": "demand-loop",
+      "title": "Stop the recorded viewer animation loop while paused",
+      "criteria": "Schedule animation frames only during requested playback. Cancel on pause, seek, hidden document, selection, download and graphics failure. Resume with one clock and no elapsed-time catch-up. Verify the real entry point without a browser.",
+      "number": 478,
+      "url": "https://github.com/Nabzx/Kessel/issues/478",
+      "parent": 484,
+      "status": "implemented",
+      "commits": [
+        "50a7d48"
+      ]
+    },
+    {
+      "key": "frame-cache",
+      "title": "Avoid rebuilding the recorded scene for unchanged decisions",
+      "criteria": "Cache the displayed recording/decision identity. Pose visibility, pace and disclosure changes must not rebuild the solid loader or material geometry. New decisions and recording changes must update them exactly once.",
+      "number": 479,
+      "url": "https://github.com/Nabzx/Kessel/issues/479",
+      "parent": 484,
+      "status": "implemented",
+      "commits": [
+        "4c6f99f"
+      ]
+    },
+    {
+      "key": "surface-buffers",
+      "title": "Reuse recorded material geometry buffers without changing volume",
+      "criteria": "Keep pile and receiver BufferGeometry/attributes across decisions. Update their values and normals in place. Preserve physical cell volumes, holes, bounds and zero-volume visibility against the existing height-field output using pure geometry tests.",
+      "number": 480,
+      "url": "https://github.com/Nabzx/Kessel/issues/480",
+      "parent": 484,
+      "status": "implemented",
+      "commits": [
+        "d5051f4"
+      ]
+    },
+    {
+      "key": "render-errors",
+      "title": "Handle recorded-viewer rendering failures after startup",
+      "criteria": "Catch rendering exceptions during play, seek and resize. Stop playback and pending loads, clear stale readouts and links, and offer explicit recovery without recursive errors or automatic reload.",
+      "number": 481,
+      "url": "https://github.com/Nabzx/Kessel/issues/481",
+      "parent": 484,
+      "status": "implemented",
+      "commits": [
+        "6d122c0"
+      ]
+    },
+    {
+      "key": "teardown",
+      "title": "Release recorded-viewer resources when the page leaves",
+      "criteria": "On pagehide cancel animation and requests, invalidate late responses and dispose owned geometry, materials, textures and renderer once. Never resume on a restored stale page. Use in-process resource spies, not a GPU.",
+      "number": 482,
+      "url": "https://github.com/Nabzx/Kessel/issues/482",
+      "parent": 484,
+      "status": "implemented",
+      "commits": [
+        "f9b83f5"
+      ]
+    },
+    {
+      "key": "read-deadlines",
+      "title": "Bound recorded catalogue and trace read deadlines",
+      "criteria": "Apply a finite deadline to manifest, catalogue and compressed-trace reads. Compose user cancellation, clean up timers/readers and keep timeout failures explicit and retryable. Test with controlled promises and timers, never a real service.",
+      "number": 483,
+      "url": "https://github.com/Nabzx/Kessel/issues/483",
+      "parent": 484,
+      "status": "open",
+      "commits": []
+    },
+    {
+      "key": "decode-cancel",
+      "title": "Cancel recorded gzip decoding when selection is replaced",
+      "criteria": "Observe cancellation during bounded decompression and stop reading/release the reader immediately. Keep the compressed and decoded caps and discard late results. Test cancellation and malformed streams without network or browser work.",
+      "number": 485,
+      "url": "https://github.com/Nabzx/Kessel/issues/485",
+      "parent": 484,
+      "status": "open",
+      "commits": []
+    },
+    {
+      "key": "catalogue-contract",
+      "title": "Tighten recorded manifest and catalogue input contracts",
+      "criteria": "Require bounded primitive types, exact supported provenance, complete unique local trace paths, finite integer counts and valid matched pairs. Reject malformed collections, contradictory counts and unsafe metadata before trace display. Preserve all forty valid recordings.",
+      "number": 486,
+      "url": "https://github.com/Nabzx/Kessel/issues/486",
+      "parent": 484,
+      "status": "open",
+      "commits": []
+    },
+    {
+      "key": "trace-contract",
+      "title": "Match browser recording checks to the offline numeric contract",
+      "criteria": "Reject nonboolean raw freshness, invalid indices/phases/actions, inconsistent final actions, source bounds and forecast metadata. Check both accepted and refused paths. Validate all forty unchanged recordings and retain measured misses and partial comparisons.",
+      "number": 487,
+      "url": "https://github.com/Nabzx/Kessel/issues/487",
+      "parent": 484,
+      "status": "open",
+      "commits": []
+    },
+    {
+      "key": "accessible-status",
+      "title": "Keep recorded playback announcements usable for assistive technology",
+      "criteria": "Prevent continuous playback from flooding live regions. Restore useful paused/step/outcome announcements, keep focus stable and correctly disable unavailable controls. Verify DOM state transitions in the entry-point harness; retain manual accessibility acceptance separately.",
+      "number": 488,
+      "url": "https://github.com/Nabzx/Kessel/issues/488",
+      "parent": 484,
+      "status": "open",
+      "commits": []
+    },
+    {
+      "key": "recorded-copy",
+      "title": "Identify recorded controller and forecast status consistently",
+      "criteria": "Use past/recorded wording in the static viewer and show correct fitted versus reference-controller command descriptions. Frame zero must not imply new inference. Preserve source distinctions, refusals, accepted misses and stop outcomes without changing shared live-view presentation.",
+      "number": 489,
+      "url": "https://github.com/Nabzx/Kessel/issues/489",
+      "parent": 484,
+      "status": "open",
+      "commits": []
+    },
+    {
+      "key": "event-index",
+      "title": "Index useful inspection moments from recorded trace facts",
+      "criteria": "Derive initial/final, first material pickup/delivery, guard takeover/recovery, accepted measured miss and withheld/partial forecast moments from actual saved fields. Return exact display indices and do not invent events. Validate all forty traces.",
+      "number": 490,
+      "url": "https://github.com/Nabzx/Kessel/issues/490",
+      "parent": 484,
+      "status": "open",
+      "commits": []
+    },
+    {
+      "key": "event-jump",
+      "title": "Jump to recorded inspection moments while paused",
+      "criteria": "Add a native, keyboard-accessible moment selector using the derived event index. Pause and seek to the exact saved frame, update readouts and decision link, clear on selection failure, and retain all cases rather than choosing only successful examples.",
+      "number": 491,
+      "url": "https://github.com/Nabzx/Kessel/issues/491",
+      "parent": 484,
+      "status": "open",
+      "commits": []
+    },
+    {
+      "key": "paired-position",
+      "title": "Keep the same decision when comparing forecast recording arms",
+      "criteria": "Switch computed/disabled arms at the same recorded decision and pace while paused. A different scenario starts at zero. Validate pair identities/bounds, handle stale loads and retry, and never imply forecasts changed control.",
+      "number": 492,
+      "url": "https://github.com/Nabzx/Kessel/issues/492",
+      "parent": 484,
+      "status": "open",
+      "commits": []
+    },
+    {
+      "key": "recorded-summary",
+      "title": "Show per-recording forecast coverage and measured-error counts",
+      "criteria": "Add a restrained disclosure for available, accepted, complete, high-error and shortened comparisons with explicit denominators. Distinguish unavailable forecasts and stop/hold outcomes. Use verified catalogue/trace values only, with no percentage labelled confidence or control benefit.",
+      "number": 493,
+      "url": "https://github.com/Nabzx/Kessel/issues/493",
+      "parent": 484,
+      "status": "open",
+      "commits": []
+    },
+    {
+      "key": "input-history",
+      "title": "Inspect the recorded causal sensor and action history",
+      "criteria": "Add an optional read-only history disclosure using at most six consecutive recorded observation/action inputs for the displayed forecast. Show input clocks, load/speed/range health and normalised actions. Exclude future targets and privileged physical state from this input view.",
+      "number": 494,
+      "url": "https://github.com/Nabzx/Kessel/issues/494",
+      "parent": 484,
+      "status": "open",
+      "commits": []
+    },
+    {
+      "key": "local-range",
+      "title": "Inspect recorded local-height predictions against received range",
+      "criteria": "Add a read-only 5 by 5 local-cell comparison for complete available forecasts. Preserve target masks, distinguish missing cells from zero height, and withhold partial/missing comparisons. Do not render an invented global predicted pile.",
+      "number": 495,
+      "url": "https://github.com/Nabzx/Kessel/issues/495",
+      "parent": 484,
+      "status": "open",
+      "commits": []
+    },
+    {
+      "key": "portable-export",
+      "title": "Package the recorded sensor viewer as a bounded static preview",
+      "criteria": "Produce a deterministic repository-local preview directory/ZIP with the verified recordings and only required local rendering dependencies, assets and notices. Preserve exact recording bytes and decision links, exclude weights/private files, cap output, and start no server or browser.",
+      "number": 496,
+      "url": "https://github.com/Nabzx/Kessel/issues/496",
+      "parent": 484,
+      "status": "open",
+      "commits": []
+    },
+    {
+      "key": "portable-verify",
+      "title": "Verify recorded-preview portability and file boundaries",
+      "criteria": "Independently verify archive paths, hashes, asset/dependency closure, source labels, notices, bounds and absence of private or training files. Exercise tampered/missing/path-escape cases with local files only. Add CI checks without publishing an artefact externally.",
+      "number": 497,
+      "url": "https://github.com/Nabzx/Kessel/issues/497",
+      "parent": 484,
+      "status": "open",
+      "commits": []
+    },
+    {
+      "key": "batch-acceptance",
+      "title": "Verify and document the twenty-ticket recorded-demo engineering batch",
+      "criteria": "Run headless user journeys across all forty cases and relevant failures, covering paused defaults, event inspection, paired toggles, sharing, downloads and lifecycle boundaries. Document current static/live entry points, portable use, results and limitations. Keep human visuals, native GPU, field and publication work open.",
+      "number": 498,
+      "url": "https://github.com/Nabzx/Kessel/issues/498",
+      "parent": 484,
+      "status": "open",
+      "commits": []
+    }
+  ]
+}
