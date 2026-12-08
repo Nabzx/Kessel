@@ -9,3 +9,5 @@
 @media(max-width:700px){.recorded-timeline{grid-template-columns:1fr;gap:4px}.playback{flex-wrap:wrap}}
 
 .inspection-table{overflow-x:auto}.inspection-table table{border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}.inspection-table th,.inspection-table td{padding:5px 8px;border-bottom:1px solid var(--rule);text-align:right}.inspection-table th{font-weight:500;color:var(--muted)}
+
+.inspection-table:focus-visible{outline:2px solid var(--ore);outline-offset:4px}

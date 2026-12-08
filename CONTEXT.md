@@ -419,3 +419,10 @@ visibility and always open paused. Native sharing adds no external service or
 clipboard prompt. Invalid links require explicit recovery; download retry retains
 the requested frame and stale responses cannot replace the current link. Existing
 recordings, numerical sources and open human visual reviews remain unchanged.
+
+ADR-0109 bounds twenty recorded-demo engineering tickets under #484. The batch adds
+demand-driven playback, scene/buffer reuse, fail-closed lifecycle recovery, bounded
+reads and stricter data contracts, restrained recorded inspection and portable
+static export/verification. It uses existing traces only; no model, physics,
+browser, GPU or service is run. Progress and verification remain in
+docs/phase-11/recorded-demo-engineering-batch.md. Human and field acceptance stay open.
