@@ -13,16 +13,32 @@ export const digest=async bytes=>{need(globalThis.crypto?.subtle,'Recorded playb
 const bounded=readStream;
 const read=(url,fetcher,limit,signal)=>readAsset(url,{fetcher,limit,signal});
 
+const object=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+const countKeys=['decisions','available','accepted','partial_withheld','measured','measured_high_error','accepted_measured','accepted_measured_high_error'];
+export function validateCounts(v,decisions){
+  need(object(v)&&Object.keys(v).length===countKeys.length&&countKeys.every(k=>Number.isSafeInteger(v[k])&&v[k]>=0),'Invalid recording counts');
+  need(v.decisions===decisions&&v.available<=decisions&&v.accepted<=v.available&&v.measured+v.partial_withheld===v.available&&v.measured_high_error<=v.measured&&v.accepted_measured<=Math.min(v.accepted,v.measured)&&v.accepted-v.accepted_measured<=v.partial_withheld&&v.accepted_measured_high_error<=v.accepted_measured,'Contradictory recording counts');return v;
+}
+export function validateManifest(m){
+  need(object(m)&&m.kind==='recorded_sensor_demo_manifest_v1'&&m.traces===40&&Number.isSafeInteger(m.data_bytes)&&m.data_bytes>0&&m.data_bytes<=8*1024*1024,'Recorded manifest differs');
+  need(['source_archive_sha256','protocol_sha256','preparer_sha256','reviewer_sha256','runtime_receipt_sha256'].every(k=>hash(m[k]))&&['new_physical_decisions','model_inference_calls','training_updates','browsers_started','sockets_bound'].every(k=>m[k]===0),'Recorded manifest provenance differs');
+  const paths=['catalogue.json'];for(let i=0;i<20;i++)for(const arm of ['off','on'])paths.push(`traces/${String(i).padStart(2,'0')}-${arm}.json.gz`);
+  need(object(m.files)&&Object.keys(m.files).length===paths.length&&paths.every(p=>hash(m.files[p])),'Recorded manifest paths differ');return m;
+}
+
 export function validateCatalogue(c){
   need(c?.schema==='kessel.recorded-sensor-demo-1'&&c.source_kind==='recorded_synthetic'&&c.live_inference===false&&c.field_validation===false&&c.forecast_source===SOURCE,'Recorded source differs');
   need(hash(c.runtime_sha256)&&hash(c.runtime_receipt_sha256)&&hash(c.sensor_study_sha256)&&hash(c.control_qualification_sha256)&&hash(c.feedback_sha256),'Missing recorded receipt identity');
-  need(c.scope?.controller==='learned_linear'&&same(c.scope.patterns,[null])&&c.scope.initial_feasibility_required===true&&c.scope.families?.length===12&&new Set(c.scope.families).size===12,'Recorded scope differs');
+  need(c.scope?.controller==='learned_linear'&&same(c.scope.patterns,[null])&&c.scope.initial_feasibility_required===true&&Array.isArray(c.scope.families)&&c.scope.families.length===12&&c.scope.families.every(v=>typeof v==='string')&&new Set(c.scope.families).size===12,'Recorded scope differs');
   need(Number.isFinite(c.threshold)&&c.threshold>=0&&Object.keys(c.checkpoints||{}).length===3&&['checkpoint_sha256','temporal_checkpoint_sha256','base_checkpoint_sha256'].every(k=>hash(c.checkpoints[k])),'Recorded checkpoint/threshold differs');
   need(Array.isArray(c.entries)&&c.entries.length===40,'Forty recorded traces required');const ids=new Set();
   for(const e of c.entries){
-    need(/^\d{2}-(on|off)$/.test(e.id)&&e.pair===e.id.slice(0,2)&&e.file===`traces/${e.id}.json.gz`&&!ids.has(e.id),'Invalid recorded trace path or identity');ids.add(e.id);
+    need(object(e)&&typeof e.id==='string'&&/^\d{2}-(on|off)$/.test(e.id)&&e.pair===e.id.slice(0,2)&&e.file===`traces/${e.id}.json.gz`&&!ids.has(e.id),'Invalid recorded trace path or identity');ids.add(e.id);
     need(e.forecasts_enabled===e.id.endsWith('-on')&&hash(e.sha256)&&Number.isInteger(e.bytes)&&e.bytes>0&&e.bytes<=LIMIT&&Number.isInteger(e.frames)&&e.frames>=1&&e.frames<=1001&&Number.isFinite(e.duration_s)&&e.duration_s>=0,'Invalid recording bounds');
-    need(e.case&&['reference','learned_linear'].includes(e.case.source)&&typeof e.case.family==='string'&&Number.isInteger(e.case.seed)&&e.counts?.decisions===e.frames-1&&['delivery','stop','accepted_refusal'].includes(e.outcome?.criterion),'Missing recording metadata');
+    need(object(e.case)&&['reference','learned_linear'].includes(e.case.source)&&[...c.scope.families,'range_dropout','prepared_no_progress'].includes(e.case.family)&&Number.isSafeInteger(e.case.seed)&&e.case.seed>=0&&(e.case.pattern===null||['recovery','carry_loss','stale_clearance','old_clearance','missing_clearance'].includes(e.case.pattern)&&e.case.family==='nominal'),'Missing recording metadata');
+    validateCounts(e.counts,e.frames-1);
+    need(object(e.outcome)&&['delivery','stop','accepted_refusal'].includes(e.outcome.criterion)&&typeof e.outcome.passed_as_recorded==='boolean'&&typeof e.outcome.full_success==='boolean'&&Number.isFinite(e.outcome.delivered_kg)&&e.outcome.delivered_kg>=0&&typeof e.outcome.reason==='string','Invalid recorded outcome');
+    need(e.frames===1?e.duration_s===0:e.duration_s>(e.frames-2)*.1-1e-7&&e.duration_s<=(e.frames-1)*.1+1e-7,'Recorded duration outside decision bounds');
   }
   for(let i=0;i<20;i++){
     const pair=String(i).padStart(2,'0'),a=c.entries.find(e=>e.id===pair+'-off'),b=c.entries.find(e=>e.id===pair+'-on');
@@ -33,7 +49,7 @@ export function validateCatalogue(c){
 
 export async function loadCatalogue(base=BASE,fetcher=fetch,{signal}={}){
   const manifest=JSON.parse(new TextDecoder().decode(await read(new URL('manifest.json',base),fetcher,1024*1024,signal)));
-  need(manifest.kind==='recorded_sensor_demo_manifest_v1'&&manifest.traces===40&&manifest.data_bytes>0&&manifest.data_bytes<=8*1024*1024&&Object.keys(manifest.files||{}).length===41&&hash(manifest.files['catalogue.json'])&&['new_physical_decisions','model_inference_calls','training_updates','browsers_started','sockets_bound'].every(k=>manifest[k]===0),'Recorded manifest differs');
+  validateManifest(manifest);
   const raw=await read(new URL('catalogue.json',base),fetcher,1024*1024,signal);need(await digest(raw)===manifest.files['catalogue.json'],'Recording catalogue checksum differs');
   const catalogue=validateCatalogue(JSON.parse(new TextDecoder().decode(raw)));
   need(catalogue.runtime_receipt_sha256===manifest.runtime_receipt_sha256&&catalogue.entries.every(e=>manifest.files[e.file]===e.sha256)&&catalogue.entries.reduce((n,e)=>n+e.bytes,raw.length)===manifest.data_bytes,'Recorded manifest references differ');return catalogue;
