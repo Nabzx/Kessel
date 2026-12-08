@@ -13,6 +13,7 @@ const selection=new RecordingSelection((entry,options)=>loadRecording(entry,cata
 let loader,ghost,pile,receiver,frame,boundRun=null,physicalKey=null,catalogue=null,scene,root,renderer,camera,boundaries,graphicsFailed=true,graphicsError=null,requestedDecision=0;
 const playback=new PlaybackLoop(requestAnimationFrame,cancelAnimationFrame,advance,graphicsFailure);
 const resources=new SceneDisposal();let pageLeft=false;
+const catalogueRequest=new AbortController();
 function initialiseGraphics(){
 scene=new THREE.Scene();scene.background=new THREE.Color('#050a0c');
 root=new THREE.Group();root.visible=false;scene.add(root);lightRig(root,22,'mine');
@@ -34,7 +35,9 @@ for(const b of selection.value.trace.scenario.scene.obstacles)box([b[1]-b[0],2.8
 function controls(){
   const ready=!graphicsFailed&&!!selection.value&&!!loader&&!selection.pending,clock=selection.clock;
   $('recording').disabled=$('forecast-arm').disabled=graphicsFailed||!catalogue||!loader;
-  for(const id of ['play','timeline','export','step'])$(id).disabled=!ready;
+  for(const id of ['play','timeline','export','step','pace','show-forecast'])$(id).disabled=!ready;
+  for(const id of ['control-mode','sensor-health','forecast-status','outcome'])$(id).setAttribute('aria-live',!ready||!clock.paused?'off':'polite');
+  $('clock').setAttribute('aria-live','off');$('story').setAttribute('aria-busy',String(selection.pending));
   if(ready)$('step').disabled=clock.index===selection.value.trace.frames.length-1;
   $('play').textContent=ready&&!clock.paused?'Pause':ready&&clock.index===selection.value.trace.frames.length-1?'Replay recording':'Play recording';
   $('play').setAttribute('aria-pressed',String(ready&&!clock.paused));
@@ -76,7 +79,7 @@ function draw(){
   [...$('phases').children].forEach((element,index)=>element.setAttribute('aria-current',index===frame.phase?'step':'false'));render();
 }
 function error(e){selection.clock?.pause();$('error').hidden=false;$('error').textContent=`Recording unavailable. ${e.message}`;$('retry').hidden=false;$('retry').textContent=graphicsFailed||!loader?'Reload viewer':'Retry recording';document.body.dataset.error='true';draw();}
-function graphicsFailure(reason){graphicsFailed=true;selection.clear();playback.stop();graphicsError=reason;error(reason);}
+function graphicsFailure(reason){graphicsFailed=true;catalogueRequest.abort(reason);selection.clear();playback.stop();graphicsError=reason;error(reason);}
 function graphicsLoss(event){event.preventDefault();graphicsFailure(Error('The 3D graphics context was lost. Playback stopped. Reload the viewer to restore it.'));}
 function leave(){if(pageLeft)return;pageLeft=true;graphicsFailure(Error('The viewer was left. Reload it to inspect recordings again.'));resources.release(root,renderer);root?.clear?.();loader=ghost=pile=receiver=frame=scene=root=renderer=camera=boundaries=catalogue=null;}
 async function choose(decision=0){
@@ -92,7 +95,7 @@ function download(){playback.stop();const {raw,entry}=selection.download();draw(
 async function start(){
   try{
     initialiseGraphics();
-    catalogue=await loadCatalogue();if(graphicsFailed)return;$('recording').replaceChildren();
+    catalogue=await loadCatalogue(undefined,undefined,{signal:catalogueRequest.signal});if(graphicsFailed)return;$('recording').replaceChildren();
     for(const entry of catalogue.entries.filter(e=>e.forecasts_enabled)){const option=document.createElement('option');option.value=entry.pair;option.textContent=`${entry.case.family.replaceAll('_',' ')} / ${entry.case.source==='reference'?'reference':'fitted'}${entry.case.pattern?' / '+entry.case.pattern.replaceAll('_',' '):''}`;$('recording').append(option);}
     const response=await fetch('data/experience.json');if(!response.ok)throw Error('Scene configuration unavailable');const config=await response.json();
     if(graphicsFailed)return;

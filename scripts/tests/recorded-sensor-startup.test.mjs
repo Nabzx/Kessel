@@ -147,3 +147,10 @@ test('render failures during playback and resize clear data without recursive re
 test('page leave cancels active work and restored pages require explicit recovery',async()=>{
  const h=harness();await settle();h.elements.get('play').onclick();assert.equal(h.frames.size,1);h.events.get('pagehide')();h.events.get('pagehide')();assert.equal(h.frames.size,0);assert.equal(h.document.body.dataset.ready,'false');assert.equal(h.elements.get('permalink').hidden,true);h.events.get('pageshow')();assert.equal(h.frames.size,0);assert.equal(h.reloads,0);assert.equal(h.elements.get('play').disabled,true);h.elements.get('retry').onclick();assert.equal(h.reloads,1);
 });
+
+test('continuous playback quiets live regions and paused inspection restores announcements',async()=>{
+  const h=harness();await settle();for(const id of ['control-mode','sensor-health','forecast-status','outcome'])assert.equal(h.elements.get(id).attributes['aria-live'],'polite');
+  h.elements.get('play').onclick();for(const id of ['control-mode','sensor-health','forecast-status','outcome'])assert.equal(h.elements.get(id).attributes['aria-live'],'off');
+  h.elements.get('step').onclick();assert.equal(h.elements.get('forecast-status').attributes['aria-live'],'polite');assert.equal(h.elements.get('clock').attributes['aria-live'],'off');
+  h.loss();assert.equal(h.elements.get('pace').disabled,true);assert.equal(h.elements.get('show-forecast').disabled,true);
+});

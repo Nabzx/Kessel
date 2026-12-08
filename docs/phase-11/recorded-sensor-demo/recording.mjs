@@ -1,3 +1,4 @@
+import {readAsset,readStream} from './reads.mjs';
 import {SOURCE} from '../qualified-sensor-demo/presentation.mjs';
 const BASE=new URL('./',import.meta.url),LIMIT=16*1024*1024;
 const need=(v,message)=>{if(!v)throw Error(message);};
@@ -9,24 +10,35 @@ const close=(a,b)=>Number.isFinite(a)&&Math.abs(a-b)<=1e-9+1e-8*Math.abs(b);
 const finite=v=>{if(typeof v==='number')need(Number.isFinite(v),'Nonfinite recording value');else if(v&&typeof v==='object')Object.values(v).forEach(finite);};
 export const digest=async bytes=>{need(globalThis.crypto?.subtle,'Recorded playback requires HTTPS or localhost for integrity checks.');return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(v=>v.toString(16).padStart(2,'0')).join('');};
 
-async function bounded(stream,limit){
-  need(stream?.getReader,'Readable recording stream required');const reader=stream.getReader(),chunks=[];let size=0;
-  try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit){await reader.cancel();throw Error('Recording exceeds its byte limit');}chunks.push(value);}}
-  finally{reader.releaseLock();}
-  const bytes=new Uint8Array(size);let at=0;for(const chunk of chunks){bytes.set(chunk,at);at+=chunk.length;}return bytes;
+const bounded=readStream;
+const read=(url,fetcher,limit,signal)=>readAsset(url,{fetcher,limit,signal});
+
+const object=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+const countKeys=['decisions','available','accepted','partial_withheld','measured','measured_high_error','accepted_measured','accepted_measured_high_error'];
+export function validateCounts(v,decisions){
+  need(object(v)&&Object.keys(v).length===countKeys.length&&countKeys.every(k=>Number.isSafeInteger(v[k])&&v[k]>=0),'Invalid recording counts');
+  need(v.decisions===decisions&&v.available<=decisions&&v.accepted<=v.available&&v.measured+v.partial_withheld===v.available&&v.measured_high_error<=v.measured&&v.accepted_measured<=Math.min(v.accepted,v.measured)&&v.accepted-v.accepted_measured<=v.partial_withheld&&v.accepted_measured_high_error<=v.accepted_measured,'Contradictory recording counts');return v;
 }
-async function read(url,fetcher,limit,signal){const response=await fetcher(url,{cache:'no-store',signal});need(response.ok,'Recorded asset unavailable');return bounded(response.body,limit);}
+export function validateManifest(m){
+  need(object(m)&&m.kind==='recorded_sensor_demo_manifest_v1'&&m.traces===40&&Number.isSafeInteger(m.data_bytes)&&m.data_bytes>0&&m.data_bytes<=8*1024*1024,'Recorded manifest differs');
+  need(['source_archive_sha256','protocol_sha256','preparer_sha256','reviewer_sha256','runtime_receipt_sha256'].every(k=>hash(m[k]))&&['new_physical_decisions','model_inference_calls','training_updates','browsers_started','sockets_bound'].every(k=>m[k]===0),'Recorded manifest provenance differs');
+  const paths=['catalogue.json'];for(let i=0;i<20;i++)for(const arm of ['off','on'])paths.push(`traces/${String(i).padStart(2,'0')}-${arm}.json.gz`);
+  need(object(m.files)&&Object.keys(m.files).length===paths.length&&paths.every(p=>hash(m.files[p])),'Recorded manifest paths differ');return m;
+}
 
 export function validateCatalogue(c){
   need(c?.schema==='kessel.recorded-sensor-demo-1'&&c.source_kind==='recorded_synthetic'&&c.live_inference===false&&c.field_validation===false&&c.forecast_source===SOURCE,'Recorded source differs');
   need(hash(c.runtime_sha256)&&hash(c.runtime_receipt_sha256)&&hash(c.sensor_study_sha256)&&hash(c.control_qualification_sha256)&&hash(c.feedback_sha256),'Missing recorded receipt identity');
-  need(c.scope?.controller==='learned_linear'&&same(c.scope.patterns,[null])&&c.scope.initial_feasibility_required===true&&c.scope.families?.length===12&&new Set(c.scope.families).size===12,'Recorded scope differs');
+  need(c.scope?.controller==='learned_linear'&&same(c.scope.patterns,[null])&&c.scope.initial_feasibility_required===true&&Array.isArray(c.scope.families)&&c.scope.families.length===12&&c.scope.families.every(v=>typeof v==='string')&&new Set(c.scope.families).size===12,'Recorded scope differs');
   need(Number.isFinite(c.threshold)&&c.threshold>=0&&Object.keys(c.checkpoints||{}).length===3&&['checkpoint_sha256','temporal_checkpoint_sha256','base_checkpoint_sha256'].every(k=>hash(c.checkpoints[k])),'Recorded checkpoint/threshold differs');
   need(Array.isArray(c.entries)&&c.entries.length===40,'Forty recorded traces required');const ids=new Set();
   for(const e of c.entries){
-    need(/^\d{2}-(on|off)$/.test(e.id)&&e.pair===e.id.slice(0,2)&&e.file===`traces/${e.id}.json.gz`&&!ids.has(e.id),'Invalid recorded trace path or identity');ids.add(e.id);
+    need(object(e)&&typeof e.id==='string'&&/^\d{2}-(on|off)$/.test(e.id)&&e.pair===e.id.slice(0,2)&&e.file===`traces/${e.id}.json.gz`&&!ids.has(e.id),'Invalid recorded trace path or identity');ids.add(e.id);
     need(e.forecasts_enabled===e.id.endsWith('-on')&&hash(e.sha256)&&Number.isInteger(e.bytes)&&e.bytes>0&&e.bytes<=LIMIT&&Number.isInteger(e.frames)&&e.frames>=1&&e.frames<=1001&&Number.isFinite(e.duration_s)&&e.duration_s>=0,'Invalid recording bounds');
-    need(e.case&&['reference','learned_linear'].includes(e.case.source)&&typeof e.case.family==='string'&&Number.isInteger(e.case.seed)&&e.counts?.decisions===e.frames-1&&['delivery','stop','accepted_refusal'].includes(e.outcome?.criterion),'Missing recording metadata');
+    need(object(e.case)&&['reference','learned_linear'].includes(e.case.source)&&[...c.scope.families,'range_dropout','prepared_no_progress'].includes(e.case.family)&&Number.isSafeInteger(e.case.seed)&&e.case.seed>=0&&(e.case.pattern===null||['recovery','carry_loss','stale_clearance','old_clearance','missing_clearance'].includes(e.case.pattern)&&e.case.family==='nominal'),'Missing recording metadata');
+    validateCounts(e.counts,e.frames-1);
+    need(object(e.outcome)&&['delivery','stop','accepted_refusal'].includes(e.outcome.criterion)&&typeof e.outcome.passed_as_recorded==='boolean'&&typeof e.outcome.full_success==='boolean'&&Number.isFinite(e.outcome.delivered_kg)&&e.outcome.delivered_kg>=0&&typeof e.outcome.reason==='string','Invalid recorded outcome');
+    need(e.frames===1?e.duration_s===0:e.duration_s>(e.frames-2)*.1-1e-7&&e.duration_s<=(e.frames-1)*.1+1e-7,'Recorded duration outside decision bounds');
   }
   for(let i=0;i<20;i++){
     const pair=String(i).padStart(2,'0'),a=c.entries.find(e=>e.id===pair+'-off'),b=c.entries.find(e=>e.id===pair+'-on');
@@ -35,10 +47,10 @@ export function validateCatalogue(c){
   return c;
 }
 
-export async function loadCatalogue(base=BASE,fetcher=fetch){
-  const manifest=JSON.parse(new TextDecoder().decode(await read(new URL('manifest.json',base),fetcher,1024*1024)));
-  need(manifest.kind==='recorded_sensor_demo_manifest_v1'&&manifest.traces===40&&manifest.data_bytes>0&&manifest.data_bytes<=8*1024*1024&&Object.keys(manifest.files||{}).length===41&&hash(manifest.files['catalogue.json'])&&['new_physical_decisions','model_inference_calls','training_updates','browsers_started','sockets_bound'].every(k=>manifest[k]===0),'Recorded manifest differs');
-  const raw=await read(new URL('catalogue.json',base),fetcher,1024*1024);need(await digest(raw)===manifest.files['catalogue.json'],'Recording catalogue checksum differs');
+export async function loadCatalogue(base=BASE,fetcher=fetch,{signal}={}){
+  const manifest=JSON.parse(new TextDecoder().decode(await read(new URL('manifest.json',base),fetcher,1024*1024,signal)));
+  validateManifest(manifest);
+  const raw=await read(new URL('catalogue.json',base),fetcher,1024*1024,signal);need(await digest(raw)===manifest.files['catalogue.json'],'Recording catalogue checksum differs');
   const catalogue=validateCatalogue(JSON.parse(new TextDecoder().decode(raw)));
   need(catalogue.runtime_receipt_sha256===manifest.runtime_receipt_sha256&&catalogue.entries.every(e=>manifest.files[e.file]===e.sha256)&&catalogue.entries.reduce((n,e)=>n+e.bytes,raw.length)===manifest.data_bytes,'Recorded manifest references differ');return catalogue;
 }
@@ -49,7 +61,7 @@ function observation(o,predicted=false){
   need(p.slice(15,40).every(v=>v>=0)&&p.slice(40).every(v=>predicted?v>=0&&v<=1:v===0||v===1),'Invalid height or range mask');
   need(p[11]>=0&&p[12]>=0&&p[12]<=1&&p[14]>=0&&p[14]<=1&&Math.abs(Math.hypot(p[2],p[3])-1)<=1e-5,'Invalid sensor bounds');
   if(predicted)need(p[4]>=-1.5&&p[4]<=2&&p[8]>=0&&p[8]<=3500,'Forecast outside recorded bounds');
-  else{const age=p[13]-(p[13]-p[11]),mask=p.slice(40).map(v=>age<=.2?v:0);p[11]=age;p[12]=Number(age<=.2&&mask.some(Boolean));for(let i=0;i<25;i++){p[15+i]*=mask[i];p[40+i]=mask[i];}}
+  else{need(p[12]===0||p[12]===1,'Nonboolean recorded freshness');const age=p[13]-(p[13]-p[11]),mask=p.slice(40).map(v=>age<=.2?v:0);p[11]=age;p[12]=Number(age<=.2&&mask.some(Boolean));for(let i=0;i<25;i++){p[15+i]*=mask[i];p[40+i]=mask[i];}}
   return p;
 }
 function errors(q,y){const mask=y.slice(40),n=mask.reduce((a,b)=>a+b,0),position=Math.hypot(q[0]-y[0],q[1]-y[1]),speed=Math.abs(q[4]-y[4]),load=Math.abs(q[8]-y[8]),height=n?mask.reduce((s,m,i)=>s+Math.abs(q[15+i]-y[15+i])*m,0)/n:null;return {position_m:position,speed_m_s:speed,carried_kg:load,valid_height_mae_m:height,target_valid_cells:n,validity_brier:mask.reduce((s,m,i)=>s+(q[40+i]-m)**2,0)/25,freshness_brier:(q[12]-y[12])**2,within_recorded_error_limits:position<=.05&&speed<=.05&&load<=50&&(height===null||height<=.05)};}
@@ -66,12 +78,12 @@ export function validateTrace(v,e,c){
   const counts={decisions:n,available:0,accepted:0,partial_withheld:0,measured:0,measured_high_error:0,accepted_measured:0,accepted_measured_high_error:0};let calls=0;
   const observed=frames.map(f=>observation(f.observation));
   frames.forEach((frame,i)=>{
-    const s=frame.state;need(vec(s,102)&&vec(frame.wheel_angles_rad,4)&&frame.step_index===i&&close(frame.t_s,s[10])&&close(frame.t_s,observed[i][13]),'Invalid recorded state or clock');
+    const s=frame.state;need(vec(s,102)&&vec(frame.wheel_angles_rad,4)&&frame.step_index===i&&Number.isInteger(frame.phase)&&frame.phase>=0&&frame.phase<=4&&close(frame.t_s,s[10])&&close(frame.t_s,observed[i][13]),'Invalid recorded state or clock');
     need(s.slice(7,10).concat(s.slice(15,79)).every(v=>v>=0)&&s[81]>0&&close(s.slice(15,79).reduce((a,b)=>a+b,0)*.25*s[81]+s[7]+s[8]+s[9],s[82]),'Recorded material ledger differs');
     if(i)need(same(frames[i-1].next_state,s)&&same(frames[i-1].next_observation,frame.observation)&&frame.t_s>frames[i-1].t_s&&frame.t_s-frames[i-1].t_s<=.1+1e-7&&same(frame.last_action,frames[i-1].action),'Recorded continuity differs');
     else need(frame.t_s===0&&frame.last_action===null,'Recorded initial frame differs');
     if(i===n){need(same(frame.forecast,n?frames[i-1].forecast:null),'Final recorded forecast differs');return;}
-    need(vec(frame.action,4)&&frame.action.every(a=>Math.abs(a)<=1)&&same(frame.action,frame.supervision?.applied_action),'Recorded command differs');
+    need(vec(frame.action,4)&&frame.action.every(a=>Math.abs(a)<=1)&&same(frame.action,frame.supervision?.applied_action)&&typeof frame.supervision.override==='boolean'&&typeof frame.supervision.proposal_source==='string'&&Number.isFinite(frame.reward),'Recorded command differs');
     const next=frame.next_state,transfer=frame.transfer;need(vec(next,102)&&['loaded_kg','delivered_kg','spilled_kg'].every(k=>Number.isFinite(transfer?.[k])&&transfer[k]>=-1e-8)&&close(next[8]-s[8],transfer.delivered_kg)&&close(next[9]-s[9],transfer.spilled_kg)&&close(next[7]-s[7],transfer.loaded_kg-transfer.delivered_kg-transfer.spilled_kg),'Recorded transfer differs');
     const f=frame.forecast,x=observed[i],y=observed[i+1],usable=x[12]===1&&x[11]<=.2+1e-9&&x.slice(40).reduce((a,b)=>a+b,0)>=5;
     need(f?.source===SOURCE&&f.model_gate_passed===true&&f.privileged_inputs===false&&f.influences_action===false&&f.enabled===v.forecasts_enabled&&typeof f.available==='boolean'&&typeof f.accepted==='boolean','Recorded forecast provenance differs');
@@ -90,6 +102,7 @@ export function validateTrace(v,e,c){
   });
   need(v.model_calls===calls&&same(counts,e.counts),'Recorded forecast counts differ');
   const outcome=e.outcome,s=frames.at(-1).state;need(v.scenario_evaluation.criterion===outcome.criterion&&v.scenario_evaluation.passed===outcome.passed_as_recorded&&v.outcome.full_success===outcome.full_success&&v.outcome.reason===outcome.reason&&close(v.outcome.delivered_kg,outcome.delivered_kg),'Recorded outcome differs');
+  need(typeof v.outcome.done==='boolean'&&typeof v.outcome.collision==='boolean'&&(!v.outcome.full_success||v.outcome.done&&!v.outcome.collision&&v.outcome.delivered_kg>=2000),'Recorded success flags differ');
   need(close(v.outcome.carried_kg,s[7])&&close(v.outcome.delivered_kg,s[8])&&close(v.outcome.spilled_kg,s[9])&&close(v.outcome.cycle_s,s[10]),'Recorded final outcome differs');return v;
 }
 
@@ -99,7 +112,7 @@ export async function loadRecording(entry,catalogue,{fetcher=fetch,base=BASE,sig
   need(raw.length===entry.bytes&&await digest(raw)===entry.sha256,'Recording checksum or byte count differs');
   signal?.throwIfAborted();
   need(typeof DecompressionStream==='function','This browser cannot decode the recorded gzip traces');
-  const decoded=await bounded(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')),LIMIT);
+  const decoded=await bounded(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')),LIMIT,signal);
   signal?.throwIfAborted();
   const trace=validateTrace(JSON.parse(new TextDecoder().decode(decoded)),entry,catalogue);return {trace,raw,entry};
 }
