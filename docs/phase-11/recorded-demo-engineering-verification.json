@@ -1,0 +1,20 @@
+{
+  "kind": "verified_recorded_preview_v1",
+  "files": 81,
+  "payload_bytes": 8875311,
+  "archive_bytes": 6335551,
+  "archive_sha256": "3bd5c683b627a27883d173704add48420d09f0fa5d2a6f7d97d21b41536dd691",
+  "recordings": 40,
+  "model_inference_calls": 0,
+  "new_physical_decisions": 0,
+  "browsers_started": 0,
+  "sockets_bound": 0,
+  "engineering_tickets": 20,
+  "covered_recordings": 40,
+  "local_javascript_tests": 83,
+  "local_python_script_tests": 21,
+  "headless_all_case_journeys": true,
+  "native_visual_acceptance": false,
+  "field_validation": false,
+  "artifact_path": ".local/demo-engineering-preview-final.zip"
+}

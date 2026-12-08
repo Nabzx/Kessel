@@ -74,10 +74,11 @@
       "number": 483,
       "url": "https://github.com/Nabzx/Kessel/issues/483",
       "parent": 484,
-      "status": "implemented",
+      "status": "merged",
       "commits": [
         "099c903"
-      ]
+      ],
+      "pull_request": 500
     },
     {
       "key": "decode-cancel",
@@ -86,10 +87,11 @@
       "number": 485,
       "url": "https://github.com/Nabzx/Kessel/issues/485",
       "parent": 484,
-      "status": "implemented",
+      "status": "merged",
       "commits": [
         "0c7eb6c"
-      ]
+      ],
+      "pull_request": 500
     },
     {
       "key": "catalogue-contract",
@@ -98,10 +100,11 @@
       "number": 486,
       "url": "https://github.com/Nabzx/Kessel/issues/486",
       "parent": 484,
-      "status": "implemented",
+      "status": "merged",
       "commits": [
         "492b363"
-      ]
+      ],
+      "pull_request": 500
     },
     {
       "key": "trace-contract",
@@ -110,10 +113,11 @@
       "number": 487,
       "url": "https://github.com/Nabzx/Kessel/issues/487",
       "parent": 484,
-      "status": "implemented",
+      "status": "merged",
       "commits": [
         "5f26440"
-      ]
+      ],
+      "pull_request": 500
     },
     {
       "key": "accessible-status",
@@ -122,10 +126,11 @@
       "number": 488,
       "url": "https://github.com/Nabzx/Kessel/issues/488",
       "parent": 484,
-      "status": "implemented",
+      "status": "merged",
       "commits": [
         "cdf906f"
-      ]
+      ],
+      "pull_request": 500
     },
     {
       "key": "recorded-copy",
@@ -134,10 +139,11 @@
       "number": 489,
       "url": "https://github.com/Nabzx/Kessel/issues/489",
       "parent": 484,
-      "status": "implemented",
+      "status": "merged",
       "commits": [
         "eabfc42"
-      ]
+      ],
+      "pull_request": 501
     },
     {
       "key": "event-index",
@@ -146,10 +152,11 @@
       "number": 490,
       "url": "https://github.com/Nabzx/Kessel/issues/490",
       "parent": 484,
-      "status": "implemented",
+      "status": "merged",
       "commits": [
         "2c596e9"
-      ]
+      ],
+      "pull_request": 501
     },
     {
       "key": "event-jump",
@@ -158,10 +165,11 @@
       "number": 491,
       "url": "https://github.com/Nabzx/Kessel/issues/491",
       "parent": 484,
-      "status": "implemented",
+      "status": "merged",
       "commits": [
         "0aedd7a"
-      ]
+      ],
+      "pull_request": 501
     },
     {
       "key": "paired-position",
@@ -170,10 +178,11 @@
       "number": 492,
       "url": "https://github.com/Nabzx/Kessel/issues/492",
       "parent": 484,
-      "status": "implemented",
+      "status": "merged",
       "commits": [
         "4e0ae34"
-      ]
+      ],
+      "pull_request": 501
     },
     {
       "key": "recorded-summary",
@@ -182,10 +191,11 @@
       "number": 493,
       "url": "https://github.com/Nabzx/Kessel/issues/493",
       "parent": 484,
-      "status": "implemented",
+      "status": "merged",
       "commits": [
         "5289446"
-      ]
+      ],
+      "pull_request": 501
     },
     {
       "key": "input-history",
@@ -194,8 +204,10 @@
       "number": 494,
       "url": "https://github.com/Nabzx/Kessel/issues/494",
       "parent": 484,
-      "status": "open",
-      "commits": []
+      "status": "implemented",
+      "commits": [
+        "bbd552c"
+      ]
     },
     {
       "key": "local-range",
@@ -204,8 +216,10 @@
       "number": 495,
       "url": "https://github.com/Nabzx/Kessel/issues/495",
       "parent": 484,
-      "status": "open",
-      "commits": []
+      "status": "implemented",
+      "commits": [
+        "f30e5a0"
+      ]
     },
     {
       "key": "portable-export",
@@ -214,8 +228,10 @@
       "number": 496,
       "url": "https://github.com/Nabzx/Kessel/issues/496",
       "parent": 484,
-      "status": "open",
-      "commits": []
+      "status": "implemented",
+      "commits": [
+        "b030dcb"
+      ]
     },
     {
       "key": "portable-verify",
@@ -224,8 +240,10 @@
       "number": 497,
       "url": "https://github.com/Nabzx/Kessel/issues/497",
       "parent": 484,
-      "status": "open",
-      "commits": []
+      "status": "implemented",
+      "commits": [
+        "e5a51e5"
+      ]
     },
     {
       "key": "batch-acceptance",
@@ -234,8 +252,10 @@
       "number": 498,
       "url": "https://github.com/Nabzx/Kessel/issues/498",
       "parent": 484,
-      "status": "open",
-      "commits": []
+      "status": "implemented",
+      "commits": [
+        "4e57625"
+      ]
     }
   ]
 }
