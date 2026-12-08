@@ -35,7 +35,9 @@ for(const b of selection.value.trace.scenario.scene.obstacles)box([b[1]-b[0],2.8
 function controls(){
   const ready=!graphicsFailed&&!!selection.value&&!!loader&&!selection.pending,clock=selection.clock;
   $('recording').disabled=$('forecast-arm').disabled=graphicsFailed||!catalogue||!loader;
-  for(const id of ['play','timeline','export','step'])$(id).disabled=!ready;
+  for(const id of ['play','timeline','export','step','pace','show-forecast'])$(id).disabled=!ready;
+  for(const id of ['control-mode','sensor-health','forecast-status','outcome'])$(id).setAttribute('aria-live',!ready||!clock.paused?'off':'polite');
+  $('clock').setAttribute('aria-live','off');$('story').setAttribute('aria-busy',String(selection.pending));
   if(ready)$('step').disabled=clock.index===selection.value.trace.frames.length-1;
   $('play').textContent=ready&&!clock.paused?'Pause':ready&&clock.index===selection.value.trace.frames.length-1?'Replay recording':'Play recording';
   $('play').setAttribute('aria-pressed',String(ready&&!clock.paused));
