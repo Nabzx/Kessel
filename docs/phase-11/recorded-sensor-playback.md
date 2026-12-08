@@ -20,10 +20,10 @@ include every recorded family, reference control, prepared no-progress hold and
 all five nominal input patterns. Recorded regression seeds outside the interactive
 practice range remain recorded cases only.
 
-Playback starts paused. Play, pause, advance one decision, seek with the timeline
+Playback starts paused, with no recurring animation callbacks until Play is requested. Play, pause, advance one decision, seek with the timeline
 or choose 0.5x/1x/2x/4x pace. Selection, seeking, document hiding and downloading
 pause playback. The final recorded frame stops without looping or selecting
-another case. Replay is explicit. Native controls preserve keyboard operation;
+another case. Replay is explicit. Switching the forecast arm preserves the exact decision while a different scenario starts at zero. Inspect a moment jumps to saved pickup, delivery, guard, forecast-miss/withheld or final-outcome facts and pauses there. Events are derived from the trace, never authored successes. Native controls preserve keyboard operation;
 reduced-motion changes pause playback and there is no automatic opening motion.
 
 Use Link to this decision beside the timeline to open or copy the displayed
@@ -52,6 +52,8 @@ pending recording loads are cancelled, prior readouts are cleared and the animat
 loop stops. Late responses cannot restore stale data. Recovery requires choosing
 Reload viewer; the page never reloads itself or resumes playback automatically.
 
+Manifest, catalogue and trace reads have 15-second deadlines as well as byte caps. Selection changes cancel stream decoding. Catalogue, numeric flag and accounting checks reject malformed inputs before display. During continuous playback, changing status regions are quiet; paused/step/outcome inspection restores announcements. Human assistive-technology acceptance remains separate.
+
 ## What the scene shows
 
 The solid loader and material surface use the exact saved physical state. There
@@ -73,6 +75,17 @@ The header and footer permanently identify recorded synthetic playback. The
 source panel distinguishes fitted feedback with conventional planning from
 reference control. None of these results establishes field safety, a deployed
 machine product, a new qualification cohort or control benefit.
+
+Collapsed Recording results, Observed input history and Local range comparison sections retain explicit denominators, at most six past/current observation/action inputs, and masked 5 by 5 received-target cells. Missing cells stay missing rather than becoming zero height. Input history excludes future targets and privileged state. The range table inspects saved output and received targets; it never constructs a global predicted mine/pile.
+
+## Portable preview
+
+Create a deterministic static preview inside the repository:
+
+    python3 scripts/package-recorded-sensor-demo.py --output .local/my-recorded-preview
+    python3 scripts/verify-recorded-sensor-package.py .local/my-recorded-preview.zip
+
+Choose an unused output path under `.local`. The preview contains original recording bytes, required local code/assets/notices, narrow visual configuration and a scope note. It excludes training tools, weights and private files. The exporter caps content at 32 MiB and 256 files; the independent verifier checks hashes, archive paths, dependency closure and exact source copies without extracting untrusted paths or starting a service. Serve the preview directory manually with a static server when desired. Creating it is not hosting or publication. No server/browser is started by either command.
 
 ## Integrity and original-byte downloads
 
@@ -105,7 +118,7 @@ metadata, modifies frozen evidence or calls a model/physical kernel.
 
     python3 scripts/prepare-recorded-sensor-demo.py --check
     node --check docs/phase-11/recorded-sensor-demo/viewer.js
-    node --test scripts/tests/recorded-sensor.test.mjs scripts/tests/recorded-sensor-startup.test.mjs scripts/tests/recorded-sensor-links.test.mjs
+    node --test scripts/tests/recorded-sensor.test.mjs scripts/tests/recorded-sensor-*.test.mjs
 
 `--check` is read-only. To reproduce the data copies intentionally, use `--write`;
 this writes only the fixed catalogue, manifest and forty trace paths in the
@@ -128,3 +141,5 @@ invalid-link recovery, download retry and stale responses.
 No browser, screenshot, GPU or human visual acceptance is claimed. Visual reviews
 #351/#385 and publication remain open. See
 [ADR-0107](../adr/0107-recorded-qualified-sensor-playback.md).
+
+The twenty-ticket engineering batch, exact issue/commit/merge references and retained limitations are tracked in [the batch record](recorded-demo-engineering-batch.md).

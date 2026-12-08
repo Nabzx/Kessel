@@ -88,4 +88,8 @@ Run headless user journeys across all forty cases and relevant failures, coverin
 
 ## Verification and completion
 
-Work is in progress. Items #478–#482 are merged in PR #499. The next ten (#483 and #485–#493) are implemented and awaiting checked merges; the final five remain open. Exact issue/status/commit references are retained in [the batch ledger](recorded-demo-engineering-batch.json). Tests use existing recorded data and in-process stubs only; no browser, GPU, model, physics or service is started.
+The first fifteen tickets are merged and closed through PRs #499, #500 and #501. The final five are implemented and awaiting their checked merge. Exact issue/status/commit references are retained in [the batch ledger](recorded-demo-engineering-batch.json).
+
+Local verification passes 83 JavaScript tests and 22 Python script tests. The entry-point harness exercises all forty cases through inspection, aligned comparison, sharing, exact-byte download, terminal pause and page cleanup. It uses in-process DOM/graphics stubs, not a browser or GPU. Geometry tests use CPU-side buffers against the original volume-preserving height field.
+
+The portable preview reproduces byte-for-byte and passes independent dependency, exact-recording, hash, private-file, path and size checks. Package metrics are retained in [the verification report](recorded-demo-engineering-verification.json). No training, model inference, physical experiment, browser/GPU run, service or publication was added. Native accessibility/rendering, human visual reviews #351/#385, field validation and publication remain open.

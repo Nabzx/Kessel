@@ -1,4 +1,4 @@
-import {recordedPresent,controllerDescription,eventsFor,summaryFor} from '../../docs/phase-11/recorded-sensor-demo/inspection.mjs';
+import {recordedPresent,controllerDescription,eventsFor,summaryFor,historyFor,rangeFor} from '../../docs/phase-11/recorded-sensor-demo/inspection.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -21,13 +21,15 @@ const settle=()=>new Promise(resolve=>setImmediate(resolve));
 
 function recordingFor(selected){const bytes=readFileSync(new URL(selected.file,base));return {trace:JSON.parse(gunzipSync(bytes)),raw:bytes,entry:selected};}
 function harness({failGraphics=false,loadCatalogue=async()=>catalogue,loadRecording=async selected=>recordingFor(selected),href='https://example.test/docs/phase-11/recorded-sensor-demo/'}={}){
-  const events=new Map(),frames=new Map(),elements=new Map();let nextFrame=0,reloads=0,fetches=0,loaderCalls=0,materialCalls=0,rigs=0,renderFailure=false;
+  const events=new Map(),frames=new Map(),elements=new Map(),blobs=new Map(),downloads=[];let nextFrame=0,reloads=0,fetches=0,loaderCalls=0,materialCalls=0,rigs=0,renderFailure=false,blobId=0;
   class Element{
     constructor(id=''){this.id=id;this.value=id==='forecast-arm'?'on':id==='pace'?'1':'0';this.children=[];this.dataset={};this.attributes={};this.handlers={};this.checked=true;this.hidden=false;this.textContent='';}
     addEventListener(name,callback){this.handlers[name]=callback;}
     setAttribute(name,value){this.attributes[name]=value;}
     replaceChildren(){this.children=[];this.value='';}
     append(child){this.children.push(child);if(this.value==='')this.value=child.value;}
+    click(){if(this.download)downloads.push({name:this.download,blob:blobs.get(this.href)});}
+    remove(){}
     getBoundingClientRect(){return {left:this.id==='story'?900:0,top:this.id==='controls'?600:0,height:800};}
   }
   const html=readFileSync(new URL('index.html',base),'utf8');for(const [tag,id] of html.matchAll(/<[^>]+\bid="([^"]+)"[^>]*>/g)){const node=new Element(id);node.hidden=/\shidden(?:\s|>)/.test(tag);node.disabled=/\sdisabled(?:\s|>)/.test(tag);elements.set(id,node);}
@@ -44,15 +46,15 @@ function harness({failGraphics=false,loadCatalogue=async()=>catalogue,loadRecord
   class Camera{constructor(){this.position=new Vector();}setViewOffset(){}lookAt(){}updateMatrixWorld(){}updateProjectionMatrix(){}}
   class Renderer{constructor(){if(failGraphics)throw Error('WebGL unavailable');this.shadowMap={};}setPixelRatio(){}setSize(){}render(){if(renderFailure)throw Error('draw unavailable');}}
   const THREE={Scene:Group,Group,Color:class{},WebGLRenderer:Renderer,PerspectiveCamera:Camera,Vector3:Vector,Mesh,BufferGeometry:Geometry,PlaneGeometry:Geometry,Float32BufferAttribute:class{},MeshStandardMaterial:Material,MeshBasicMaterial:Material};
-  const sandbox={recordedPresent,controllerDescription,eventsFor,summaryFor,THREE,RecordingSelection,snapshot,readLink,linkFor,PlaybackLoop,SceneDisposal,loadCatalogue,loadRecording:(e,c,options)=>loadRecording(e,options),present,command,ghostForecast,
+  const sandbox={recordedPresent,controllerDescription,eventsFor,summaryFor,historyFor,rangeFor,THREE,RecordingSelection,snapshot,readLink,linkFor,PlaybackLoop,SceneDisposal,loadCatalogue,loadRecording:(e,c,options)=>loadRecording(e,options),present,command,ghostForecast,
     lightRig(){},box(size,position,material,parent){parent.add(new Mesh(new Geometry(),material));},createMaterialSurface:()=>()=>{materialCalls++;},
     createReferenceLoader:()=>{const solid=rigs++===0;return {root:new Group(),apply(){if(solid)loaderCalls++;}};},texture:async()=>null,authoredAsset:async()=>null,
     fetch:async()=>{fetches++;return {ok:true,json:async()=>({assets:{ore:'ore',floor:'floor',loader:'loader'},visuals:{authored:{reference_loader:'rig'}}})};},
-    document,innerWidth:1280,innerHeight:800,devicePixelRatio:1,Float32Array,URL,Blob,AbortController,setTimeout,
+    document,innerWidth:1280,innerHeight:800,devicePixelRatio:1,Float32Array,URL:{createObjectURL(blob){const id=`blob:in-process-${++blobId}`;blobs.set(id,blob);return id;},revokeObjectURL(id){blobs.delete(id);}},Blob,AbortController,setTimeout:fn=>{fn();return 0;},
     addEventListener:(name,callback)=>events.set(name,callback),matchMedia:()=>({addEventListener:(name,callback)=>events.set('motion',callback)}),
     location:{href,reload(){reloads++;}},requestAnimationFrame:callback=>{frames.set(++nextFrame,callback);return nextFrame;},cancelAnimationFrame:id=>frames.delete(id)};
   const context=vm.createContext(sandbox);let uncaught=null;try{vm.runInContext(source,context,{timeout:1000});}catch(error){uncaught=error;}
-  return {elements,frames,events,document,uncaught,failRender(){renderFailure=true;},get reloads(){return reloads;},get fetches(){return fetches;},get loaderCalls(){return loaderCalls;},get materialCalls(){return materialCalls;},loss(){let prevented=false;elements.get('world').handlers.webglcontextlost?.({preventDefault(){prevented=true;}});return prevented;}};
+  return {elements,frames,events,document,uncaught,downloads,failRender(){renderFailure=true;},get reloads(){return reloads;},get fetches(){return fetches;},get loaderCalls(){return loaderCalls;},get materialCalls(){return materialCalls;},loss(){let prevented=false;elements.get('world').handlers.webglcontextlost?.({preventDefault(){prevented=true;}});return prevented;}};
 }
 
 test('renderer startup failure becomes an accessible paused error without an animation loop',async()=>{
@@ -69,6 +71,7 @@ test('context loss clears active playback and leaves recovery to an explicit rel
   assert.equal(h.elements.get('play').disabled,true);assert.equal(h.elements.get('export').disabled,true);assert.equal(h.elements.get('recording').disabled,true);
   assert.equal(h.document.body.dataset.ready,'false');assert.match(h.elements.get('error').textContent,/graphics|3D|context/i);
   assert.equal(h.elements.get('permalink').hidden,true);
+  assert.equal(h.elements.get('command-description').textContent,'No recorded controller is displayed.');
   lateTick(1000);assert.equal(h.frames.size,0);assert.equal(h.elements.get('payload').textContent,'Not loaded');
   assert.equal(h.reloads,0);h.elements.get('retry').onclick();assert.equal(h.reloads,1);
 });
@@ -159,3 +162,12 @@ test('continuous playback quiets live regions and paused inspection restores ann
 test('recorded moment jumps pause at exact saved facts and update the decision link',async()=>{const h=harness();await settle();h.elements.get('play').onclick();h.elements.get('moment').value='pickup';h.elements.get('moment').onchange();const event=eventsFor(trace).find(e=>e.kind==='pickup');assert.equal(Number(h.elements.get('timeline').value),event.index);assert.equal(h.frames.size,0);assert.equal(readLink(h.elements.get('permalink').href,catalogue).decision,event.index);h.loss();assert.equal(h.elements.get('moment').disabled,true);});
 
 test('paired forecast arms preserve the exact decision while scenario changes start at zero',async()=>{const h=harness();await settle();h.elements.get('timeline').value='7';h.elements.get('timeline').oninput();h.elements.get('forecast-arm').value='off';await h.elements.get('forecast-arm').onchange();assert.equal(Number(h.elements.get('timeline').value),7);assert.equal(h.frames.size,0);assert.equal(readLink(h.elements.get('permalink').href,catalogue).entry.id,'00-off');h.elements.get('recording').value='13';await h.elements.get('recording').onchange();assert.equal(Number(h.elements.get('timeline').value),0);});
+
+test('all forty cases complete headless inspection, paired comparison, sharing and exact-byte download journeys',async()=>{
+ for(const entry of catalogue.entries){const h=harness({href:`https://example.test/docs/phase-11/recorded-sensor-demo/?recording=${entry.id}`});await settle();assert.equal(h.document.body.dataset.ready,'true');assert.equal(h.frames.size,0);assert.equal(h.elements.get('summary-available').textContent,summaryFor(entry).available);
+  const moments=eventsFor(recordingFor(entry).trace),event=moments.find(e=>e.kind==='miss')||moments.find(e=>e.kind==='pickup')||moments[0];h.elements.get('moment').value=event.kind;h.elements.get('moment').onchange();assert.equal(Number(h.elements.get('timeline').value),event.index);assert.ok(h.elements.get('history-rows').children.length<=6);
+  const other=entry.id.endsWith('on')?'off':'on';h.elements.get('forecast-arm').value=other;await h.elements.get('forecast-arm').onchange();assert.equal(Number(h.elements.get('timeline').value),event.index);assert.equal(h.frames.size,0);
+  const linked=readLink(h.elements.get('permalink').href,catalogue);assert.equal(linked.entry.id,`${entry.pair}-${other}`);h.elements.get('export').onclick();assert.equal(h.downloads.length,1);assert.deepEqual(new Uint8Array(await h.downloads[0].blob.arrayBuffer()),new Uint8Array(readFileSync(new URL(linked.entry.file,base))));
+  h.elements.get('timeline').value=String(entry.frames-1);h.elements.get('timeline').oninput();assert.equal(h.elements.get('play').textContent,'Replay recording');assert.equal(h.frames.size,0);h.events.get('pagehide')();assert.equal(h.elements.get('permalink').hidden,true);
+ }
+});

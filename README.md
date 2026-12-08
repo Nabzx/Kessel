@@ -33,6 +33,17 @@ For the current sensor model, open [recorded sensor playback](docs/phase-11/reco
 It offers all forty verified traces, measured errors, pause/scrub controls and
 original recording downloads. It needs only the static server and runs no model.
 
+## Current demo entry points
+
+| View | What it does |
+| --- | --- |
+| Main walkthrough | Authored concept visualisation at the root. |
+| [Recorded sensor viewer](docs/phase-11/recorded-sensor-demo/index.html) | Forty saved synthetic runs, paired forecast comparison, measured errors and optional input/range inspection. Static server only. |
+| [Qualified local sensor runtime](docs/phase-11/qualified-sensor-runtime.md) | Executes new synthetic steps beside a shadow forecast after receipt admission. Separate Python service; finite conditional synthetic scope. |
+| [Portable recorded preview](docs/phase-11/recorded-sensor-playback.md) | Local static directory/ZIP with exact recorded bytes, dependencies and notices. No model or publication. |
+
+The original 8090 route below remains a historical, less-qualified runtime. Use the qualified runtime guide for the current 8098 sensor integration. No route establishes field safety or replaces the open human visual reviews.
+
 ## Interactive synthetic simulation
 
 The [local interactive route](docs/phase-11/live-demo/README.md) runs new physics
