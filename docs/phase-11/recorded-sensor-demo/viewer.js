@@ -1,4 +1,4 @@
-import {recordedPresent,controllerDescription,eventsFor,summaryFor} from './inspection.mjs';
+import {recordedPresent,controllerDescription,eventsFor,summaryFor,historyFor} from './inspection.mjs';
 import * as THREE from 'three';
 import {createReferenceLoader} from '../../../js/loader-stage.js';
 import {authoredAsset} from '../../../js/authored-assets.js';
@@ -51,6 +51,7 @@ function draw(){
     physicalKey=null;
     $('permalink').hidden=true;
     $('recording-results').hidden=true;
+    $('input-history').hidden=true;
     $('moment').replaceChildren();moments=[];
     $('timeline').max=0;$('timeline').setAttribute('aria-valuetext','No recording loaded');$('description').textContent=selection.pending?'Checking the selected recording.':'Choose a saved run to inspect.';
     [...$('phases').children].forEach(element=>element.setAttribute('aria-current','false'));document.querySelector('.forecast-summary').dataset.error='false';
@@ -65,7 +66,7 @@ function draw(){
   const s=frame.state,p=recordedPresent(run,frame),t=run.telemetry;
   const summary=summaryFor(entry);$('recording-results').hidden=false;for(const key of ['available','accepted','compared','highErrors','shortened','note'])$(`summary-${key}`).textContent=summary[key];
   const key=`${entry.id}:${selection.clock.index}`;
-  if(physicalKey!==key){loader.apply(s.slice(0,7),frame.wheel_angles_rad,s[7]);pile(s.slice(15,79),s[79],s[80]);receiver(Array(64).fill(s[8]/(s[81]*4*s[90]*s[91])),s[88]-s[90],s[89]-s[91],s[90]/4,s[91]/4);physicalKey=key;}
+  if(physicalKey!==key){loader.apply(s.slice(0,7),frame.wheel_angles_rad,s[7]);pile(s.slice(15,79),s[79],s[80]);receiver(Array(64).fill(s[8]/(s[81]*4*s[90]*s[91])),s[88]-s[90],s[89]-s[91],s[90]/4,s[91]/4);physicalKey=key;showHistory(trace,selection.clock.index);}
   const inspection=ghostForecast(frame.forecast,$('show-forecast').checked);ghost.root.visible=!!inspection;if(inspection)ghost.apply(inspection.pose,frame.wheel_angles_rad,inspection.load);
   $('forecast-status').textContent=p.forecastStatus;$('forecast-time').textContent=p.forecastTime;
   for(const [id,key] of [['forecast-position','positionError'],['forecast-speed','speedError'],['forecast-load','loadError'],['forecast-height','heightError'],['forecast-score','forecastScore'],['forecast-history','forecastHistory']])$(id).textContent=p[key];
@@ -85,6 +86,7 @@ function draw(){
   [...$('phases').children].forEach((element,index)=>element.setAttribute('aria-current',index===frame.phase?'step':'false'));render();
 }
 function error(e){selection.clock?.pause();$('error').hidden=false;$('error').textContent=`Recording unavailable. ${e.message}`;$('retry').hidden=false;$('retry').textContent=graphicsFailed||!loader?'Reload viewer':'Retry recording';document.body.dataset.error='true';draw();}
+function showHistory(trace,index){$('input-history').hidden=false;$('history-rows').replaceChildren();const rows=historyFor(trace,index);$('history-note').textContent=rows.length?'Observed inputs and applied actions at or before the recorded forecast, newest first. No future targets or physical state.':'No forecast inputs had been issued at frame zero.';for(const row of rows){const tr=document.createElement('tr');for(const value of [row.time_s.toFixed(1),row.speed_m_s.toFixed(3),row.carried_kg.toFixed(2),row.range_age_s.toFixed(2),String(row.valid_cells),row.action.map(command).join(' ')]){const td=document.createElement('td');td.textContent=value;tr.append(td);}$('history-rows').append(tr);}}
 function graphicsFailure(reason){graphicsFailed=true;catalogueRequest.abort(reason);selection.clear();playback.stop();graphicsError=reason;error(reason);}
 function graphicsLoss(event){event.preventDefault();graphicsFailure(Error('The 3D graphics context was lost. Playback stopped. Reload the viewer to restore it.'));}
 function leave(){if(pageLeft)return;pageLeft=true;graphicsFailure(Error('The viewer was left. Reload it to inspect recordings again.'));resources.release(root,renderer);root?.clear?.();loader=ghost=pile=receiver=frame=scene=root=renderer=camera=boundaries=catalogue=null;}

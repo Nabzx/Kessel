@@ -17,3 +17,9 @@ export function eventsFor(trace){
   return events.sort((a,b)=>a.index-b.index);
 }
 export function summaryFor(entry){const c=entry.counts;return {available:`${c.available} / ${c.decisions} recorded decisions`,accepted:`${c.accepted} / ${c.available} available forecasts`,compared:`${c.accepted_measured} accepted complete comparisons`,highErrors:c.accepted_measured?`${c.accepted_measured_high_error} / ${c.accepted_measured} accepted complete comparisons`:'No accepted complete comparisons',shortened:`${c.partial_withheld} available comparisons withheld`,note:'Counts describe this saved recording. Acceptance is an input filter, not measured accuracy.'};}
+export function historyFor(trace,index){
+  if(index===0)return [];const decision=index-1,result=[];
+  for(let i=decision;i>=Math.max(0,decision-5);i--){const row=trace.frames[i],p=row.observation.proprio,age=p[13]-(p[13]-p[11]),mask=row.observation.range_valid.flat().map(v=>age<=.2?v:0);
+    result.push({decision:i,time_s:p[13],speed_m_s:p[4],carried_kg:p[8],range_age_s:age,valid_cells:mask.reduce((a,b)=>a+b,0),action:row.action.slice()});
+  }return result;
+}
