@@ -9,7 +9,7 @@ import {PlaybackLoop} from './playback.mjs';
 import {present,command,ghostForecast} from '../qualified-sensor-demo/presentation.mjs';
 const $=id=>document.getElementById(id);
 const selection=new RecordingSelection((entry,options)=>loadRecording(entry,catalogue,options));
-let loader,ghost,pile,receiver,frame,boundRun=null,catalogue=null,scene,root,renderer,camera,boundaries,graphicsFailed=true,graphicsError=null,requestedDecision=0;
+let loader,ghost,pile,receiver,frame,boundRun=null,physicalKey=null,catalogue=null,scene,root,renderer,camera,boundaries,graphicsFailed=true,graphicsError=null,requestedDecision=0;
 const playback=new PlaybackLoop(requestAnimationFrame,cancelAnimationFrame,advance,error);
 function initialiseGraphics(){
 scene=new THREE.Scene();scene.background=new THREE.Color('#050a0c');
@@ -42,6 +42,7 @@ function controls(){
 function draw(){
   controls();const value=selection.value;
   if(graphicsFailed||!value||!loader){if(root)root.visible=false;if(!graphicsFailed&&renderer&&camera)renderer.render(scene,camera);$('clock').textContent='0.00 s';$('timeline').value=0;
+    physicalKey=null;
     $('permalink').hidden=true;
     $('timeline').max=0;$('timeline').setAttribute('aria-valuetext','No recording loaded');$('description').textContent=selection.pending?'Checking the selected recording.':'Choose a saved run to inspect.';
     [...$('phases').children].forEach(element=>element.setAttribute('aria-current','false'));document.querySelector('.forecast-summary').dataset.error='false';
@@ -53,8 +54,9 @@ function draw(){
   const {trace,entry}=value,{run,frame:display}=snapshot(trace,selection.clock.index);frame=display;root.visible=true;
   if(boundRun!==entry.id){boundRun=entry.id;rebuild();fit();}
   const s=frame.state,p=present(run,frame),t=run.telemetry;
-  loader.apply(s.slice(0,7),frame.wheel_angles_rad,s[7]);const inspection=ghostForecast(frame.forecast,$('show-forecast').checked);ghost.root.visible=!!inspection;if(inspection)ghost.apply(inspection.pose,frame.wheel_angles_rad,inspection.load);
-  pile(s.slice(15,79),s[79],s[80]);receiver(Array(64).fill(s[8]/(s[81]*4*s[90]*s[91])),s[88]-s[90],s[89]-s[91],s[90]/4,s[91]/4);
+  const key=`${entry.id}:${selection.clock.index}`;
+  if(physicalKey!==key){loader.apply(s.slice(0,7),frame.wheel_angles_rad,s[7]);pile(s.slice(15,79),s[79],s[80]);receiver(Array(64).fill(s[8]/(s[81]*4*s[90]*s[91])),s[88]-s[90],s[89]-s[91],s[90]/4,s[91]/4);physicalKey=key;}
+  const inspection=ghostForecast(frame.forecast,$('show-forecast').checked);ghost.root.visible=!!inspection;if(inspection)ghost.apply(inspection.pose,frame.wheel_angles_rad,inspection.load);
   $('forecast-status').textContent=p.forecastStatus;$('forecast-time').textContent=p.forecastTime;
   for(const [id,key] of [['forecast-position','positionError'],['forecast-speed','speedError'],['forecast-load','loadError'],['forecast-height','heightError'],['forecast-score','forecastScore'],['forecast-history','forecastHistory']])$(id).textContent=p[key];
   document.querySelector('.forecast-summary').dataset.error=String(p.forecastMiss);
