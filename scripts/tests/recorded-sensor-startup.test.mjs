@@ -43,7 +43,7 @@ function harness({failGraphics=false,loadCatalogue=async()=>catalogue,loadRecord
   class Renderer{constructor(){if(failGraphics)throw Error('WebGL unavailable');this.shadowMap={};}setPixelRatio(){}setSize(){}render(){}}
   const THREE={Scene:Group,Group,Color:class{},WebGLRenderer:Renderer,PerspectiveCamera:Camera,Vector3:Vector,Mesh,BufferGeometry:Geometry,PlaneGeometry:Geometry,Float32BufferAttribute:class{},MeshStandardMaterial:Material,MeshBasicMaterial:Material};
   const sandbox={THREE,RecordingSelection,snapshot,readLink,linkFor,PlaybackLoop,loadCatalogue,loadRecording:(e,c,options)=>loadRecording(e,options),present,command,ghostForecast,
-    lightRig(){},box(size,position,material,parent){parent.add(new Mesh(new Geometry(),material));},heightField:()=>{materialCalls++;return {volume:0,positions:[]};},
+    lightRig(){},box(size,position,material,parent){parent.add(new Mesh(new Geometry(),material));},createMaterialSurface:()=>()=>{materialCalls++;},
     createReferenceLoader:()=>{const solid=rigs++===0;return {root:new Group(),apply(){if(solid)loaderCalls++;}};},texture:async()=>null,authoredAsset:async()=>null,
     fetch:async()=>{fetches++;return {ok:true,json:async()=>({assets:{ore:'ore',floor:'floor',loader:'loader'},visuals:{authored:{reference_loader:'rig'}}})};},
     document,innerWidth:1280,innerHeight:800,devicePixelRatio:1,Float32Array,URL,Blob,AbortController,setTimeout,

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {createReferenceLoader} from '../../../js/loader-stage.js';
 import {authoredAsset} from '../../../js/authored-assets.js';
 import {texture,box,lightRig} from '../../../js/scene-utils.js';
-import {heightField} from '../../../js/height-field.js';
+import {createMaterialSurface} from './material.mjs';
 import {loadCatalogue,loadRecording,RecordingSelection,snapshot} from './recording.mjs';
 import {readLink,linkFor} from './links.mjs';
 import {PlaybackLoop} from './playback.mjs';
@@ -19,7 +19,6 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enable
 renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
 camera=new THREE.PerspectiveCamera(42,1,.1,200);boundaries=new THREE.Group();root.add(boundaries);graphicsFailed=false;
 }
-function surface(map,colour){const mesh=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshStandardMaterial({map,color:colour,roughness:1}));root.add(mesh);mesh.receiveShadow=mesh.castShadow=true;return(cells,x,y,dx=.5,dy=.5)=>{const f=heightField(cells,8,8,dx,dy);mesh.visible=f.volume>1e-12;mesh.geometry.dispose();mesh.geometry=new THREE.BufferGeometry();mesh.geometry.setAttribute('position',new THREE.Float32BufferAttribute(f.positions,3));const uv=[];for(let i=0;i<f.positions.length;i+=3)uv.push(f.positions[i],-f.positions[i+2]);mesh.geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));mesh.geometry.computeVertexNormals();mesh.position.set(x,.008,-y);};}
 function fit(){if(graphicsFailed||!renderer||!camera)return;const mobile=innerWidth<=700,rect=$('world').getBoundingClientRect(),panel=$('story').getBoundingClientRect(),controls=$('controls').getBoundingClientRect();const w=innerWidth,h=mobile?rect.height:innerHeight;
 renderer.setSize(w,h,false);camera.aspect=w/h;const safe=mobile?{l:12,r:w-12,t:15,b:h-15}:{l:24,r:panel.left-24,t:90,b:controls.top-16};
 camera.setViewOffset(w,h,w/2-(safe.l+safe.r)/2,h/2-(safe.t+safe.b)/2,w,h);
@@ -93,7 +92,7 @@ async function start(){
     if(graphicsFailed)return;
     const [ore,floor,model,asset]=await Promise.all([texture(config.assets.ore),texture(config.assets.floor,8),fetch(config.assets.loader).then(r=>{if(!r.ok)throw Error('Loader model unavailable');return r.json();}),authoredAsset(config.visuals.authored.reference_loader)]);
     if(graphicsFailed)return;
-    loader=createReferenceLoader(model,ore,asset);root.add(loader.root);ghost=createReferenceLoader(model,ore,asset?.clone()||null);ghost.root.traverse(o=>{if(o.isMesh){o.material=new THREE.MeshBasicMaterial({color:0xd6a867,wireframe:true,transparent:true,opacity:.6,depthTest:false});o.renderOrder=2;}});ghost.root.visible=false;root.add(ghost.root);pile=surface(ore,0xb1a08a);receiver=surface(ore,0xa99c86);
+    loader=createReferenceLoader(model,ore,asset);root.add(loader.root);ghost=createReferenceLoader(model,ore,asset?.clone()||null);ghost.root.traverse(o=>{if(o.isMesh){o.material=new THREE.MeshBasicMaterial({color:0xd6a867,wireframe:true,transparent:true,opacity:.6,depthTest:false});o.renderOrder=2;}});ghost.root.visible=false;root.add(ghost.root);pile=createMaterialSurface(THREE,root,ore,0xb1a08a);receiver=createMaterialSurface(THREE,root,ore,0xa99c86);
     const ground=new THREE.Mesh(new THREE.PlaneGeometry(36,14),new THREE.MeshStandardMaterial({map:floor,color:0x67736d,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.set(3,-.012,0);ground.receiveShadow=true;root.add(ground);
     await document.fonts.ready;if(graphicsFailed)return;
     const link=readLink(location.href,catalogue);$('recording').value=link.entry.pair;$('forecast-arm').value=link.entry.forecasts_enabled?'on':'off';$('pace').value=String(link.pace);$('show-forecast').checked=link.showForecast;
