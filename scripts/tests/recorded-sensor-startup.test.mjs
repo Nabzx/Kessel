@@ -5,6 +5,7 @@ import {gunzipSync} from 'node:zlib';
 import vm from 'node:vm';
 import {RecordingSelection,snapshot} from '../../docs/phase-11/recorded-sensor-demo/recording.mjs';
 import {readLink,linkFor} from '../../docs/phase-11/recorded-sensor-demo/links.mjs';
+import {PlaybackLoop} from '../../docs/phase-11/recorded-sensor-demo/playback.mjs';
 import {present,command,ghostForecast} from '../../docs/phase-11/qualified-sensor-demo/presentation.mjs';
 
 const base=new URL('../../docs/phase-11/recorded-sensor-demo/',import.meta.url);
@@ -41,7 +42,7 @@ function harness({failGraphics=false,loadCatalogue=async()=>catalogue,loadRecord
   class Camera{constructor(){this.position=new Vector();}setViewOffset(){}lookAt(){}updateMatrixWorld(){}updateProjectionMatrix(){}}
   class Renderer{constructor(){if(failGraphics)throw Error('WebGL unavailable');this.shadowMap={};}setPixelRatio(){}setSize(){}render(){}}
   const THREE={Scene:Group,Group,Color:class{},WebGLRenderer:Renderer,PerspectiveCamera:Camera,Vector3:Vector,Mesh,BufferGeometry:Geometry,PlaneGeometry:Geometry,Float32BufferAttribute:class{},MeshStandardMaterial:Material,MeshBasicMaterial:Material};
-  const sandbox={THREE,RecordingSelection,snapshot,readLink,linkFor,loadCatalogue,loadRecording:(e,c,options)=>loadRecording(e,options),present,command,ghostForecast,
+  const sandbox={THREE,RecordingSelection,snapshot,readLink,linkFor,PlaybackLoop,loadCatalogue,loadRecording:(e,c,options)=>loadRecording(e,options),present,command,ghostForecast,
     lightRig(){},box(size,position,material,parent){parent.add(new Mesh(new Geometry(),material));},heightField:()=>({volume:0,positions:[]}),
     createReferenceLoader:()=>({root:new Group(),apply(){}}),texture:async()=>null,authoredAsset:async()=>null,
     fetch:async()=>{fetches++;return {ok:true,json:async()=>({assets:{ore:'ore',floor:'floor',loader:'loader'},visuals:{authored:{reference_loader:'rig'}}})};},
@@ -121,4 +122,12 @@ test('a late linked selection cannot change the replacement recording or its sha
   h.elements.get('recording').value='13';await h.elements.get('recording').onchange();
   assert.equal(readLink(h.elements.get('permalink').href,catalogue).entry.id,'13-on');assert.equal(Number(h.elements.get('timeline').value),0);
   pending.resolve({trace,raw,entry});await settle();assert.equal(readLink(h.elements.get('permalink').href,catalogue).entry.id,'13-on');assert.equal(Number(h.elements.get('timeline').value),0);
+});
+
+test('paused, seek, hidden and reduced-motion paths leave no recurring callbacks',async()=>{
+  const h=harness();await settle();assert.equal(h.frames.size,0);
+  h.elements.get('play').onclick();assert.equal(h.frames.size,1);h.elements.get('play').onclick();assert.equal(h.frames.size,0);
+  h.elements.get('play').onclick();h.elements.get('timeline').value='7';h.elements.get('timeline').oninput();assert.equal(h.frames.size,0);
+  h.elements.get('play').onclick();h.document.hidden=true;h.events.get('visibilitychange')();assert.equal(h.frames.size,0);h.document.hidden=false;h.events.get('visibilitychange')();assert.equal(h.frames.size,0);
+  h.elements.get('play').onclick();h.events.get('motion')();assert.equal(h.frames.size,0);
 });

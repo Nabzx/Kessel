@@ -5,10 +5,12 @@ import {texture,box,lightRig} from '../../../js/scene-utils.js';
 import {heightField} from '../../../js/height-field.js';
 import {loadCatalogue,loadRecording,RecordingSelection,snapshot} from './recording.mjs';
 import {readLink,linkFor} from './links.mjs';
+import {PlaybackLoop} from './playback.mjs';
 import {present,command,ghostForecast} from '../qualified-sensor-demo/presentation.mjs';
 const $=id=>document.getElementById(id);
 const selection=new RecordingSelection((entry,options)=>loadRecording(entry,catalogue,options));
-let loader,ghost,pile,receiver,frame,boundRun=null,catalogue=null,scene,root,renderer,camera,boundaries,graphicsFailed=true,graphicsError=null,animationFrame=null,requestedDecision=0;
+let loader,ghost,pile,receiver,frame,boundRun=null,catalogue=null,scene,root,renderer,camera,boundaries,graphicsFailed=true,graphicsError=null,requestedDecision=0;
+const playback=new PlaybackLoop(requestAnimationFrame,cancelAnimationFrame,advance,error);
 function initialiseGraphics(){
 scene=new THREE.Scene();scene.background=new THREE.Color('#050a0c');
 root=new THREE.Group();root.visible=false;scene.add(root);lightRig(root,22,'mine');
@@ -69,19 +71,20 @@ function draw(){
   [...$('phases').children].forEach((element,index)=>element.setAttribute('aria-current',index===frame.phase?'step':'false'));renderer.render(scene,camera);
 }
 function error(e){selection.clock?.pause();$('error').hidden=false;$('error').textContent=`Recording unavailable. ${e.message}`;$('retry').hidden=false;$('retry').textContent=graphicsFailed||!loader?'Reload viewer':'Retry recording';document.body.dataset.error='true';draw();}
-function graphicsLoss(event){event.preventDefault();graphicsFailed=true;selection.clear();if(animationFrame!==null)cancelAnimationFrame(animationFrame);animationFrame=null;graphicsError=Error('The 3D graphics context was lost. Playback stopped. Reload the viewer to restore it.');error(graphicsError);}
+function graphicsLoss(event){event.preventDefault();graphicsFailed=true;selection.clear();playback.stop();graphicsError=Error('The 3D graphics context was lost. Playback stopped. Reload the viewer to restore it.');error(graphicsError);}
 async function choose(decision=0){
   if(graphicsFailed)return;
+  playback.stop();
   requestedDecision=decision;
   $('error').hidden=$('retry').hidden=true;document.body.dataset.error='false';
   const entry=catalogue.entries.find(e=>e.id===`${$('recording').value}-${$('forecast-arm').value}`);
   try{const pending=selection.select(entry);draw();const loaded=await pending;if(!loaded||graphicsFailed)return;selection.clock.setPace(Number($('pace').value));selection.clock.seek(decision);boundRun=null;draw();}
   catch(e){error(e);}
 }
-function download(){const {raw,entry}=selection.download();draw();const url=URL.createObjectURL(new Blob([raw],{type:'application/gzip'})),link=document.createElement('a');link.href=url;link.download=`kessel-recorded-${entry.id}.json.gz`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function download(){playback.stop();const {raw,entry}=selection.download();draw();const url=URL.createObjectURL(new Blob([raw],{type:'application/gzip'})),link=document.createElement('a');link.href=url;link.download=`kessel-recorded-${entry.id}.json.gz`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 async function start(){
   try{
-    initialiseGraphics();animationFrame=requestAnimationFrame(tick);
+    initialiseGraphics();
     catalogue=await loadCatalogue();if(graphicsFailed)return;$('recording').replaceChildren();
     for(const entry of catalogue.entries.filter(e=>e.forecasts_enabled)){const option=document.createElement('option');option.value=entry.pair;option.textContent=`${entry.case.family.replaceAll('_',' ')} / ${entry.case.source==='reference'?'reference':'fitted'}${entry.case.pattern?' / '+entry.case.pattern.replaceAll('_',' '):''}`;$('recording').append(option);}
     const response=await fetch('data/experience.json');if(!response.ok)throw Error('Scene configuration unavailable');const config=await response.json();
@@ -96,8 +99,9 @@ async function start(){
   }catch(e){if(!graphicsError)error(e);}
 }
 $('recording').onchange=$('forecast-arm').onchange=()=>choose();$('retry').onclick=()=>!graphicsFailed&&catalogue&&loader?choose(requestedDecision):location.reload();$('show-forecast').onchange=draw;
-$('timeline').oninput=()=>{selection.clock?.seek(Number($('timeline').value));draw();};$('step').onclick=()=>{selection.clock?.step();draw();};
-$('play').onclick=()=>{const c=selection.clock;if(!c)return;c.paused?c.play():c.pause();draw();};$('pace').onchange=()=>{selection.clock?.setPace(Number($('pace').value));draw();};$('export').onclick=download;
-addEventListener('resize',fit);document.addEventListener('visibilitychange',()=>{if(document.hidden){selection.clock?.pause();draw();}});matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{selection.clock?.pause();draw();});
+$('timeline').oninput=()=>{playback.stop();selection.clock?.seek(Number($('timeline').value));draw();};$('step').onclick=()=>{playback.stop();selection.clock?.step();draw();};
+$('play').onclick=()=>{const c=selection.clock;if(!c)return;if(c.paused){c.play();playback.start();}else{c.pause();playback.stop();}draw();};$('pace').onchange=()=>{selection.clock?.setPace(Number($('pace').value));draw();};$('export').onclick=download;
+addEventListener('resize',fit);document.addEventListener('visibilitychange',()=>{if(document.hidden){playback.stop();selection.clock?.pause();draw();}});matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{playback.stop();selection.clock?.pause();draw();});
 $('world').addEventListener('webglcontextlost',graphicsLoss);
-let previous=null;function tick(now){if(graphicsFailed){animationFrame=null;return;}const dt=previous===null?0:Math.min((now-previous)/1000,.25);previous=now;const c=selection.clock;if(c&&!c.paused){const index=c.index;c.update(dt);if(c.index!==index||c.paused)draw();}animationFrame=requestAnimationFrame(tick);}start();
+function advance(dt){const c=selection.clock;if(graphicsFailed||document.hidden||!c||c.paused)return false;const index=c.index;c.update(dt);if(c.index!==index||c.paused)draw();return !c.paused&&!graphicsFailed;}
+start();
