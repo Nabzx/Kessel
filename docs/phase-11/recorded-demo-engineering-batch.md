@@ -88,7 +88,7 @@ Run headless user journeys across all forty cases and relevant failures, coverin
 
 ## Verification and completion
 
-The first fifteen tickets are merged and closed through PRs #499, #500 and #501. The final five are implemented and awaiting their checked merge. Exact issue/status/commit references are retained in [the batch ledger](recorded-demo-engineering-batch.json).
+All twenty implementation tickets are merged and closed through PRs #499, #500, #501 and #502. The implementation umbrella #484 is complete. Exact issue/status/commit references are retained in [the batch ledger](recorded-demo-engineering-batch.json).
 
 Local verification passes 83 JavaScript tests and 22 Python script tests. The entry-point harness exercises all forty cases through inspection, aligned comparison, sharing, exact-byte download, terminal pause and page cleanup. It uses in-process DOM/graphics stubs, not a browser or GPU. Geometry tests use CPU-side buffers against the original volume-preserving height field.
 
