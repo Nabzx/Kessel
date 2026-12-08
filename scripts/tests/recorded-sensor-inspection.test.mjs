@@ -12,3 +12,5 @@ test('inspection moments are exact recorded facts across all forty cases',()=>{
   assert.equal(JSON.stringify(trace),before);if(!entry.forecasts_enabled)assert.ok(!events.some(e=>['withheld','miss','partial'].includes(e.kind)));
  }
 });
+import {summaryFor} from '../../docs/phase-11/recorded-sensor-demo/inspection.mjs';
+test('recording summaries retain denominators and do not turn empty comparisons into success',()=>{for(const entry of catalogue.entries){const summary=summaryFor(entry);assert.ok(summary.available.startsWith(`${entry.counts.available} / ${entry.counts.decisions}`));assert.ok(!JSON.stringify(summary).includes('NaN'));if(!entry.counts.accepted_measured)assert.equal(summary.highErrors,'No accepted complete comparisons');else assert.ok(summary.highErrors.startsWith(`${entry.counts.accepted_measured_high_error} / ${entry.counts.accepted_measured}`));}});

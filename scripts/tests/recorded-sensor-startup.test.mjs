@@ -1,4 +1,4 @@
-import {recordedPresent,controllerDescription,eventsFor} from '../../docs/phase-11/recorded-sensor-demo/inspection.mjs';
+import {recordedPresent,controllerDescription,eventsFor,summaryFor} from '../../docs/phase-11/recorded-sensor-demo/inspection.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -44,7 +44,7 @@ function harness({failGraphics=false,loadCatalogue=async()=>catalogue,loadRecord
   class Camera{constructor(){this.position=new Vector();}setViewOffset(){}lookAt(){}updateMatrixWorld(){}updateProjectionMatrix(){}}
   class Renderer{constructor(){if(failGraphics)throw Error('WebGL unavailable');this.shadowMap={};}setPixelRatio(){}setSize(){}render(){if(renderFailure)throw Error('draw unavailable');}}
   const THREE={Scene:Group,Group,Color:class{},WebGLRenderer:Renderer,PerspectiveCamera:Camera,Vector3:Vector,Mesh,BufferGeometry:Geometry,PlaneGeometry:Geometry,Float32BufferAttribute:class{},MeshStandardMaterial:Material,MeshBasicMaterial:Material};
-  const sandbox={recordedPresent,controllerDescription,eventsFor,THREE,RecordingSelection,snapshot,readLink,linkFor,PlaybackLoop,SceneDisposal,loadCatalogue,loadRecording:(e,c,options)=>loadRecording(e,options),present,command,ghostForecast,
+  const sandbox={recordedPresent,controllerDescription,eventsFor,summaryFor,THREE,RecordingSelection,snapshot,readLink,linkFor,PlaybackLoop,SceneDisposal,loadCatalogue,loadRecording:(e,c,options)=>loadRecording(e,options),present,command,ghostForecast,
     lightRig(){},box(size,position,material,parent){parent.add(new Mesh(new Geometry(),material));},createMaterialSurface:()=>()=>{materialCalls++;},
     createReferenceLoader:()=>{const solid=rigs++===0;return {root:new Group(),apply(){if(solid)loaderCalls++;}};},texture:async()=>null,authoredAsset:async()=>null,
     fetch:async()=>{fetches++;return {ok:true,json:async()=>({assets:{ore:'ore',floor:'floor',loader:'loader'},visuals:{authored:{reference_loader:'rig'}}})};},

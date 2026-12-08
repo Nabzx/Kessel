@@ -1,4 +1,4 @@
-import {recordedPresent,controllerDescription,eventsFor} from './inspection.mjs';
+import {recordedPresent,controllerDescription,eventsFor,summaryFor} from './inspection.mjs';
 import * as THREE from 'three';
 import {createReferenceLoader} from '../../../js/loader-stage.js';
 import {authoredAsset} from '../../../js/authored-assets.js';
@@ -50,6 +50,7 @@ function draw(){
   if(graphicsFailed||!value||!loader){if(root)root.visible=false;if(!graphicsFailed&&renderer&&camera)render();$('clock').textContent='0.00 s';$('timeline').value=0;
     physicalKey=null;
     $('permalink').hidden=true;
+    $('recording-results').hidden=true;
     $('moment').replaceChildren();moments=[];
     $('timeline').max=0;$('timeline').setAttribute('aria-valuetext','No recording loaded');$('description').textContent=selection.pending?'Checking the selected recording.':'Choose a saved run to inspect.';
     [...$('phases').children].forEach(element=>element.setAttribute('aria-current','false'));document.querySelector('.forecast-summary').dataset.error='false';
@@ -62,6 +63,7 @@ function draw(){
   if(boundRun!==entry.id){boundRun=entry.id;rebuild();fit();}
   if(graphicsFailed)return;
   const s=frame.state,p=recordedPresent(run,frame),t=run.telemetry;
+  const summary=summaryFor(entry);$('recording-results').hidden=false;for(const key of ['available','accepted','compared','highErrors','shortened','note'])$(`summary-${key}`).textContent=summary[key];
   const key=`${entry.id}:${selection.clock.index}`;
   if(physicalKey!==key){loader.apply(s.slice(0,7),frame.wheel_angles_rad,s[7]);pile(s.slice(15,79),s[79],s[80]);receiver(Array(64).fill(s[8]/(s[81]*4*s[90]*s[91])),s[88]-s[90],s[89]-s[91],s[90]/4,s[91]/4);physicalKey=key;}
   const inspection=ghostForecast(frame.forecast,$('show-forecast').checked);ghost.root.visible=!!inspection;if(inspection)ghost.apply(inspection.pose,frame.wheel_angles_rad,inspection.load);

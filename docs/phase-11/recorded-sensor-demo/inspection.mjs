@@ -16,3 +16,4 @@ export function eventsFor(trace){
   const criterion=trace.scenario_evaluation.criterion;add('final',trace.frames.length-1,criterion==='delivery'?'Recorded delivery outcome':criterion==='accepted_refusal'?'Recorded no-progress hold outcome':'Recorded stop outcome');
   return events.sort((a,b)=>a.index-b.index);
 }
+export function summaryFor(entry){const c=entry.counts;return {available:`${c.available} / ${c.decisions} recorded decisions`,accepted:`${c.accepted} / ${c.available} available forecasts`,compared:`${c.accepted_measured} accepted complete comparisons`,highErrors:c.accepted_measured?`${c.accepted_measured_high_error} / ${c.accepted_measured} accepted complete comparisons`:'No accepted complete comparisons',shortened:`${c.partial_withheld} available comparisons withheld`,note:'Counts describe this saved recording. Acceptance is an input filter, not measured accuracy.'};}
