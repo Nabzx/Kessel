@@ -233,3 +233,6 @@ hash-checked loading and original-byte downloads.
 
 [Recorded decision links](0108-recorded-decision-links.md) adds paused exact-frame
 links through catalogue IDs, with strict bounds and native browser sharing.
+
+[Recorded-demo engineering batch](0109-bounded-recorded-demo-engineering-batch.md)
+sets the twenty-ticket scope, resource limits and preserved acceptance boundaries.
