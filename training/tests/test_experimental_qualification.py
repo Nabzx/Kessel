@@ -123,3 +123,12 @@ def test_sequences_withhold_clock_gaps_and_partial_horizons():
     assert windows(trace,'a'*64,length=6)['excluded']['partial_horizon'] == 1
     trace['frames'][2]['t_s'] += 0.01
     assert windows(trace,'a'*64,length=6)['excluded']['clock_gap'] == 2
+
+
+def test_sequences_do_not_cross_explicit_episode_and_terminal_boundaries():
+    trace = {'frames':[frame(i) for i in range(8)]}
+    for i,f in enumerate(trace['frames']): f['episode_id'] = 'a' if i<3 else 'b'
+    assert not windows(trace,'a'*64,length=6)['samples']
+    trace = {'frames':[frame(i) for i in range(8)]}
+    trace['frames'][2]['terminated'] = True
+    assert not windows(trace,'a'*64,length=6)['samples']
