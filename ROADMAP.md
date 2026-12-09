@@ -181,6 +181,15 @@ float32 ONNX for fidelity; smaller variants regress action accuracy and all
 variants retain zero complete learned cycles. Prototype judgement, remaining
 visual/layout work and the verified Phase 11 release are still pending.
 
+The [fifty-ticket realism and learning roadmap](docs/phase-11/realism-learning-roadmap.json)
+is tracked under #504. Thirty scoped research/component tickets are merged through
+#555–#558: isolated mechanical experiments, causal synthetic sensing, observed
+forecast baselines, consumed-evidence/partition guards, bounded study validation
+and untrained recurrent policy/dynamics prototypes. Twenty training, calibration,
+comparison and qualification tickets remain open. The prototypes do not establish
+learned full-task proficiency, calibrated machine accuracy or world-model control
+benefit. See [the reports](docs/phase-11/experimental-realism/README.md).
+
 ## Resumable cinematic walkthrough (ADR-0054)
 
 The maintainer accepted seven full-screen chapters, a simplified authored

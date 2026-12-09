@@ -5,6 +5,15 @@ in [the dependency ledger](../realism-learning-roadmap.json). ADR-0110 isolates
 new code from admitted methods and old source-bound evidence. This directory is
 diagnostic work, not a new qualification or machine deployment.
 
+Thirty tickets are merged through #555–#558; twenty remain. The current frontier
+includes recurrent PPO collection (#529), reward-exploit probes (#530), multi-step
+prediction (#540), ensemble diagnostics (#541), calibration (#522), the sensor
+fault matrix (#523), scenario coverage (#548) and deterministic probe replay
+(#551). See [the progress record](progress.md),
+[sensor/PPO contracts](sensor-and-rl-contracts.md),
+[study contracts](study-contracts.md) and
+[untrained recurrent prototypes](recurrent-prototypes.md).
+
 ## Mechanical fidelity decision: #505
 
 The current reference already has payload-dependent 10,500 kg chassis mass,
