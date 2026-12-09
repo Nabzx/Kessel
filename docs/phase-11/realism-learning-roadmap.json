@@ -490,10 +490,11 @@
         41
       ],
       "kind": "task",
-      "status": "open",
+      "status": "implemented_pending_checked_merge",
       "number": 537,
       "database_id": 6903524607,
-      "linked": true
+      "linked": true,
+      "evidence": "docs/phase-11/experimental-realism/study-contracts.md"
     },
     {
       "index": 34,
@@ -505,10 +506,11 @@
         33
       ],
       "kind": "task",
-      "status": "open",
+      "status": "implemented_pending_checked_merge",
       "number": 538,
       "database_id": 6903525419,
-      "linked": true
+      "linked": true,
+      "evidence": "docs/phase-11/experimental-realism/study-contracts.md"
     },
     {
       "index": 35,
@@ -609,10 +611,11 @@
       "acceptance": "Hash all consumed recording identities and source receipts. Define train/validation/test manifests with explicit prior-use states and prevent renamed or duplicate traces from appearing untouched.",
       "depends_on": [],
       "kind": "research",
-      "status": "open",
+      "status": "implemented_pending_checked_merge",
       "number": 545,
       "database_id": 6903529974,
-      "linked": true
+      "linked": true,
+      "evidence": "docs/phase-11/experimental-realism/study-contracts.md"
     },
     {
       "index": 42,
@@ -625,10 +628,11 @@
         31
       ],
       "kind": "task",
-      "status": "open",
+      "status": "implemented_pending_checked_merge",
       "number": 546,
       "database_id": 6903530560,
-      "linked": true
+      "linked": true,
+      "evidence": "docs/phase-11/experimental-realism/study-contracts.md"
     },
     {
       "index": 43,
@@ -639,10 +643,11 @@
         41
       ],
       "kind": "task",
-      "status": "open",
+      "status": "implemented_pending_checked_merge",
       "number": 547,
       "database_id": 6903531303,
-      "linked": true
+      "linked": true,
+      "evidence": "docs/phase-11/experimental-realism/study-contracts.md"
     },
     {
       "index": 44,
@@ -669,10 +674,11 @@
         42
       ],
       "kind": "task",
-      "status": "open",
+      "status": "implemented_pending_checked_merge",
       "number": 549,
       "database_id": 6903532770,
-      "linked": true
+      "linked": true,
+      "evidence": "docs/phase-11/experimental-realism/study-contracts.md"
     },
     {
       "index": 46,
