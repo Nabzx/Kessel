@@ -236,3 +236,6 @@ links through catalogue IDs, with strict bounds and native browser sharing.
 
 [Recorded-demo engineering batch](0109-bounded-recorded-demo-engineering-batch.md)
 sets the twenty-ticket scope, resource limits and preserved acceptance boundaries.
+
+[Experimental realism and learning](0110-experimental-realism-and-learning-boundary.md)
+isolates fifty new research and implementation jobs from admitted runtime evidence.

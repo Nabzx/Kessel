@@ -56,17 +56,23 @@ class Actuator:
 
 
 def hydraulic_rates(boom_command, bucket_command, *, boom_max_rad_s=0.25,
-                    bucket_max_rad_s=0.5, available_fraction=1.0):
+                    bucket_max_rad_s=0.5, available_fraction=1.0,
+                    boom_torque_nm=12000.0, bucket_torque_nm=9000.0,
+                    available_power_w=4000.0):
     command(boom_command); command(bucket_command)
     positive(boom_max_rad_s, "boom rate"); positive(bucket_max_rad_s, "bucket rate")
+    positive(boom_torque_nm, "boom torque"); positive(bucket_torque_nm, "bucket torque")
+    positive(available_power_w, "power cap")
     if not 0 <= number(available_fraction) <= 1:
         raise ValueError("invalid hydraulic capacity")
     demand = abs(boom_command)+abs(bucket_command)
-    scale = min(1.0, available_fraction/demand) if demand else 1.0
+    power = abs(boom_command)*boom_max_rad_s*boom_torque_nm+abs(bucket_command)*bucket_max_rad_s*bucket_torque_nm
+    scale = min(1.0,available_fraction/demand,available_power_w/power) if demand else 1.0
     return {"boom_rad_s": boom_command*boom_max_rad_s*scale,
             "bucket_rad_s": bucket_command*bucket_max_rad_s*scale,
             "requested_fraction": demand, "used_fraction": demand*scale,
-            "model": "shared-normalised-flow-assumption; not hydraulic power measurement"}
+            "assumed_mechanical_power_w":power*scale,
+            "model": "shared flow and constant joint torque assumptions; not measured hydraulics"}
 
 
 @dataclass(frozen=True)

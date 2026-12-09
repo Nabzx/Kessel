@@ -69,6 +69,9 @@ def test_shared_hydraulics_never_exceed_available_flow():
     assert rates['used_fraction'] == pytest.approx(0.6)
     assert hydraulic_rates(0,0)['used_fraction'] == 0
     assert hydraulic_rates(1,1,available_fraction=0)['boom_rad_s'] == 0
+    power_limited = hydraulic_rates(1,1,available_power_w=100)
+    assert power_limited['assumed_mechanical_power_w'] == pytest.approx(100)
+    assert power_limited['used_fraction'] < 1
     with pytest.raises(ValueError): hydraulic_rates(1,1,available_fraction=1.1)
 
 

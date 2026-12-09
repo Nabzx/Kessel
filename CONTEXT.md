@@ -426,3 +426,9 @@ reads and stricter data contracts, restrained recorded inspection and portable
 static export/verification. It uses existing traces only; no model, physics,
 browser, GPU or service is run. Progress and verification remain in
 docs/phase-11/recorded-demo-engineering-batch.md. Human and field acceptance stay open.
+
+ADR-0110 tracks fifty new mechanics, sensing, RL, world-model and qualification
+jobs under #504. Experimental components remain separate from the qualified
+runtime. Analytic probes and consumed-recording diagnostics provide no fresh
+qualification or calibrated machine accuracy. See
+docs/phase-11/experimental-realism/README.md and realism-learning-roadmap.json.
