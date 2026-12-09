@@ -175,10 +175,11 @@
         11
       ],
       "kind": "task",
-      "status": "open",
+      "status": "implemented_pending_checked_merge",
       "number": 516,
       "database_id": 6903510117,
-      "linked": true
+      "linked": true,
+      "evidence": "docs/phase-11/experimental-realism/sensor-and-rl-contracts.md"
     },
     {
       "index": 13,
@@ -189,10 +190,11 @@
         12
       ],
       "kind": "task",
-      "status": "open",
+      "status": "implemented_pending_checked_merge",
       "number": 517,
       "database_id": 6903510976,
-      "linked": true
+      "linked": true,
+      "evidence": "docs/phase-11/experimental-realism/sensor-and-rl-contracts.md"
     },
     {
       "index": 14,
@@ -203,10 +205,11 @@
         12
       ],
       "kind": "task",
-      "status": "open",
+      "status": "implemented_pending_checked_merge",
       "number": 518,
       "database_id": 6903511933,
-      "linked": true
+      "linked": true,
+      "evidence": "docs/phase-11/experimental-realism/sensor-and-rl-contracts.md"
     },
     {
       "index": 15,
@@ -217,10 +220,11 @@
         14
       ],
       "kind": "task",
-      "status": "open",
+      "status": "implemented_pending_checked_merge",
       "number": 519,
       "database_id": 6903512574,
-      "linked": true
+      "linked": true,
+      "evidence": "docs/phase-11/experimental-realism/sensor-and-rl-contracts.md"
     },
     {
       "index": 16,
@@ -231,10 +235,11 @@
         12
       ],
       "kind": "task",
-      "status": "open",
+      "status": "implemented_pending_checked_merge",
       "number": 520,
       "database_id": 6903513162,
-      "linked": true
+      "linked": true,
+      "evidence": "docs/phase-11/experimental-realism/sensor-and-rl-contracts.md"
     },
     {
       "index": 17,
@@ -245,10 +250,11 @@
         16
       ],
       "kind": "task",
-      "status": "open",
+      "status": "implemented_pending_checked_merge",
       "number": 521,
       "database_id": 6903513894,
-      "linked": true
+      "linked": true,
+      "evidence": "docs/phase-11/experimental-realism/sensor-and-rl-contracts.md"
     },
     {
       "index": 18,
@@ -319,10 +325,11 @@
         21
       ],
       "kind": "task",
-      "status": "open",
+      "status": "implemented_pending_checked_merge",
       "number": 526,
       "database_id": 6903517122,
-      "linked": true
+      "linked": true,
+      "evidence": "docs/phase-11/experimental-realism/sensor-and-rl-contracts.md"
     },
     {
       "index": 23,
