@@ -239,3 +239,6 @@ sets the twenty-ticket scope, resource limits and preserved acceptance boundarie
 
 [Experimental realism and learning](0110-experimental-realism-and-learning-boundary.md)
 isolates fifty new research and implementation jobs from admitted runtime evidence.
+
+[Recurrent prototype unit checks](0111-bounded-recurrent-prototype-unit-checks.md)
+bounds CPU checks of untrained observation-only policy and sensor dynamics modules.
