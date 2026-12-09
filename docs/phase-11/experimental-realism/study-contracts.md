@@ -41,6 +41,14 @@ Warm-up, clock gaps, explicit terminal/reset boundaries and shortened horizons
 are excluded with counters. The current implementation emits one-step training
 targets; multi-step free-rollout training remains #540.
 
+`scripts/verify-experimental-sequences.py --check` also recomputes all forty
+source-hashed sequence datasets without fitting anything. It retains 8,542
+six-observation windows, excluding 200 warm-up decisions and twenty shortened
+terminal intervals. These twenty include both forecast arms and all contexts;
+they are a different denominator from the eight available-model comparisons
+withheld in the forecast audit. The sequence-content hashes and exclusions are
+retained in `sequence-audit.json`, with no seed/family/phase/physical-state input.
+
 ## Pre-registration and integrity
 
 `qualification.validate_plan` checks a versioned source-bound plan with a method,

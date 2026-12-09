@@ -9,11 +9,13 @@
       "acceptance": "Compare the existing force, material, joint and timestep equations with their documented assumptions. Retain an evidence-based gap register and decide which changes require a new simulator version.",
       "depends_on": [],
       "kind": "research",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 505,
       "database_id": 6903501655,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/README.md"
+      "evidence": "docs/phase-11/experimental-realism/README.md",
+      "merged_pr": 555,
+      "verified_head": "abfe8729e6674e55da660025f9365e6eb1add408"
     },
     {
       "index": 2,
@@ -24,11 +26,13 @@
         1
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 506,
       "database_id": 6903502489,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/README.md"
+      "evidence": "docs/phase-11/experimental-realism/README.md",
+      "merged_pr": 555,
+      "verified_head": "abfe8729e6674e55da660025f9365e6eb1add408"
     },
     {
       "index": 3,
@@ -39,11 +43,13 @@
         2
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 507,
       "database_id": 6903503260,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/README.md"
+      "evidence": "docs/phase-11/experimental-realism/README.md",
+      "merged_pr": 555,
+      "verified_head": "abfe8729e6674e55da660025f9365e6eb1add408"
     },
     {
       "index": 4,
@@ -55,11 +61,13 @@
         2
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 508,
       "database_id": 6903504082,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/README.md"
+      "evidence": "docs/phase-11/experimental-realism/README.md",
+      "merged_pr": 555,
+      "verified_head": "abfe8729e6674e55da660025f9365e6eb1add408"
     },
     {
       "index": 5,
@@ -70,11 +78,13 @@
         4
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 509,
       "database_id": 6903504770,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/README.md"
+      "evidence": "docs/phase-11/experimental-realism/README.md",
+      "merged_pr": 555,
+      "verified_head": "abfe8729e6674e55da660025f9365e6eb1add408"
     },
     {
       "index": 6,
@@ -85,11 +95,13 @@
         4
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 510,
       "database_id": 6903505526,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/README.md"
+      "evidence": "docs/phase-11/experimental-realism/README.md",
+      "merged_pr": 555,
+      "verified_head": "abfe8729e6674e55da660025f9365e6eb1add408"
     },
     {
       "index": 7,
@@ -100,11 +112,13 @@
         6
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 511,
       "database_id": 6903506318,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/README.md"
+      "evidence": "docs/phase-11/experimental-realism/README.md",
+      "merged_pr": 555,
+      "verified_head": "abfe8729e6674e55da660025f9365e6eb1add408"
     },
     {
       "index": 8,
@@ -115,11 +129,13 @@
         4
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 512,
       "database_id": 6903506937,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/README.md"
+      "evidence": "docs/phase-11/experimental-realism/README.md",
+      "merged_pr": 555,
+      "verified_head": "abfe8729e6674e55da660025f9365e6eb1add408"
     },
     {
       "index": 9,
@@ -131,11 +147,13 @@
         5
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 513,
       "database_id": 6903507815,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/README.md"
+      "evidence": "docs/phase-11/experimental-realism/README.md",
+      "merged_pr": 555,
+      "verified_head": "abfe8729e6674e55da660025f9365e6eb1add408"
     },
     {
       "index": 10,
@@ -147,11 +165,13 @@
         7
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 514,
       "database_id": 6903508594,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/README.md"
+      "evidence": "docs/phase-11/experimental-realism/README.md",
+      "merged_pr": 555,
+      "verified_head": "abfe8729e6674e55da660025f9365e6eb1add408"
     },
     {
       "index": 11,
@@ -160,11 +180,13 @@
       "acceptance": "Inventory actual channels, synthetic geometry, freshness, clocks and privileged labels. Specify observable history, applied-action alignment and absent hardware effects before new wrappers.",
       "depends_on": [],
       "kind": "research",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 515,
       "database_id": 6903509492,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/README.md"
+      "evidence": "docs/phase-11/experimental-realism/README.md",
+      "merged_pr": 555,
+      "verified_head": "abfe8729e6674e55da660025f9365e6eb1add408"
     },
     {
       "index": 12,
@@ -175,11 +197,13 @@
         11
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 516,
       "database_id": 6903510117,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/sensor-and-rl-contracts.md"
+      "evidence": "docs/phase-11/experimental-realism/sensor-and-rl-contracts.md",
+      "merged_pr": 556,
+      "verified_head": "3b5c9a5a63bd3dcd600f9382ea0d77066e3c1dce"
     },
     {
       "index": 13,
@@ -190,11 +214,13 @@
         12
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 517,
       "database_id": 6903510976,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/sensor-and-rl-contracts.md"
+      "evidence": "docs/phase-11/experimental-realism/sensor-and-rl-contracts.md",
+      "merged_pr": 556,
+      "verified_head": "3b5c9a5a63bd3dcd600f9382ea0d77066e3c1dce"
     },
     {
       "index": 14,
@@ -205,11 +231,13 @@
         12
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 518,
       "database_id": 6903511933,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/sensor-and-rl-contracts.md"
+      "evidence": "docs/phase-11/experimental-realism/sensor-and-rl-contracts.md",
+      "merged_pr": 556,
+      "verified_head": "3b5c9a5a63bd3dcd600f9382ea0d77066e3c1dce"
     },
     {
       "index": 15,
@@ -220,11 +248,13 @@
         14
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 519,
       "database_id": 6903512574,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/sensor-and-rl-contracts.md"
+      "evidence": "docs/phase-11/experimental-realism/sensor-and-rl-contracts.md",
+      "merged_pr": 556,
+      "verified_head": "3b5c9a5a63bd3dcd600f9382ea0d77066e3c1dce"
     },
     {
       "index": 16,
@@ -235,11 +265,13 @@
         12
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 520,
       "database_id": 6903513162,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/sensor-and-rl-contracts.md"
+      "evidence": "docs/phase-11/experimental-realism/sensor-and-rl-contracts.md",
+      "merged_pr": 556,
+      "verified_head": "3b5c9a5a63bd3dcd600f9382ea0d77066e3c1dce"
     },
     {
       "index": 17,
@@ -250,11 +282,13 @@
         16
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 521,
       "database_id": 6903513894,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/sensor-and-rl-contracts.md"
+      "evidence": "docs/phase-11/experimental-realism/sensor-and-rl-contracts.md",
+      "merged_pr": 556,
+      "verified_head": "3b5c9a5a63bd3dcd600f9382ea0d77066e3c1dce"
     },
     {
       "index": 18,
@@ -310,11 +344,13 @@
       "acceptance": "Separate conventional planning, imitation, residual control and genuine RL. Choose observable inputs, unchanged task rewards, budgets, seed partitions and a selection rule before comparing policy architectures.",
       "depends_on": [],
       "kind": "research",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 525,
       "database_id": 6903516392,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/README.md"
+      "evidence": "docs/phase-11/experimental-realism/README.md",
+      "merged_pr": 555,
+      "verified_head": "abfe8729e6674e55da660025f9365e6eb1add408"
     },
     {
       "index": 22,
@@ -325,11 +361,13 @@
         21
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 526,
       "database_id": 6903517122,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/sensor-and-rl-contracts.md"
+      "evidence": "docs/phase-11/experimental-realism/sensor-and-rl-contracts.md",
+      "merged_pr": 556,
+      "verified_head": "3b5c9a5a63bd3dcd600f9382ea0d77066e3c1dce"
     },
     {
       "index": 23,
@@ -341,10 +379,11 @@
         12
       ],
       "kind": "task",
-      "status": "open",
+      "status": "implemented_pending_checked_merge",
       "number": 527,
       "database_id": 6903517936,
-      "linked": true
+      "linked": true,
+      "evidence": "docs/phase-11/experimental-realism/recurrent-prototypes.md"
     },
     {
       "index": 24,
@@ -356,10 +395,11 @@
         23
       ],
       "kind": "task",
-      "status": "open",
+      "status": "implemented_pending_checked_merge",
       "number": 528,
       "database_id": 6903518588,
-      "linked": true
+      "linked": true,
+      "evidence": "docs/phase-11/experimental-realism/recurrent-prototypes.md"
     },
     {
       "index": 25,
@@ -459,11 +499,13 @@
       "acceptance": "Measure the frozen sensor predictor against causal persistence on the same complete received targets. Report per-channel and per-family errors, acceptance coverage and reused-evaluation status.",
       "depends_on": [],
       "kind": "research",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 535,
       "database_id": 6903523350,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/README.md"
+      "evidence": "docs/phase-11/experimental-realism/README.md",
+      "merged_pr": 555,
+      "verified_head": "abfe8729e6674e55da660025f9365e6eb1add408"
     },
     {
       "index": 32,
@@ -474,11 +516,13 @@
         31
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 536,
       "database_id": 6903523932,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/README.md"
+      "evidence": "docs/phase-11/experimental-realism/README.md",
+      "merged_pr": 555,
+      "verified_head": "abfe8729e6674e55da660025f9365e6eb1add408"
     },
     {
       "index": 33,
@@ -490,11 +534,13 @@
         41
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 537,
       "database_id": 6903524607,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/study-contracts.md"
+      "evidence": "docs/phase-11/experimental-realism/study-contracts.md",
+      "merged_pr": 557,
+      "verified_head": "360369c6f0e00b5193475513947097dd87db56f3"
     },
     {
       "index": 34,
@@ -506,11 +552,13 @@
         33
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 538,
       "database_id": 6903525419,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/study-contracts.md"
+      "evidence": "docs/phase-11/experimental-realism/study-contracts.md",
+      "merged_pr": 557,
+      "verified_head": "360369c6f0e00b5193475513947097dd87db56f3"
     },
     {
       "index": 35,
@@ -522,10 +570,11 @@
         34
       ],
       "kind": "task",
-      "status": "open",
+      "status": "implemented_pending_checked_merge",
       "number": 539,
       "database_id": 6903525995,
-      "linked": true
+      "linked": true,
+      "evidence": "docs/phase-11/experimental-realism/recurrent-prototypes.md"
     },
     {
       "index": 36,
@@ -611,11 +660,13 @@
       "acceptance": "Hash all consumed recording identities and source receipts. Define train/validation/test manifests with explicit prior-use states and prevent renamed or duplicate traces from appearing untouched.",
       "depends_on": [],
       "kind": "research",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 545,
       "database_id": 6903529974,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/study-contracts.md"
+      "evidence": "docs/phase-11/experimental-realism/study-contracts.md",
+      "merged_pr": 557,
+      "verified_head": "360369c6f0e00b5193475513947097dd87db56f3"
     },
     {
       "index": 42,
@@ -628,11 +679,13 @@
         31
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 546,
       "database_id": 6903530560,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/study-contracts.md"
+      "evidence": "docs/phase-11/experimental-realism/study-contracts.md",
+      "merged_pr": 557,
+      "verified_head": "360369c6f0e00b5193475513947097dd87db56f3"
     },
     {
       "index": 43,
@@ -643,11 +696,13 @@
         41
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 547,
       "database_id": 6903531303,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/study-contracts.md"
+      "evidence": "docs/phase-11/experimental-realism/study-contracts.md",
+      "merged_pr": 557,
+      "verified_head": "360369c6f0e00b5193475513947097dd87db56f3"
     },
     {
       "index": 44,
@@ -674,11 +729,13 @@
         42
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 549,
       "database_id": 6903532770,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/study-contracts.md"
+      "evidence": "docs/phase-11/experimental-realism/study-contracts.md",
+      "merged_pr": 557,
+      "verified_head": "360369c6f0e00b5193475513947097dd87db56f3"
     },
     {
       "index": 46,
