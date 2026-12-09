@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -17,7 +18,8 @@ OUTPUT = ROOT/'docs/phase-11/experimental-realism/recorded-diagnostics.json'
 
 def report():
     value = audit_all(ROOT/'docs/phase-11/recorded-sensor-demo')
-    sources = [Path(__file__),*sorted((ROOT/'training/kessel_experimental').glob('*.py'))]
+    sources = [Path(__file__),*[ROOT/'training/kessel_experimental'/name for name in
+                ('__init__.py','contracts.py','mechanics.py','recordings.py','scoring.py')]]
     sources += [ROOT/'training/kessel_training'/name for name in
                 ('contracts.py','dynamics.py','environment.py','kinematics.py','pile.py',
                  'rewards.py','policy.py','ppo.py','wm_state.py')]
@@ -35,14 +37,36 @@ def report():
     return value
 
 
+def mismatch(expected, actual, path='$'):
+    """Exact metadata/counts, with 1e-12 tolerance for libm-derived statistics."""
+    if type(expected) is not type(actual): return path+': type differs'
+    if isinstance(expected,dict):
+        if expected.keys() != actual.keys(): return path+': keys differ'
+        for key in expected:
+            result = mismatch(expected[key],actual[key],path+'.'+key)
+            if result: return result
+        return None
+    if isinstance(expected,list):
+        if len(expected) != len(actual): return path+': length differs'
+        for i,(a,b) in enumerate(zip(expected,actual)):
+            result = mismatch(a,b,f'{path}[{i}]')
+            if result: return result
+        return None
+    if isinstance(expected,float):
+        equal = math.isclose(expected,actual,rel_tol=1e-12,abs_tol=1e-12)
+    else: equal = expected == actual
+    return None if equal else f'{path}: {expected!r} != {actual!r}'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true')
     args = parser.parse_args()
     value = report()
     if args.check:
-        if strict_json(OUTPUT.read_bytes()) != value:
-            raise SystemExit('Experimental recorded diagnostics differ')
+        difference = mismatch(strict_json(OUTPUT.read_bytes()),value)
+        if difference:
+            raise SystemExit('Experimental recorded diagnostics differ: '+difference)
         print('Forty consumed recordings and isolated mechanical probes match; no inference or physical replay')
     else:
         OUTPUT.parent.mkdir(parents=True,exist_ok=True)

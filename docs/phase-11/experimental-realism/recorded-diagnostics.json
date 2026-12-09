@@ -203,7 +203,7 @@
   "sockets_bound": 0,
   "source_kind": "recorded_synthetic",
   "sources": {
-    "scripts/audit-experimental-realism.py": "75e1b8ba4d1521c2be107e9cae39d43143a741b1a5a8994e0fe65a76402227d8",
+    "scripts/audit-experimental-realism.py": "0535c7e0882b4bd8c1bea08f0bb97fa2d336c555029c6fad62cd64b3a10c2062",
     "training/kessel_experimental/__init__.py": "17efad5477a597d741a5b1e946ebd59a83762a3658ca971dac8c3f23249e792d",
     "training/kessel_experimental/contracts.py": "5439b512eee7364dd108d0edbdcb3f00149f7398dbfbc19a83d89c004d4d5580",
     "training/kessel_experimental/mechanics.py": "958cd3762107eb101c66fab209f3c902fff4c001bbb6e38e4290b6cc3b5a4f6f",

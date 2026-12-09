@@ -126,3 +126,6 @@ closure and each compressed recording, recomputes received errors, and compares
 the complete deterministic report. It starts no browser, socket, model inference
 or original simulator rollout. New tests run in the existing numerical CI suite.
 No frozen source, checkpoint, receipt, site UI or human acceptance is changed.
+Hashes, counts, metadata and gate flags compare exactly. Derived floating-point
+statistics allow absolute/relative 1e-12 library roundoff across platforms; a
+mismatch names its first location. This tolerance does not change an old gate.
