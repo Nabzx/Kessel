@@ -432,3 +432,9 @@ jobs under #504. Experimental components remain separate from the qualified
 runtime. Analytic probes and consumed-recording diagnostics provide no fresh
 qualification or calibrated machine accuracy. See
 docs/phase-11/experimental-realism/README.md and realism-learning-roadmap.json.
+
+ADR-0111 permits bounded CPU unit checks of isolated untrained recurrent policy
+and observed sensor-dynamics prototypes. Training-only normalisation and causal
+memory are implemented, but recurrent PPO training and empirical comparisons
+remain open. Thirty of #504's fifty scoped tickets are merged; component checks
+do not establish task proficiency, calibrated uncertainty or fresh qualification.

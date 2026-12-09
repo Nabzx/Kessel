@@ -379,11 +379,13 @@
         12
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 527,
       "database_id": 6903517936,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/recurrent-prototypes.md"
+      "evidence": "docs/phase-11/experimental-realism/recurrent-prototypes.md",
+      "merged_pr": 558,
+      "verified_head": "11cca45da2ca66e94080f7deaec6bc84194e296b"
     },
     {
       "index": 24,
@@ -395,11 +397,13 @@
         23
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 528,
       "database_id": 6903518588,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/recurrent-prototypes.md"
+      "evidence": "docs/phase-11/experimental-realism/recurrent-prototypes.md",
+      "merged_pr": 558,
+      "verified_head": "11cca45da2ca66e94080f7deaec6bc84194e296b"
     },
     {
       "index": 25,
@@ -570,11 +574,13 @@
         34
       ],
       "kind": "task",
-      "status": "implemented_pending_checked_merge",
+      "status": "complete",
       "number": 539,
       "database_id": 6903525995,
       "linked": true,
-      "evidence": "docs/phase-11/experimental-realism/recurrent-prototypes.md"
+      "evidence": "docs/phase-11/experimental-realism/recurrent-prototypes.md",
+      "merged_pr": 558,
+      "verified_head": "11cca45da2ca66e94080f7deaec6bc84194e296b"
     },
     {
       "index": 36,
@@ -819,5 +825,20 @@
       "linked": true
     }
   ],
-  "parent_database_id": 6903500838
+  "parent_database_id": 6903500838,
+  "summary": {
+    "created": 50,
+    "complete": 30,
+    "remaining": 20,
+    "frontier": [
+      522,
+      523,
+      529,
+      530,
+      540,
+      541,
+      548,
+      551
+    ]
+  }
 }
