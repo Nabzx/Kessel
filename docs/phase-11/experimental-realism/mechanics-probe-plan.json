@@ -1,0 +1,11 @@
+{
+  "kind": "isolated_analytic_mechanics_probe_v1",
+  "purpose": "test-bed timestep sensitivity; no delivery or calibrated accuracy claim",
+  "commands": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6],
+  "step_sizes_s": [0.02, 0.01, 0.005],
+  "maximum_coarse_difference_m": 0.05,
+  "maximum_test_bed_steps": 1050,
+  "cpu_threads": 1,
+  "training_updates": 0,
+  "model_inference_calls": 0
+}
