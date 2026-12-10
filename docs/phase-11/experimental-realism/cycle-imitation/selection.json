@@ -1,0 +1,7 @@
+{
+  "checkpoint": "round-2.pt",
+  "checkpoint_sha256": "95d4f2cb5c8f73158f032ee4f7cd81e7891dde47ac398fc3591cb9e0f4830989",
+  "round": 2,
+  "teacher_queries_at_evaluation": 0,
+  "validation_passed": false
+}
