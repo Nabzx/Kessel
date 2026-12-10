@@ -1,0 +1,419 @@
+{
+  "abort_behaviour": "stop_and_retain_incomplete_without_replacement",
+  "budget": {
+    "cpu_threads": 1,
+    "decisions": 8192,
+    "evidence_bytes": 33554432,
+    "model_rows": 300000,
+    "teacher_queries": 1800,
+    "updates": 256,
+    "wall_s": 180
+  },
+  "datasets": {
+    "test": [
+      {
+        "prior_use": "unresolved",
+        "scenario_id": "original-full-9000161",
+        "seed": 9000161,
+        "source_sha256": "63bd038686f8eac1ffe4312a9d79c727e3e94a6f042f63cbea9abe0c3d41afef",
+        "trajectory_id": "online-test-9000161"
+      },
+      {
+        "prior_use": "unresolved",
+        "scenario_id": "original-full-9000181",
+        "seed": 9000181,
+        "source_sha256": "caca374b37c92d6334e912b7ac94b45e78746dde1812ab6258a7911c01f198ca",
+        "trajectory_id": "online-test-9000181"
+      }
+    ],
+    "train": [
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19000",
+        "seed": 19000,
+        "source_sha256": "294aa203cd5f74492617d28006b7faffb45a1aecbc1e8d31043ea7abff57e1b5",
+        "trajectory_id": "teacher-19000.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19001",
+        "seed": 19001,
+        "source_sha256": "7dbbffa2bb04b93fa8919135ab0ee586baa5d9870dafbdd30d1ec949647438e5",
+        "trajectory_id": "teacher-19001.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19002",
+        "seed": 19002,
+        "source_sha256": "d57151f13e611d9a83d6356883492468747dcfaef35d563e4e45c400cc579315",
+        "trajectory_id": "teacher-19002.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19003",
+        "seed": 19003,
+        "source_sha256": "b53d942ddb5ab1e31b4996097292e2cb725d386d5b7694ee94d4d0921a325a7f",
+        "trajectory_id": "teacher-19003.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19004",
+        "seed": 19004,
+        "source_sha256": "890530c3102eefe1fe703e4293d6cb51126f08351268bfddcd9b76b5b3a40b87",
+        "trajectory_id": "teacher-19004.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19005",
+        "seed": 19005,
+        "source_sha256": "e6fed521eff32d383c80ba432d6b1e626e729e29f4b359ce3428853fcb1a330c",
+        "trajectory_id": "teacher-19005.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19006",
+        "seed": 19006,
+        "source_sha256": "f315677074cb6a9f8bf75656b6418b8d86592aa209dc3bc4d117a1999fd1cdf0",
+        "trajectory_id": "teacher-19006.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19007",
+        "seed": 19007,
+        "source_sha256": "88aad73c8a8db50945dea297b72185f5aa7908eaa4bfd93a651f0478d352cf65",
+        "trajectory_id": "teacher-19007.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19008",
+        "seed": 19008,
+        "source_sha256": "7c611f5e723f326b4e262e6814671689574a6b175a463418b895ecdf51cb04ca",
+        "trajectory_id": "teacher-19008.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19009",
+        "seed": 19009,
+        "source_sha256": "061553f959b92a387f40b594ab0180b6e949e8e8791db3df228a370d761d7dd1",
+        "trajectory_id": "teacher-19009.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19010",
+        "seed": 19010,
+        "source_sha256": "eeee7c173f47d662e14f9381c1a718b26996baf45063d5cb5ca3ad9d4ebfc88a",
+        "trajectory_id": "teacher-19010.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19011",
+        "seed": 19011,
+        "source_sha256": "15f1ffae2e579e884ad522272751ccdc667f29913f7801060a3e8bf5e3d25bf1",
+        "trajectory_id": "teacher-19011.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19012",
+        "seed": 19012,
+        "source_sha256": "c0ac8259aaa46607094e27aedd976cce33c516f75e513c073fe82d96ab879c3a",
+        "trajectory_id": "teacher-19012.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19013",
+        "seed": 19013,
+        "source_sha256": "856c0c6a2bd3860fc65da374d90c47288e74c81116dc4cf619d691f8f3be201b",
+        "trajectory_id": "teacher-19013.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19014",
+        "seed": 19014,
+        "source_sha256": "ac41dcb499ce808fb5a517d3009dfda1f101c34e2ac51c9202b8f9b9def72bc8",
+        "trajectory_id": "teacher-19014.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19015",
+        "seed": 19015,
+        "source_sha256": "d26e1ae7f5c0aac1eaaab9d047682cf9e0d7c2aa8411be8229b20eceea48dda8",
+        "trajectory_id": "teacher-19015.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19016",
+        "seed": 19016,
+        "source_sha256": "a163a5564112a23650767b36d3b7fb16a4c3aed8041662031b7fb616ef3e668b",
+        "trajectory_id": "teacher-19016.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19017",
+        "seed": 19017,
+        "source_sha256": "710e098eb5682b8240b8dcef2f08426418101e5e6c507bf4a54c70f61f01a293",
+        "trajectory_id": "teacher-19017.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19018",
+        "seed": 19018,
+        "source_sha256": "0ab3a3825e6bcef7916e5d3714447c5faf741d14ec602319d0956b7d0746c460",
+        "trajectory_id": "teacher-19018.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19019",
+        "seed": 19019,
+        "source_sha256": "d3d0636ce5331692fbdabd9bfa1c48570cb8048f062e35578b1014e024b80756",
+        "trajectory_id": "teacher-19019.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19020",
+        "seed": 19020,
+        "source_sha256": "ffe908ff1da92a098cb2a52f3ea0a6ee90784ade5ec7588dd6d1ed606edf7dff",
+        "trajectory_id": "teacher-19020.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19021",
+        "seed": 19021,
+        "source_sha256": "8f1e527a64a116ee425b6d3bd2834cda8b93279b72c3f8b492b6c2ef404c2e9c",
+        "trajectory_id": "teacher-19021.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19022",
+        "seed": 19022,
+        "source_sha256": "24a21d69303188c4eb9a2106febf684b35851c2927eb6f9a0757ed77f4d5be3e",
+        "trajectory_id": "teacher-19022.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19023",
+        "seed": 19023,
+        "source_sha256": "1f13a80a325c444712e2eedeec67242b8c3ba6a9e6583f291fb4e6d97ff447aa",
+        "trajectory_id": "teacher-19023.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19024",
+        "seed": 19024,
+        "source_sha256": "981af8744076391aae9f0f776440c439aa83088c31db4749afeea91c8067b1b4",
+        "trajectory_id": "teacher-19024.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19025",
+        "seed": 19025,
+        "source_sha256": "cf2a86649bd87c44fd5f4880a50def955b61dafb67baa88bb4008594f956cd73",
+        "trajectory_id": "teacher-19025.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19026",
+        "seed": 19026,
+        "source_sha256": "5e3c3ee45b756338b056a92353ad4ca49a6a0dfcae164e5f9e331f113ff8cfeb",
+        "trajectory_id": "teacher-19026.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19027",
+        "seed": 19027,
+        "source_sha256": "56c111fb7076db3770a73f1bca714509f8787cf06a78859ffa3ce3f57401959b",
+        "trajectory_id": "teacher-19027.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19028",
+        "seed": 19028,
+        "source_sha256": "5906e1f23406810c3b7a4167a8610989d576ac7c46b7f0387fbff6f1473a13bb",
+        "trajectory_id": "teacher-19028.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19029",
+        "seed": 19029,
+        "source_sha256": "e254c8ed3de6d8eff6ea421bcab0a9016262f112a3eed7cd8d17afb4a45e3878",
+        "trajectory_id": "teacher-19029.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19030",
+        "seed": 19030,
+        "source_sha256": "6fddf1bf480a7a982adaccc4923cdb0c80a12afd5b7b1053afbac7b85544330b",
+        "trajectory_id": "teacher-19030.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19031",
+        "seed": 19031,
+        "source_sha256": "b033aa70549a3b0a2f6f6bafaa07eeab403f4cf68ac07cac3ff599748e68b55e",
+        "trajectory_id": "teacher-19031.json.gz"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-7",
+        "seed": 7,
+        "source_sha256": "061d29dec169c542226298e516b276f5b236e336fba753373354fa9b1c2ee971",
+        "trajectory_id": "online-train-7"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-19",
+        "seed": 19,
+        "source_sha256": "357de57a1e9cbf644371f7837f247a4a32d1c577ebbaf8573abac32ee27b96bd",
+        "trajectory_id": "online-train-19"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "original-full-43",
+        "seed": 43,
+        "source_sha256": "94920733b5965377062c8bb6119d11c6f24538a9e99772637c99677ba609fc8c",
+        "trajectory_id": "online-train-43"
+      }
+    ],
+    "validation": [
+      {
+        "prior_use": "unresolved",
+        "scenario_id": "original-full-9000139",
+        "seed": 9000139,
+        "source_sha256": "2fa7ea758ab9801bb675843a4a167d0dd9ca07218df07da42c60972e956ac95e",
+        "trajectory_id": "online-validation-9000139"
+      }
+    ]
+  },
+  "diagnostic_reuse": true,
+  "hyperparameters": {
+    "aggregate_sampling": "one archived and one aggregate complete episode",
+    "aggregation_seeds": [
+      7,
+      19,
+      43
+    ],
+    "batch_episodes": 2,
+    "final_gate": "reference validation and selected learner full delivery without collision; otherwise final allocations remain unused",
+    "final_seeds": [
+      9000161,
+      9000181
+    ],
+    "gradient_norm": 1,
+    "hidden_units": 32,
+    "historical_teacher_queries": 12077,
+    "initial_sampling": "two archived complete episodes",
+    "learning_rate": 0.001,
+    "maximum_archive_episode_decisions": 524,
+    "maximum_episode_decisions": 600,
+    "maximum_planned_neural_rows": 292018,
+    "maximum_reference_validation_calls": 600,
+    "online_dataset_hash_semantics": "scenario allocation declaration digests, not future recording hashes; available-history reservation is bound separately by data-audit.json",
+    "teacher_probabilities": [
+      0.75,
+      0.25,
+      0
+    ],
+    "tip_label_threshold": -0.5,
+    "tip_label_weight": 4,
+    "training_seed": 7,
+    "updates": [
+      96,
+      48,
+      48,
+      48
+    ],
+    "validation_seed": 9000139
+  },
+  "method": "complete-episode observed GRU imitation with training-only dataset aggregation; no phase input or evaluation teacher",
+  "metrics": [
+    "full_delivery",
+    "delivered_kg",
+    "collision",
+    "spill_kg",
+    "cycle_s",
+    "teacher_cost",
+    "per_head_teacher_forced_rmse",
+    "independent_final_action_replay"
+  ],
+  "schema": "experimental-study-1",
+  "selection_rule": "validation only: full delivery, delivered mass, no collision, spill, successful cycle, earlier exact tie; freeze before conditional final queries; no additional trial or final-based fitting",
+  "sources": {
+    "docs/adr/0115-complete-cycle-observed-imitation.md": "8bf084779925d1452753d760cde7709a50b6f9dc3541b2796ec6d10546e3ed65",
+    "docs/phase-11/experimental-realism/cycle-imitation/data-audit.json": "32385c67ae1ec4594590aad4b1288ad94908ff6c2902262c80f42e3b253b1d89",
+    "docs/phase-11/experimental-realism/learning-study/imitation.pt": "595abec1c6c7aba9c505f15d469a83da1690b823f43a10e015a5c9d9d01eb5ed",
+    "docs/phase-11/experimental-realism/learning-study/report.json": "edee4cfdb8abbca316e3e4f7d12a247e4ba6a90db13c51ec33f7aa59781df8d2",
+    "docs/phase-11/experimental-realism/reservation.json": "ad52e5384279d035633edb310566d737d6aa7553f337623e1fe6b97da850d17f",
+    "docs/phase-11/phase-memory-evidence/artifacts.zip": "6bb07fff9f0c7f7d2c58ed04f6b6548aa345d869b781586e11550f285b7da290",
+    "docs/phase-11/phase-memory-evidence/source.zip": "50c7799f4d2835b6284cf2b04d66adfced69c1ddf0c4e690ecfb5636f0d51c29",
+    "scripts/audit-complete-cycle-teachers.py": "15f19350169721f31eba3295c6f898539b2a6fb8a3c33f851510daf7d5a404f7",
+    "scripts/run-complete-cycle-imitation.py": "879e20e128ebf5a1aeaf1aa8a78c1cd88ab4a06e2476fba1b92693fd77e0254a",
+    "training/kessel_experimental/__init__.py": "17efad5477a597d741a5b1e946ebd59a83762a3658ca971dac8c3f23249e792d",
+    "training/kessel_experimental/budget.py": "75c8361211bedbabdc146ae7f39202f3df27aedcd9a87500a0395dc87d5dabb1",
+    "training/kessel_experimental/contracts.py": "5439b512eee7364dd108d0edbdcb3f00149f7398dbfbc19a83d89c004d4d5580",
+    "training/kessel_experimental/cycle_imitation.py": "a4090c9b1fa83a58088ec32f052fc9ae900cda071441a67551cc30f067befd81",
+    "training/kessel_experimental/learning_study.py": "dd07c26c4e8c5bbc7e47d9ae9b498fccd909e973be7a3be1c831ac1064a4a77d",
+    "training/kessel_experimental/qualification.py": "831793bad607ed20bc7d190b5f2632325ea9c41cd0a561c1fe22288f767c08bd",
+    "training/kessel_experimental/recurrent.py": "58ec2b5ae8201865c549f9b5a165280f4eb5f91ccfc190083dbfb8333a8bdbfd",
+    "training/kessel_experimental/recurrent_ppo.py": "d3bb8234d67f01ffd9914f8f318cb37ed00bec958a1b8f7cdc0f23255383e13e",
+    "training/kessel_experimental/scoring.py": "5cb4e02fcdde7ef6df70e7770cb00eea634a3eb0765038581687600b20315d82",
+    "training/kessel_training/__init__.py": "a53f5f4b96988563cca2f4e055a30fe4bf607c5c04db1373527f8190cbd2b16d",
+    "training/kessel_training/adversarial.py": "03069b3c71f43b17f98d0accadfa18c1c2b166551ac7fbbdb65d302a09ba85c1",
+    "training/kessel_training/audit_demo_frontier.py": "98b7379e201ce8c29af895dc3a05745b3612a8e9d532551d35d6ff1e02bf86a5",
+    "training/kessel_training/audit_run.py": "82118b4ac7dc6e1e8cc7f3929923ebb735d69ee46b9615fc9260ac4bec2a5572",
+    "training/kessel_training/benchmark.py": "5e7ceb50de108459180a8ca39272d964c6b3a9de91588d213c52044664e65b06",
+    "training/kessel_training/checkpoints.py": "803d7bc12532b60c8499ba7ee164532a2238c456408f20242beb7f5ee2deb88b",
+    "training/kessel_training/constrained_model.py": "4e47ca43f0fa328b5c748cbd44f7110c735af092e29506c318ba399ee5e2e2b0",
+    "training/kessel_training/contracts.py": "57fd26986c33060bd4e314838a8910f4fcbd4a9d91b16a57a10a42dc4e352bb9",
+    "training/kessel_training/controller.py": "305386a2c9c956fb50f0d919b5a289f66a6367ad5fb50acf310099eae5c1e7af",
+    "training/kessel_training/core_smoke.py": "030c62f443cb897a2d67420907c3c7f99763da89dce90808345caee53c605da0",
+    "training/kessel_training/curriculum.py": "5b38caa2c827822449e20b34d83efef7964d412a398c20881536ff4b8abb3e0b",
+    "training/kessel_training/diagnose_readiness.py": "f83ecdb79c3cfc5a3680b11dd69e2b8e0716e41c4d90b8d548690fad830b2657",
+    "training/kessel_training/dynamics.py": "63e345927205a34f6958c39a130044206490427e02ed20958c7e06a2c8cce3e6",
+    "training/kessel_training/environment.py": "3de1df5b6c729bf3b99fcdfe1abb373585fd47ea8c1030655c42630ea7e1bdc5",
+    "training/kessel_training/evaluate.py": "5b84c81df581e852ec1d74ce4734a7b5f1ddfd27f5bb29f3e804185acbee8edb",
+    "training/kessel_training/evaluation.py": "02ffab778e90cc632019addd6e2cc70e6f760a873b900c97b145fc8dad45c9e5",
+    "training/kessel_training/export_curriculum_viewer.py": "48c487e1b91b85fc82379a6fa452f2a7d0be4dad4b72ad8d922eeba8e40a0c0a",
+    "training/kessel_training/export_reference_viewer.py": "a565ef7823c709642046e487c53a32b69e673bd8f66fb6c43a729dfa65411d57",
+    "training/kessel_training/export_viewer.py": "7212ce8d691141c16c51e8bb92d57eb2ba2c52bd5e2207a52caf8e2906dafd93",
+    "training/kessel_training/five_stage.py": "b39e6c04e4ff927523b497b07afc1b6f7b0d13e8b3d90dc366f297217840f943",
+    "training/kessel_training/followup_data.py": "62a8010d84c932308e35a0784e2ab62b97218463113daac1a461dcb59e055e3f",
+    "training/kessel_training/followup_models.py": "dc092b383e2d7b81a2ae853ed17e2439bb23ab357ce2b1961bb6bb891ea5ee48",
+    "training/kessel_training/followup_policy.py": "8d755c6f67d75025daea3f1c0d80679f3465c4992f3a9ea632da9657a4a2c652",
+    "training/kessel_training/followup_study.py": "0414f96d4d54458cc5283705a9bf4e8844fc3ef05e43dc6cc62b6c097366f1fc",
+    "training/kessel_training/followup_world_study.py": "f952d1c2f371e69ecb1f5a0b3556692a0815c956f14696056d913bceac71df46",
+    "training/kessel_training/full_cycle.py": "49dc1d2d2aefb9ca74131bd90a45797781074e50cc84b2a437bebf7e59da78d5",
+    "training/kessel_training/imagination.py": "a27cf028ba15fbccd67121ceffd9f4ab9d6e539f535f7430b3eb41572f59f464",
+    "training/kessel_training/inspect_prerequisites.py": "d1a234616c7f2bd2601c820428f0e6ca25558638518e322083aa65e6a93b6749",
+    "training/kessel_training/kinematics.py": "bf50fc4074e6c7541d3c52378e577456d0a46430a6882af17b68d5185af81998",
+    "training/kessel_training/model_assisted.py": "525fde4883fb95bf951de47129e3f1daaad0dd8618ef23812799e20084e4fa1b",
+    "training/kessel_training/offline_experiment.py": "821c688c419f34f9df9da9a4a7cca9d35c19d25d3aa2fea3af1b3c5039d13741",
+    "training/kessel_training/offline_policy.py": "59b22d9ec37ab3656dc494acd752939743e3721e932e4ad7b3f2236eb6720c21",
+    "training/kessel_training/offline_runtime.py": "9092778bf169556048662d54ed309a136597c83f254e1ca0aad251484819c24c",
+    "training/kessel_training/phase_memory.py": "f4134729259c7d626d8be5c4260eb1e9c1d60e0f46342de57b0ed389aad130ba",
+    "training/kessel_training/phase_study.py": "1bcf58cf566964ecaa66825d881b0ef0ad65c6fa72924d7b3e3bdc920569c3ca",
+    "training/kessel_training/pile.py": "caa755636ba41d6176c675bd1022cf95b398659b2d19d0a5fa7387754840a2c1",
+    "training/kessel_training/policy.py": "7c2e4b82cb497c3e2563d1d8724d6720f4a128b23af462987681510ac5689adb",
+    "training/kessel_training/ppo.py": "9ec9a2aee45b7e1dd4c5587a0cc096704f15116916be5ef8a0614ad8d6c40e79",
+    "training/kessel_training/profile.py": "cdb5ae27fa51aa8f476f8022ef35ab6dc0526c55f9759cffc81a36d0a6599635",
+    "training/kessel_training/reference_audit.py": "e311908107795bad588933c6ed65680089b0e36f3d128c093c3532c0fb1aa100",
+    "training/kessel_training/reserve_full_cycle.py": "55af6ef0fbcf631d53b57b7639d37cf694c68620678e2daab51770c65e73ed1c",
+    "training/kessel_training/reserve_phase_study.py": "6089d53a6c680982bf82ab48a70848603610b723b63f4db151160a5613746f48",
+    "training/kessel_training/reserve_scenarios.py": "2750fab4949c0ff9e44e2bf9b8909b57ecceda108e09f54ed512e0afaf6f61ba",
+    "training/kessel_training/retraction_pilot.py": "792496bebabea37237d22648da286ac7655b1fb523a05f7569b537ba529bfed5",
+    "training/kessel_training/rewards.py": "efed0fed26cb20eb021398fbb2958f9cc6386808316dc7a44645f879e44b0273",
+    "training/kessel_training/scenarios.py": "e53bff8417303476537c3959f52e241dff81a2cbfec513251e2012f06491bea7",
+    "training/kessel_training/study.py": "1eda699febb77d21fe04183efde8526f513a7457fcef1b5cb8758628eba1e5d5",
+    "training/kessel_training/telemetry.py": "4efc204fd161617bf06356464705e8b725012c6f4c4cec8355be277e165560d8",
+    "training/kessel_training/train.py": "3bec6001d0cba34fd7487d5951ca59dcfaa2f9a99cfaeb1d8d5a1944ba49a281",
+    "training/kessel_training/verify_five_stage.py": "88437120f9a1c968103a1790883d7698a93a7556ab63d86db938807b862b9b6b",
+    "training/kessel_training/viewer_bundle.py": "bc8fcaf396bb91abe765f1961e1d8930e5e95ba4f9d49675493f812d0efac0f0",
+    "training/kessel_training/wm_data.py": "a2f1184e7eddf303348a01626a53edfc8732ff12014ea11bb119befaeb2eccc0",
+    "training/kessel_training/wm_evaluate.py": "d9e052df88af3ac64c040346fee749bf8bda8499c3a188945aa8b8ee740aed09",
+    "training/kessel_training/wm_experiment.py": "09a4152e75fe83ddd901b4e764608e9dce911872a281cd82c7ebb0a3bce25735",
+    "training/kessel_training/wm_export.py": "93559df3458f48d563d80006039f38c11f027008a6f273562c234d7c2cffb15b",
+    "training/kessel_training/wm_filter_experiment.py": "b91f963e3d9313be38bab7de7de3f1019be741f3f89e4ec36738eab5294a89f1",
+    "training/kessel_training/wm_plots.py": "13ce97499dd5312fd7a4d30f198b17c26faf67f5b4f6f8fffe4bd680bb7e2bcf",
+    "training/kessel_training/wm_state.py": "a6239b83ba015fc9c6fc21a01e32915f68ac2d043da538a727dfa2fe01cdedce",
+    "training/kessel_training/world_model.py": "022db856863361660286dbd66eaee18369ccaf693cbde218b6b0a04a03aa3c38",
+    "training/uv.lock": "f2dd3cb4a9ab02677266e358ad17f875245daf56aa8330f2b7f61cef6390d50c"
+  }
+}

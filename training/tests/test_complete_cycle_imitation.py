@@ -27,7 +27,7 @@ def test_packed_training_forward_matches_causal_runtime_without_phase_inputs():
     for i,row in enumerate(data['inputs']):
         p=policy(row[None,None,:65],row[None,None,65:69],row[None,None,69].bool(),
                  torch.tensor([[i==0]]),h)
-        steps.append(p['mean'][0]);h=p['hidden']
+        steps.append(p['mean'][0].tanh());h=p['hidden']
     torch.testing.assert_close(actual,torch.stack(steps),rtol=1e-5,atol=1e-7)
 
 
@@ -43,3 +43,15 @@ def test_padding_never_produces_an_action_target_and_gradients_are_finite():
 
 def test_appending_a_privileged_phase_feature_breaks_the_input_contract():
     with pytest.raises(ValueError):episode([[0.0]*66],[[0]*4],[[0]*4],dict(partition='train'))
+
+
+def test_learner_evaluation_has_no_reference_or_teacher_fallback(monkeypatch):
+    from kessel_training.environment import SceneConfig
+    from kessel_experimental.budget import Budget
+    from kessel_experimental import learning_study
+    def forbidden(*args,**kwargs):raise AssertionError('teacher called during learner evaluation')
+    monkeypatch.setattr(learning_study,'ReferenceController',forbidden)
+    torch.set_num_threads(1);torch.manual_seed(7)
+    budget=Budget(dict(decisions=2,updates=0,model_rows=2,teacher_queries=0,wall_s=30,cpu_threads=1))
+    result=learning_study.evaluate(RecurrentPolicy(),7,SceneConfig(max_steps=1),budget,kind='observed_recurrent_imitation')
+    assert result['decisions']==1 and budget.counts['teacher_queries']==0
