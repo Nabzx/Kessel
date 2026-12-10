@@ -1,0 +1,1 @@
+{"complete": true, "cost": {"decisions": 4304, "updates": 240, "model_rows": 218976, "teacher_queries": 1545, "wall_s": 42.40678891725838, "cpu_threads": 1}, "final_status": "withheld_unneeded_final_cases_remain_unused", "nominal_cycle_demonstrated": false, "retained_bytes": 1746308}

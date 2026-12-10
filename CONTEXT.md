@@ -454,3 +454,11 @@ source-linked corrected inspection. It preserves raw executed reports, all
 weights, accepted/refused decisions, controls and failed gates. Final cases are
 now consumed. Machine calibration, useful learned full-task control, human
 visual reviews and publication remain separate open work.
+
+ADR-0115 tests full-episode observation-only recurrent imitation using 32 archived
+teacher training episodes and three training-only aggregation rounds. All four
+learner-only validation fits time out with no delivery; the last carries 1,198 kg.
+The reference delivers 2,000 kg. The worker uses 4,304 loader decisions, 240 updates
+and 1,545 new training labels. Validation fails, so final seeds 9000161/9000181
+remain unused. No new qualification or admission follows. See
+docs/phase-11/experimental-realism/cycle-imitation/README.md.

@@ -1,0 +1,973 @@
+{
+  "cost": {
+    "cpu_threads": 1,
+    "decisions": 3704,
+    "model_rows": 218376,
+    "teacher_queries": 1545,
+    "updates": 240,
+    "wall_s": 39.20257954206318
+  },
+  "curve": [
+    {
+      "gradient_norm": 0.49472492933273315,
+      "loss": 0.03563881665468216,
+      "rows": 706,
+      "training_members": [
+        {
+          "member": "teacher-19002.json.gz",
+          "partition": "train",
+          "seed": 19002,
+          "source_sha256": "d57151f13e611d9a83d6356883492468747dcfaef35d563e4e45c400cc579315"
+        },
+        {
+          "beta": 0.75,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 7
+        }
+      ],
+      "update": 0
+    },
+    {
+      "gradient_norm": 4.158196449279785,
+      "loss": 0.7026088833808899,
+      "rows": 840,
+      "training_members": [
+        {
+          "member": "teacher-19001.json.gz",
+          "partition": "train",
+          "seed": 19001,
+          "source_sha256": "7dbbffa2bb04b93fa8919135ab0ee586baa5d9870dafbdd30d1ec949647438e5"
+        },
+        {
+          "beta": 0,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 43
+        }
+      ],
+      "update": 1
+    },
+    {
+      "gradient_norm": 3.7251505851745605,
+      "loss": 0.6059480309486389,
+      "rows": 1087,
+      "training_members": [
+        {
+          "member": "teacher-19012.json.gz",
+          "partition": "train",
+          "seed": 19012,
+          "source_sha256": "c0ac8259aaa46607094e27aedd976cce33c516f75e513c073fe82d96ab879c3a"
+        },
+        {
+          "beta": 0,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 43
+        }
+      ],
+      "update": 2
+    },
+    {
+      "gradient_norm": 0.5390864610671997,
+      "loss": 0.040825579315423965,
+      "rows": 687,
+      "training_members": [
+        {
+          "member": "teacher-19030.json.gz",
+          "partition": "train",
+          "seed": 19030,
+          "source_sha256": "6fddf1bf480a7a982adaccc4923cdb0c80a12afd5b7b1053afbac7b85544330b"
+        },
+        {
+          "beta": 0.75,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 7
+        }
+      ],
+      "update": 3
+    },
+    {
+      "gradient_norm": 0.5628722906112671,
+      "loss": 0.04125375673174858,
+      "rows": 708,
+      "training_members": [
+        {
+          "member": "teacher-19028.json.gz",
+          "partition": "train",
+          "seed": 19028,
+          "source_sha256": "5906e1f23406810c3b7a4167a8610989d576ac7c46b7f0387fbff6f1473a13bb"
+        },
+        {
+          "beta": 0.75,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 7
+        }
+      ],
+      "update": 4
+    },
+    {
+      "gradient_norm": 3.320725679397583,
+      "loss": 0.4587031304836273,
+      "rows": 981,
+      "training_members": [
+        {
+          "member": "teacher-19027.json.gz",
+          "partition": "train",
+          "seed": 19027,
+          "source_sha256": "56c111fb7076db3770a73f1bca714509f8787cf06a78859ffa3ce3f57401959b"
+        },
+        {
+          "beta": 0,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 43
+        }
+      ],
+      "update": 5
+    },
+    {
+      "gradient_norm": 2.9831454753875732,
+      "loss": 0.3854486644268036,
+      "rows": 994,
+      "training_members": [
+        {
+          "member": "teacher-19031.json.gz",
+          "partition": "train",
+          "seed": 19031,
+          "source_sha256": "b033aa70549a3b0a2f6f6bafaa07eeab403f4cf68ac07cac3ff599748e68b55e"
+        },
+        {
+          "beta": 0,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 43
+        }
+      ],
+      "update": 6
+    },
+    {
+      "gradient_norm": 2.449150323867798,
+      "loss": 0.29957225918769836,
+      "rows": 1066,
+      "training_members": [
+        {
+          "member": "teacher-19025.json.gz",
+          "partition": "train",
+          "seed": 19025,
+          "source_sha256": "cf2a86649bd87c44fd5f4880a50def955b61dafb67baa88bb4008594f956cd73"
+        },
+        {
+          "beta": 0,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 43
+        }
+      ],
+      "update": 7
+    },
+    {
+      "gradient_norm": 1.9466699361801147,
+      "loss": 0.2322283536195755,
+      "rows": 966,
+      "training_members": [
+        {
+          "member": "teacher-19019.json.gz",
+          "partition": "train",
+          "seed": 19019,
+          "source_sha256": "d3d0636ce5331692fbdabd9bfa1c48570cb8048f062e35578b1014e024b80756"
+        },
+        {
+          "beta": 0,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 43
+        }
+      ],
+      "update": 8
+    },
+    {
+      "gradient_norm": 0.9440064430236816,
+      "loss": 0.09266930818557739,
+      "rows": 691,
+      "training_members": [
+        {
+          "member": "teacher-19013.json.gz",
+          "partition": "train",
+          "seed": 19013,
+          "source_sha256": "856c0c6a2bd3860fc65da374d90c47288e74c81116dc4cf619d691f8f3be201b"
+        },
+        {
+          "beta": 0.75,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 7
+        }
+      ],
+      "update": 9
+    },
+    {
+      "gradient_norm": 0.9234312772750854,
+      "loss": 0.10299892723560333,
+      "rows": 729,
+      "training_members": [
+        {
+          "member": "teacher-19021.json.gz",
+          "partition": "train",
+          "seed": 19021,
+          "source_sha256": "8f1e527a64a116ee425b6d3bd2834cda8b93279b72c3f8b492b6c2ef404c2e9c"
+        },
+        {
+          "beta": 0.75,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 7
+        }
+      ],
+      "update": 10
+    },
+    {
+      "gradient_norm": 1.9595847129821777,
+      "loss": 0.29750436544418335,
+      "rows": 969,
+      "training_members": [
+        {
+          "member": "teacher-19008.json.gz",
+          "partition": "train",
+          "seed": 19008,
+          "source_sha256": "7c611f5e723f326b4e262e6814671689574a6b175a463418b895ecdf51cb04ca"
+        },
+        {
+          "beta": 0.25,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 19
+        }
+      ],
+      "update": 11
+    },
+    {
+      "gradient_norm": 0.9779549241065979,
+      "loss": 0.11369674652814865,
+      "rows": 702,
+      "training_members": [
+        {
+          "member": "teacher-19022.json.gz",
+          "partition": "train",
+          "seed": 19022,
+          "source_sha256": "24a21d69303188c4eb9a2106febf684b35851c2927eb6f9a0757ed77f4d5be3e"
+        },
+        {
+          "beta": 0.75,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 7
+        }
+      ],
+      "update": 12
+    },
+    {
+      "gradient_norm": 0.9921668171882629,
+      "loss": 0.11074938625097275,
+      "rows": 714,
+      "training_members": [
+        {
+          "member": "teacher-19008.json.gz",
+          "partition": "train",
+          "seed": 19008,
+          "source_sha256": "7c611f5e723f326b4e262e6814671689574a6b175a463418b895ecdf51cb04ca"
+        },
+        {
+          "beta": 0.75,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 7
+        }
+      ],
+      "update": 13
+    },
+    {
+      "gradient_norm": 0.9644486904144287,
+      "loss": 0.1213783472776413,
+      "rows": 1017,
+      "training_members": [
+        {
+          "member": "teacher-19004.json.gz",
+          "partition": "train",
+          "seed": 19004,
+          "source_sha256": "890530c3102eefe1fe703e4293d6cb51126f08351268bfddcd9b76b5b3a40b87"
+        },
+        {
+          "beta": 0,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 43
+        }
+      ],
+      "update": 14
+    },
+    {
+      "gradient_norm": 1.7409597635269165,
+      "loss": 0.2563200294971466,
+      "rows": 957,
+      "training_members": [
+        {
+          "member": "teacher-19016.json.gz",
+          "partition": "train",
+          "seed": 19016,
+          "source_sha256": "a163a5564112a23650767b36d3b7fb16a4c3aed8041662031b7fb616ef3e668b"
+        },
+        {
+          "beta": 0.25,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 19
+        }
+      ],
+      "update": 15
+    },
+    {
+      "gradient_norm": 0.894344687461853,
+      "loss": 0.08742544054985046,
+      "rows": 692,
+      "training_members": [
+        {
+          "member": "teacher-19010.json.gz",
+          "partition": "train",
+          "seed": 19010,
+          "source_sha256": "eeee7c173f47d662e14f9381c1a718b26996baf45063d5cb5ca3ad9d4ebfc88a"
+        },
+        {
+          "beta": 0.75,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 7
+        }
+      ],
+      "update": 16
+    },
+    {
+      "gradient_norm": 1.2132132053375244,
+      "loss": 0.15195216238498688,
+      "rows": 953,
+      "training_members": [
+        {
+          "member": "teacher-19005.json.gz",
+          "partition": "train",
+          "seed": 19005,
+          "source_sha256": "e6fed521eff32d383c80ba432d6b1e626e729e29f4b359ce3428853fcb1a330c"
+        },
+        {
+          "beta": 0,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 43
+        }
+      ],
+      "update": 17
+    },
+    {
+      "gradient_norm": 1.270822525024414,
+      "loss": 0.15051543712615967,
+      "rows": 1012,
+      "training_members": [
+        {
+          "member": "teacher-19024.json.gz",
+          "partition": "train",
+          "seed": 19024,
+          "source_sha256": "981af8744076391aae9f0f776440c439aa83088c31db4749afeea91c8067b1b4"
+        },
+        {
+          "beta": 0,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 43
+        }
+      ],
+      "update": 18
+    },
+    {
+      "gradient_norm": 1.2492769956588745,
+      "loss": 0.1476048231124878,
+      "rows": 958,
+      "training_members": [
+        {
+          "member": "teacher-19018.json.gz",
+          "partition": "train",
+          "seed": 19018,
+          "source_sha256": "0ab3a3825e6bcef7916e5d3714447c5faf741d14ec602319d0956b7d0746c460"
+        },
+        {
+          "beta": 0,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 43
+        }
+      ],
+      "update": 19
+    },
+    {
+      "gradient_norm": 1.1116564273834229,
+      "loss": 0.1347968727350235,
+      "rows": 956,
+      "training_members": [
+        {
+          "member": "teacher-19015.json.gz",
+          "partition": "train",
+          "seed": 19015,
+          "source_sha256": "d26e1ae7f5c0aac1eaaab9d047682cf9e0d7c2aa8411be8229b20eceea48dda8"
+        },
+        {
+          "beta": 0,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 43
+        }
+      ],
+      "update": 20
+    },
+    {
+      "gradient_norm": 0.6657005548477173,
+      "loss": 0.06789782643318176,
+      "rows": 703,
+      "training_members": [
+        {
+          "member": "teacher-19018.json.gz",
+          "partition": "train",
+          "seed": 19018,
+          "source_sha256": "0ab3a3825e6bcef7916e5d3714447c5faf741d14ec602319d0956b7d0746c460"
+        },
+        {
+          "beta": 0.75,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 7
+        }
+      ],
+      "update": 21
+    },
+    {
+      "gradient_norm": 0.6810030937194824,
+      "loss": 0.07094831019639969,
+      "rows": 722,
+      "training_members": [
+        {
+          "member": "teacher-19029.json.gz",
+          "partition": "train",
+          "seed": 19029,
+          "source_sha256": "e254c8ed3de6d8eff6ea421bcab0a9016262f112a3eed7cd8d17afb4a45e3878"
+        },
+        {
+          "beta": 0.75,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 7
+        }
+      ],
+      "update": 22
+    },
+    {
+      "gradient_norm": 1.7509223222732544,
+      "loss": 0.24314413964748383,
+      "rows": 947,
+      "training_members": [
+        {
+          "member": "teacher-19010.json.gz",
+          "partition": "train",
+          "seed": 19010,
+          "source_sha256": "eeee7c173f47d662e14f9381c1a718b26996baf45063d5cb5ca3ad9d4ebfc88a"
+        },
+        {
+          "beta": 0.25,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 19
+        }
+      ],
+      "update": 23
+    },
+    {
+      "gradient_norm": 0.7725585103034973,
+      "loss": 0.07761851698160172,
+      "rows": 708,
+      "training_members": [
+        {
+          "member": "teacher-19028.json.gz",
+          "partition": "train",
+          "seed": 19028,
+          "source_sha256": "5906e1f23406810c3b7a4167a8610989d576ac7c46b7f0387fbff6f1473a13bb"
+        },
+        {
+          "beta": 0.75,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 7
+        }
+      ],
+      "update": 24
+    },
+    {
+      "gradient_norm": 1.4756258726119995,
+      "loss": 0.20422160625457764,
+      "rows": 957,
+      "training_members": [
+        {
+          "member": "teacher-19016.json.gz",
+          "partition": "train",
+          "seed": 19016,
+          "source_sha256": "a163a5564112a23650767b36d3b7fb16a4c3aed8041662031b7fb616ef3e668b"
+        },
+        {
+          "beta": 0.25,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 19
+        }
+      ],
+      "update": 25
+    },
+    {
+      "gradient_norm": 0.9752488136291504,
+      "loss": 0.11294862627983093,
+      "rows": 984,
+      "training_members": [
+        {
+          "member": "teacher-19021.json.gz",
+          "partition": "train",
+          "seed": 19021,
+          "source_sha256": "8f1e527a64a116ee425b6d3bd2834cda8b93279b72c3f8b492b6c2ef404c2e9c"
+        },
+        {
+          "beta": 0,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 43
+        }
+      ],
+      "update": 26
+    },
+    {
+      "gradient_norm": 0.43174684047698975,
+      "loss": 0.050557613372802734,
+      "rows": 712,
+      "training_members": [
+        {
+          "member": "teacher-19020.json.gz",
+          "partition": "train",
+          "seed": 19020,
+          "source_sha256": "ffe908ff1da92a098cb2a52f3ea0a6ee90784ade5ec7588dd6d1ed606edf7dff"
+        },
+        {
+          "beta": 0.75,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 7
+        }
+      ],
+      "update": 27
+    },
+    {
+      "gradient_norm": 1.236072301864624,
+      "loss": 0.16156890988349915,
+      "rows": 961,
+      "training_members": [
+        {
+          "member": "teacher-19002.json.gz",
+          "partition": "train",
+          "seed": 19002,
+          "source_sha256": "d57151f13e611d9a83d6356883492468747dcfaef35d563e4e45c400cc579315"
+        },
+        {
+          "beta": 0.25,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 19
+        }
+      ],
+      "update": 28
+    },
+    {
+      "gradient_norm": 0.9729273319244385,
+      "loss": 0.14149944484233856,
+      "rows": 946,
+      "training_members": [
+        {
+          "member": "teacher-19013.json.gz",
+          "partition": "train",
+          "seed": 19013,
+          "source_sha256": "856c0c6a2bd3860fc65da374d90c47288e74c81116dc4cf619d691f8f3be201b"
+        },
+        {
+          "beta": 0.25,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 19
+        }
+      ],
+      "update": 29
+    },
+    {
+      "gradient_norm": 0.29560938477516174,
+      "loss": 0.043741997331380844,
+      "rows": 720,
+      "training_members": [
+        {
+          "member": "teacher-19011.json.gz",
+          "partition": "train",
+          "seed": 19011,
+          "source_sha256": "15f1ffae2e579e884ad522272751ccdc667f29913f7801060a3e8bf5e3d25bf1"
+        },
+        {
+          "beta": 0.75,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 7
+        }
+      ],
+      "update": 30
+    },
+    {
+      "gradient_norm": 0.378948837518692,
+      "loss": 0.11109356582164764,
+      "rows": 984,
+      "training_members": [
+        {
+          "member": "teacher-19021.json.gz",
+          "partition": "train",
+          "seed": 19021,
+          "source_sha256": "8f1e527a64a116ee425b6d3bd2834cda8b93279b72c3f8b492b6c2ef404c2e9c"
+        },
+        {
+          "beta": 0.25,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 19
+        }
+      ],
+      "update": 31
+    },
+    {
+      "gradient_norm": 0.34911277890205383,
+      "loss": 0.09895218163728714,
+      "rows": 953,
+      "training_members": [
+        {
+          "member": "teacher-19005.json.gz",
+          "partition": "train",
+          "seed": 19005,
+          "source_sha256": "e6fed521eff32d383c80ba432d6b1e626e729e29f4b359ce3428853fcb1a330c"
+        },
+        {
+          "beta": 0.25,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 19
+        }
+      ],
+      "update": 32
+    },
+    {
+      "gradient_norm": 2.0572681427001953,
+      "loss": 0.22860778868198395,
+      "rows": 1124,
+      "training_members": [
+        {
+          "member": "teacher-19017.json.gz",
+          "partition": "train",
+          "seed": 19017,
+          "source_sha256": "710e098eb5682b8240b8dcef2f08426418101e5e6c507bf4a54c70f61f01a293"
+        },
+        {
+          "beta": 0,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 43
+        }
+      ],
+      "update": 33
+    },
+    {
+      "gradient_norm": 0.761874794960022,
+      "loss": 0.06323785334825516,
+      "rows": 832,
+      "training_members": [
+        {
+          "member": "teacher-19012.json.gz",
+          "partition": "train",
+          "seed": 19012,
+          "source_sha256": "c0ac8259aaa46607094e27aedd976cce33c516f75e513c073fe82d96ab879c3a"
+        },
+        {
+          "beta": 0.75,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 7
+        }
+      ],
+      "update": 34
+    },
+    {
+      "gradient_norm": 0.6814321875572205,
+      "loss": 0.06261900812387466,
+      "rows": 723,
+      "training_members": [
+        {
+          "member": "teacher-19000.json.gz",
+          "partition": "train",
+          "seed": 19000,
+          "source_sha256": "294aa203cd5f74492617d28006b7faffb45a1aecbc1e8d31043ea7abff57e1b5"
+        },
+        {
+          "beta": 0.75,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 7
+        }
+      ],
+      "update": 35
+    },
+    {
+      "gradient_norm": 0.676945149898529,
+      "loss": 0.06697148084640503,
+      "rows": 702,
+      "training_members": [
+        {
+          "member": "teacher-19016.json.gz",
+          "partition": "train",
+          "seed": 19016,
+          "source_sha256": "a163a5564112a23650767b36d3b7fb16a4c3aed8041662031b7fb616ef3e668b"
+        },
+        {
+          "beta": 0.75,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 7
+        }
+      ],
+      "update": 36
+    },
+    {
+      "gradient_norm": 0.23047563433647156,
+      "loss": 0.09592308849096298,
+      "rows": 989,
+      "training_members": [
+        {
+          "member": "teacher-19009.json.gz",
+          "partition": "train",
+          "seed": 19009,
+          "source_sha256": "061553f959b92a387f40b594ab0180b6e949e8e8791db3df228a370d761d7dd1"
+        },
+        {
+          "beta": 0.25,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 19
+        }
+      ],
+      "update": 37
+    },
+    {
+      "gradient_norm": 0.35035404562950134,
+      "loss": 0.0899348258972168,
+      "rows": 961,
+      "training_members": [
+        {
+          "member": "teacher-19002.json.gz",
+          "partition": "train",
+          "seed": 19002,
+          "source_sha256": "d57151f13e611d9a83d6356883492468747dcfaef35d563e4e45c400cc579315"
+        },
+        {
+          "beta": 0.25,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 19
+        }
+      ],
+      "update": 38
+    },
+    {
+      "gradient_norm": 0.43103712797164917,
+      "loss": 0.10329324007034302,
+      "rows": 840,
+      "training_members": [
+        {
+          "member": "teacher-19001.json.gz",
+          "partition": "train",
+          "seed": 19001,
+          "source_sha256": "7dbbffa2bb04b93fa8919135ab0ee586baa5d9870dafbdd30d1ec949647438e5"
+        },
+        {
+          "beta": 0.25,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 19
+        }
+      ],
+      "update": 39
+    },
+    {
+      "gradient_norm": 2.178783655166626,
+      "loss": 0.2504333555698395,
+      "rows": 966,
+      "training_members": [
+        {
+          "member": "teacher-19019.json.gz",
+          "partition": "train",
+          "seed": 19019,
+          "source_sha256": "d3d0636ce5331692fbdabd9bfa1c48570cb8048f062e35578b1014e024b80756"
+        },
+        {
+          "beta": 0,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 43
+        }
+      ],
+      "update": 40
+    },
+    {
+      "gradient_norm": 0.5377135276794434,
+      "loss": 0.05065300688147545,
+      "rows": 763,
+      "training_members": [
+        {
+          "member": "teacher-19014.json.gz",
+          "partition": "train",
+          "seed": 19014,
+          "source_sha256": "ac41dcb499ce808fb5a517d3009dfda1f101c34e2ac51c9202b8f9b9def72bc8"
+        },
+        {
+          "beta": 0.75,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 7
+        }
+      ],
+      "update": 41
+    },
+    {
+      "gradient_norm": 1.8898991346359253,
+      "loss": 0.2133033573627472,
+      "rows": 989,
+      "training_members": [
+        {
+          "member": "teacher-19009.json.gz",
+          "partition": "train",
+          "seed": 19009,
+          "source_sha256": "061553f959b92a387f40b594ab0180b6e949e8e8791db3df228a370d761d7dd1"
+        },
+        {
+          "beta": 0,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 43
+        }
+      ],
+      "update": 42
+    },
+    {
+      "gradient_norm": 0.2743910253047943,
+      "loss": 0.09448915719985962,
+      "rows": 1012,
+      "training_members": [
+        {
+          "member": "teacher-19024.json.gz",
+          "partition": "train",
+          "seed": 19024,
+          "source_sha256": "981af8744076391aae9f0f776440c439aa83088c31db4749afeea91c8067b1b4"
+        },
+        {
+          "beta": 0.25,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 19
+        }
+      ],
+      "update": 43
+    },
+    {
+      "gradient_norm": 0.2688369154930115,
+      "loss": 0.04101492464542389,
+      "rows": 739,
+      "training_members": [
+        {
+          "member": "teacher-19031.json.gz",
+          "partition": "train",
+          "seed": 19031,
+          "source_sha256": "b033aa70549a3b0a2f6f6bafaa07eeab403f4cf68ac07cac3ff599748e68b55e"
+        },
+        {
+          "beta": 0.75,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 7
+        }
+      ],
+      "update": 44
+    },
+    {
+      "gradient_norm": 1.375633716583252,
+      "loss": 0.15236468613147736,
+      "rows": 958,
+      "training_members": [
+        {
+          "member": "teacher-19018.json.gz",
+          "partition": "train",
+          "seed": 19018,
+          "source_sha256": "0ab3a3825e6bcef7916e5d3714447c5faf741d14ec602319d0956b7d0746c460"
+        },
+        {
+          "beta": 0,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 43
+        }
+      ],
+      "update": 45
+    },
+    {
+      "gradient_norm": 0.26129844784736633,
+      "loss": 0.04074443504214287,
+      "rows": 734,
+      "training_members": [
+        {
+          "member": "teacher-19009.json.gz",
+          "partition": "train",
+          "seed": 19009,
+          "source_sha256": "061553f959b92a387f40b594ab0180b6e949e8e8791db3df228a370d761d7dd1"
+        },
+        {
+          "beta": 0.75,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 7
+        }
+      ],
+      "update": 46
+    },
+    {
+      "gradient_norm": 1.0224483013153076,
+      "loss": 0.11406213045120239,
+      "rows": 981,
+      "training_members": [
+        {
+          "member": "teacher-19027.json.gz",
+          "partition": "train",
+          "seed": 19027,
+          "source_sha256": "56c111fb7076db3770a73f1bca714509f8787cf06a78859ffa3ce3f57401959b"
+        },
+        {
+          "beta": 0,
+          "kind": "learner-visited teacher-labelled",
+          "partition": "train",
+          "seed": 43
+        }
+      ],
+      "update": 47
+    }
+  ],
+  "round": 3
+}

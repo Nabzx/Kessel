@@ -1,0 +1,395 @@
+{
+  "compatibility": {
+    "contracts.py": "57fd26986c33060bd4e314838a8910f4fcbd4a9d91b16a57a10a42dc4e352bb9",
+    "controller.py": "305386a2c9c956fb50f0d919b5a289f66a6367ad5fb50acf310099eae5c1e7af",
+    "dynamics.py": "63e345927205a34f6958c39a130044206490427e02ed20958c7e06a2c8cce3e6",
+    "environment.py": "3de1df5b6c729bf3b99fcdfe1abb373585fd47ea8c1030655c42630ea7e1bdc5",
+    "kinematics.py": "bf50fc4074e6c7541d3c52378e577456d0a46430a6882af17b68d5185af81998",
+    "phase_memory.py": "f4134729259c7d626d8be5c4260eb1e9c1d60e0f46342de57b0ed389aad130ba",
+    "pile.py": "caa755636ba41d6176c675bd1022cf95b398659b2d19d0a5fa7387754840a2c1",
+    "rewards.py": "efed0fed26cb20eb021398fbb2958f9cc6386808316dc7a44645f879e44b0273",
+    "wm_state.py": "a6239b83ba015fc9c6fc21a01e32915f68ac2d043da538a727dfa2fe01cdedce"
+  },
+  "current_teacher_queries": 0,
+  "episodes": [
+    {
+      "decisions": 378,
+      "delivered_kg": 2013.471046077881,
+      "full_success": true,
+      "member": "teacher-19000.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19000,
+      "sha256": "294aa203cd5f74492617d28006b7faffb45a1aecbc1e8d31043ea7abff57e1b5",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 240,
+      "delivered_kg": 0.0,
+      "full_success": false,
+      "member": "teacher-19001.json.gz",
+      "phase_feature_count": 0,
+      "reason": "tunnel_wall",
+      "seed": 19001,
+      "sha256": "7dbbffa2bb04b93fa8919135ab0ee586baa5d9870dafbdd30d1ec949647438e5",
+      "tip_label_rows": 0
+    },
+    {
+      "decisions": 361,
+      "delivered_kg": 2015.8273015254563,
+      "full_success": true,
+      "member": "teacher-19002.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19002,
+      "sha256": "d57151f13e611d9a83d6356883492468747dcfaef35d563e4e45c400cc579315",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 376,
+      "delivered_kg": 2007.6002278401697,
+      "full_success": true,
+      "member": "teacher-19003.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19003,
+      "sha256": "b53d942ddb5ab1e31b4996097292e2cb725d386d5b7694ee94d4d0921a325a7f",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 417,
+      "delivered_kg": 2007.879443631395,
+      "full_success": true,
+      "member": "teacher-19004.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19004,
+      "sha256": "890530c3102eefe1fe703e4293d6cb51126f08351268bfddcd9b76b5b3a40b87",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 353,
+      "delivered_kg": 2009.6209402780332,
+      "full_success": true,
+      "member": "teacher-19005.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19005,
+      "sha256": "e6fed521eff32d383c80ba432d6b1e626e729e29f4b359ce3428853fcb1a330c",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 355,
+      "delivered_kg": 2001.1587686224525,
+      "full_success": true,
+      "member": "teacher-19006.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19006,
+      "sha256": "f315677074cb6a9f8bf75656b6418b8d86592aa209dc3bc4d117a1999fd1cdf0",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 342,
+      "delivered_kg": 2018.8765161781619,
+      "full_success": true,
+      "member": "teacher-19007.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19007,
+      "sha256": "88aad73c8a8db50945dea297b72185f5aa7908eaa4bfd93a651f0478d352cf65",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 369,
+      "delivered_kg": 2017.739223854573,
+      "full_success": true,
+      "member": "teacher-19008.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19008,
+      "sha256": "7c611f5e723f326b4e262e6814671689574a6b175a463418b895ecdf51cb04ca",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 389,
+      "delivered_kg": 2021.7424287329577,
+      "full_success": true,
+      "member": "teacher-19009.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19009,
+      "sha256": "061553f959b92a387f40b594ab0180b6e949e8e8791db3df228a370d761d7dd1",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 347,
+      "delivered_kg": 2013.6573645692697,
+      "full_success": true,
+      "member": "teacher-19010.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19010,
+      "sha256": "eeee7c173f47d662e14f9381c1a718b26996baf45063d5cb5ca3ad9d4ebfc88a",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 375,
+      "delivered_kg": 2017.6175919198104,
+      "full_success": true,
+      "member": "teacher-19011.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19011,
+      "sha256": "15f1ffae2e579e884ad522272751ccdc667f29913f7801060a3e8bf5e3d25bf1",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 487,
+      "delivered_kg": 2018.6668072633895,
+      "full_success": true,
+      "member": "teacher-19012.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19012,
+      "sha256": "c0ac8259aaa46607094e27aedd976cce33c516f75e513c073fe82d96ab879c3a",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 346,
+      "delivered_kg": 2024.4229072581993,
+      "full_success": true,
+      "member": "teacher-19013.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19013,
+      "sha256": "856c0c6a2bd3860fc65da374d90c47288e74c81116dc4cf619d691f8f3be201b",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 418,
+      "delivered_kg": 2022.136231974648,
+      "full_success": true,
+      "member": "teacher-19014.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19014,
+      "sha256": "ac41dcb499ce808fb5a517d3009dfda1f101c34e2ac51c9202b8f9b9def72bc8",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 356,
+      "delivered_kg": 2000.8088857149576,
+      "full_success": true,
+      "member": "teacher-19015.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19015,
+      "sha256": "d26e1ae7f5c0aac1eaaab9d047682cf9e0d7c2aa8411be8229b20eceea48dda8",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 357,
+      "delivered_kg": 2026.3085292679696,
+      "full_success": true,
+      "member": "teacher-19016.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19016,
+      "sha256": "a163a5564112a23650767b36d3b7fb16a4c3aed8041662031b7fb616ef3e668b",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 524,
+      "delivered_kg": 2003.0043613913276,
+      "full_success": true,
+      "member": "teacher-19017.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19017,
+      "sha256": "710e098eb5682b8240b8dcef2f08426418101e5e6c507bf4a54c70f61f01a293",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 358,
+      "delivered_kg": 2004.624245824401,
+      "full_success": true,
+      "member": "teacher-19018.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19018,
+      "sha256": "0ab3a3825e6bcef7916e5d3714447c5faf741d14ec602319d0956b7d0746c460",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 366,
+      "delivered_kg": 2010.624517615124,
+      "full_success": true,
+      "member": "teacher-19019.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19019,
+      "sha256": "d3d0636ce5331692fbdabd9bfa1c48570cb8048f062e35578b1014e024b80756",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 367,
+      "delivered_kg": 2004.5982791493975,
+      "full_success": true,
+      "member": "teacher-19020.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19020,
+      "sha256": "ffe908ff1da92a098cb2a52f3ea0a6ee90784ade5ec7588dd6d1ed606edf7dff",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 384,
+      "delivered_kg": 2020.880273755036,
+      "full_success": true,
+      "member": "teacher-19021.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19021,
+      "sha256": "8f1e527a64a116ee425b6d3bd2834cda8b93279b72c3f8b492b6c2ef404c2e9c",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 357,
+      "delivered_kg": 2014.2299757150745,
+      "full_success": true,
+      "member": "teacher-19022.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19022,
+      "sha256": "24a21d69303188c4eb9a2106febf684b35851c2927eb6f9a0757ed77f4d5be3e",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 357,
+      "delivered_kg": 2015.0987864426188,
+      "full_success": true,
+      "member": "teacher-19023.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19023,
+      "sha256": "1f13a80a325c444712e2eedeec67242b8c3ba6a9e6583f291fb4e6d97ff447aa",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 412,
+      "delivered_kg": 2009.9751057967003,
+      "full_success": true,
+      "member": "teacher-19024.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19024,
+      "sha256": "981af8744076391aae9f0f776440c439aa83088c31db4749afeea91c8067b1b4",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 466,
+      "delivered_kg": 2012.4850343377952,
+      "full_success": true,
+      "member": "teacher-19025.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19025,
+      "sha256": "cf2a86649bd87c44fd5f4880a50def955b61dafb67baa88bb4008594f956cd73",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 363,
+      "delivered_kg": 2018.6013421702155,
+      "full_success": true,
+      "member": "teacher-19026.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19026,
+      "sha256": "5e3c3ee45b756338b056a92353ad4ca49a6a0dfcae164e5f9e331f113ff8cfeb",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 381,
+      "delivered_kg": 2016.0770009144674,
+      "full_success": true,
+      "member": "teacher-19027.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19027,
+      "sha256": "56c111fb7076db3770a73f1bca714509f8787cf06a78859ffa3ce3f57401959b",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 363,
+      "delivered_kg": 2024.9031587860434,
+      "full_success": true,
+      "member": "teacher-19028.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19028,
+      "sha256": "5906e1f23406810c3b7a4167a8610989d576ac7c46b7f0387fbff6f1473a13bb",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 377,
+      "delivered_kg": 2013.033688778012,
+      "full_success": true,
+      "member": "teacher-19029.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19029,
+      "sha256": "e254c8ed3de6d8eff6ea421bcab0a9016262f112a3eed7cd8d17afb4a45e3878",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 342,
+      "delivered_kg": 2003.5436990617854,
+      "full_success": true,
+      "member": "teacher-19030.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19030,
+      "sha256": "6fddf1bf480a7a982adaccc4923cdb0c80a12afd5b7b1053afbac7b85544330b",
+      "tip_label_rows": 32
+    },
+    {
+      "decisions": 394,
+      "delivered_kg": 2009.1436566733184,
+      "full_success": true,
+      "member": "teacher-19031.json.gz",
+      "phase_feature_count": 0,
+      "reason": "success",
+      "seed": 19031,
+      "sha256": "b033aa70549a3b0a2f6f6bafaa07eeab403f4cf68ac07cac3ff599748e68b55e",
+      "tip_label_rows": 32
+    }
+  ],
+  "historical_teacher_queries": 12077,
+  "largest_episode_decisions": 524,
+  "new_teacher_queries": 0,
+  "reservation": {
+    "allocated": {
+      "final": [
+        9000161,
+        9000181
+      ],
+      "validation": [
+        9000139
+      ]
+    },
+    "consumption_report_sha256": "edee4cfdb8abbca316e3e4f7d12a247e4ba6a90db13c51ec33f7aa59781df8d2",
+    "external_history_verified": false,
+    "previously_consumed": [
+      9000101,
+      9000127
+    ],
+    "reservation_sha256": "ad52e5384279d035633edb310566d737d6aa7553f337623e1fe6b97da850d17f",
+    "scope": "remaining original fully audited identities; no prior new-method execution uses these seeds"
+  },
+  "scope": "only teacher-19000..19031 training members; no historical validation or final member read",
+  "source_archive_sha256": "6bb07fff9f0c7f7d2c58ed04f6b6548aa345d869b781586e11550f285b7da290",
+  "source_capsule_sha256": "50c7799f4d2835b6284cf2b04d66adfced69c1ddf0c4e690ecfb5636f0d51c29",
+  "successful_deliveries": 31,
+  "teacher_rows": 12077
+}

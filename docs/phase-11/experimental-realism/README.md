@@ -18,6 +18,11 @@ demonstrated. Four final cases replay exactly but fail qualification. See
 [prototype architecture](recurrent-prototypes.md). Missing target-height errors
 are unavailable in the ADR-0114 corrected inspection; no gate or model is retuned.
 
+A separate [complete-cycle imitation repair](cycle-imitation/README.md) reuses
+32 archived teacher training episodes and retains three new aggregation rounds.
+All four learner-only validation fits fail delivery; conditional final cases
+remain unused. This follow-up changes none of the original fifty-job results.
+
 ## Mechanical fidelity decision: #505
 
 The current reference already has payload-dependent 10,500 kg chassis mass,
