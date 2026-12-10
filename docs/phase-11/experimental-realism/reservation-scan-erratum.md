@@ -21,3 +21,12 @@ and comments are still examined after decoding. Text uses decimal/underscored
 number encodings; binary arrays keep integer/float byte searches in both endian
 orders, including decoded Unicode/object NumPy metadata. This removes false
 compressed-byte coincidences and redundant work without dropping evidence.
+
+That full-scope invocation reached the 4 GiB decoded-byte cap in 71.407 seconds,
+at 4,296,826,170 bytes and 23,333 members, still reserving no cases. Available
+nested evidence exceeds a single invocation's allowance. The final audit uses
+four serial, disjoint path-hash shards. Each keeps the same 90 s/4 GiB cap and
+one CPU thread. An assembler requires all four exact-scope receipts, checks their
+union against every eligible baseline and local evidence path, and reserves only
+seeds with no occurrence in any shard. No path is omitted or chosen by outcome.
+All incomplete attempts remain recorded; no scenario was executed during audit.
