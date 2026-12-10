@@ -1,0 +1,123 @@
+{
+  "abort_behaviour": "stop_and_retain_incomplete_without_replacement",
+  "budget": {
+    "cpu_threads": 1,
+    "decisions": 0,
+    "evidence_bytes": 4194304,
+    "model_rows": 0,
+    "teacher_queries": 0,
+    "updates": 0,
+    "wall_s": 30
+  },
+  "datasets": {
+    "test": [
+      {
+        "prior_use": "unresolved",
+        "scenario_id": "analytic-test",
+        "seed": 2,
+        "source_sha256": "c1b8be25836feb63f07adf6514ddbe1988882b4edffd673be2319441ca5a56fa",
+        "trajectory_id": "test"
+      }
+    ],
+    "train": [
+      {
+        "prior_use": "unresolved",
+        "scenario_id": "analytic-train",
+        "seed": 0,
+        "source_sha256": "15e488bf6f63b2b2910b5a19369a4e826e00231c1a998bcb3c4ffd60f1eb06ca",
+        "trajectory_id": "train"
+      }
+    ],
+    "validation": [
+      {
+        "prior_use": "unresolved",
+        "scenario_id": "analytic-validation",
+        "seed": 1,
+        "source_sha256": "b5a9a8e12dc833dabe3f23a30f18170b06bcdd01b53fc6e43204e4369d3a5637",
+        "trajectory_id": "validation"
+      }
+    ]
+  },
+  "diagnostic_reuse": true,
+  "hyperparameters": {
+    "analytic_substep_cap": 1200,
+    "faults": [
+      {
+        "max_abs_error": 1e-10,
+        "name": "clean",
+        "settings": {}
+      },
+      {
+        "max_abs_error": 5.000000001,
+        "name": "bias",
+        "settings": {
+          "fixed_bias": 5
+        }
+      },
+      {
+        "max_abs_error": 0.250000001,
+        "name": "quantisation",
+        "settings": {
+          "resolution": 0.5
+        }
+      },
+      {
+        "max_abs_error": 1.5,
+        "name": "correlated_noise",
+        "settings": {
+          "noise_sigma": 0.3,
+          "noise_tau_s": 0.4
+        }
+      },
+      {
+        "max_abs_error": 0.21,
+        "name": "delay",
+        "settings": {
+          "delay_s": 0.2
+        }
+      },
+      {
+        "max_abs_error": null,
+        "name": "dropout",
+        "settings": {
+          "dropout_enter": 1,
+          "dropout_exit": 0
+        }
+      },
+      {
+        "max_abs_error": 0.500000001,
+        "name": "drift",
+        "settings": {
+          "drift_bound": 0.5,
+          "drift_sigma_per_sqrt_s": 0.05
+        }
+      }
+    ],
+    "samples_per_case": 120,
+    "sensor_sample_cap": 2400
+  },
+  "method": "scalar sensor fault matrix, affine fixture calibration, consumed scorecards and probe replay",
+  "metrics": [
+    "received_error",
+    "validity",
+    "source_integrity",
+    "exact_snapshot_replay",
+    "explicit_outcome_denominators"
+  ],
+  "schema": "experimental-study-1",
+  "selection_rule": "all declared fault cases; no selection or replacement",
+  "sources": {
+    "docs/phase-11/recorded-sensor-demo/catalogue.json": "ce69735af4d9411600d32ae1c880f9780e9b13b91c48c73a71c151b08b819bae",
+    "scripts/run-experimental-components.py": "26b1b5d9febbc1ae452d784f23c9b5138f57702e89efbda00de62892fab705be",
+    "training/kessel_experimental/__init__.py": "17efad5477a597d741a5b1e946ebd59a83762a3658ca971dac8c3f23249e792d",
+    "training/kessel_experimental/calibration.py": "1eeb361c2bf22568379d81a92e77233a79ae619d95c2ae629736afb93be9c99d",
+    "training/kessel_experimental/contracts.py": "5439b512eee7364dd108d0edbdcb3f00149f7398dbfbc19a83d89c004d4d5580",
+    "training/kessel_experimental/coverage.py": "cbf485385c6fc56abe8546393feeb44156d7027ec6e5ccb29c4d4edb022b240e",
+    "training/kessel_experimental/mechanics.py": "958cd3762107eb101c66fab209f3c902fff4c001bbb6e38e4290b6cc3b5a4f6f",
+    "training/kessel_experimental/probe.py": "83c36bc5dcc811f9043daa7312530fa8be1a52bca854ceb4ab666a44e942bd30",
+    "training/kessel_experimental/qualification.py": "831793bad607ed20bc7d190b5f2632325ea9c41cd0a561c1fe22288f767c08bd",
+    "training/kessel_experimental/recordings.py": "30429cd56353c7fa4dad880ede29d3adff2e79a6a8be3a05fd408355531342f1",
+    "training/kessel_experimental/scoring.py": "5cb4e02fcdde7ef6df70e7770cb00eea634a3eb0765038581687600b20315d82",
+    "training/kessel_experimental/sensors.py": "c5a4ceaa4df6d5318011097aff286ebe91fd7066419b7806f737a85cc8b4605f"
+  }
+}
