@@ -97,7 +97,7 @@ def rollout(model,data,*,teacher_forced):
     return outputs
 
 
-def fit_models(trajectories,plan,budget):
+def fit_models(trajectories,plan,budget,progress=None):
     items=indices(trajectories,'train');models={};curves={}
     steps=plan['hyperparameters']['updates_per_member'];size=plan['hyperparameters']['batch_size']
     for objective in ('one_step','multi_step'):
@@ -116,6 +116,7 @@ def fit_models(trajectories,plan,budget):
                 optimiser.zero_grad(set_to_none=True);loss.backward()
                 torch.nn.utils.clip_grad_norm_(model.parameters(),1,error_if_nonfinite=True);optimiser.step()
                 curve.append(dict(update=update,loss=float(loss.detach()),horizon_losses=[float(v.detach()) for v in losses]))
+                if progress is not None:progress(objective,seed,curve,model)
             model.eval();models[objective].append(model);curves[objective].append(dict(seed=seed,curve=curve))
     return models,curves
 
