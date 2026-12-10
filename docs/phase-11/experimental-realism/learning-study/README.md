@@ -1,5 +1,10 @@
 # Bounded recurrent learning and final method gate
 
+ADR-0114 provides corrected received-error inspection in
+`../corrected-received-errors.json`. Empty-range height placeholders become
+unavailable; shortened horizons remain unmeasured. No model, selected checkpoint,
+acceptance, control result or failed gate changes. The original run stays intact.
+
 Refs #530–#534, #544 and #553. Source, allocation, selection and the four final
 cases were committed at 577706a before the single run. ADRs 0112/0113 define
 the scope. All nine arm/seed runs, initial/final/selected checkpoints, optimiser

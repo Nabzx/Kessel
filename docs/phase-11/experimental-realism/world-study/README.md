@@ -1,5 +1,10 @@
 # Matched multi-step world-model diagnostic
 
+ADR-0114 corrects inspection of 396 empty-range target rows. Their raw zero
+height placeholders are unavailable measurements, not zero error. Use the
+source-linked `../corrected-received-errors.json` view. Training, calibration,
+all load/position results and the failed gate are unchanged; raw files stay intact.
+
 Refs #540–#543. Plan and sources were committed at 8bc6414 before this single
 bounded run. Six 32-unit observed recurrent residual models compare one-step
 and three-step objectives, with matched initialisation seeds 7/19/43, sixteen

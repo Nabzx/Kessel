@@ -4,6 +4,11 @@ Refs #554. The fifty-ticket batch implements research tools, bounded experiments
 and inspection. It does not deliver an admitted new learned controller, a calibrated
 mine simulator, field perception or an autonomous machine product.
 
+Use the ADR-0114 corrected received-error inspection for missing-range targets.
+The original world/runtime diagnostic helper emitted zero height placeholders
+for empty masks; these are unavailable measurements. The derived review repairs
+that presentation without changing model fitting, selection or any failed gate.
+
 | Claim | Retained evidence | Practical limit |
 | --- | --- | --- |
 | Existing recorded physics satisfies declared arithmetic bounds | `recorded-diagnostics.json`: 8,802 states | Saved arithmetic, not independent machine calibration |
