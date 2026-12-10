@@ -1,0 +1,622 @@
+{
+  "maximum_error": 0.1,
+  "minimum_coverage": 0.5,
+  "passed": false,
+  "score_kind": "empirical ensemble load disagreement, not probability",
+  "threshold": null,
+  "tradeoffs": [
+    {
+      "accepted": 1,
+      "coverage": 0.00980392156862745,
+      "high_error_fraction": 1.0,
+      "threshold": 0.0
+    },
+    {
+      "accepted": 2,
+      "coverage": 0.0196078431372549,
+      "high_error_fraction": 1.0,
+      "threshold": 0.5828565955162048
+    },
+    {
+      "accepted": 3,
+      "coverage": 0.029411764705882353,
+      "high_error_fraction": 1.0,
+      "threshold": 0.7189085483551025
+    },
+    {
+      "accepted": 4,
+      "coverage": 0.0392156862745098,
+      "high_error_fraction": 1.0,
+      "threshold": 0.7549148201942444
+    },
+    {
+      "accepted": 5,
+      "coverage": 0.049019607843137254,
+      "high_error_fraction": 1.0,
+      "threshold": 0.7887663841247559
+    },
+    {
+      "accepted": 6,
+      "coverage": 0.058823529411764705,
+      "high_error_fraction": 1.0,
+      "threshold": 0.8697625398635864
+    },
+    {
+      "accepted": 7,
+      "coverage": 0.06862745098039216,
+      "high_error_fraction": 1.0,
+      "threshold": 2.1676833629608154
+    },
+    {
+      "accepted": 8,
+      "coverage": 0.0784313725490196,
+      "high_error_fraction": 0.875,
+      "threshold": 2.3044321537017822
+    },
+    {
+      "accepted": 9,
+      "coverage": 0.08823529411764706,
+      "high_error_fraction": 0.8888888888888888,
+      "threshold": 2.493123769760132
+    },
+    {
+      "accepted": 10,
+      "coverage": 0.09803921568627451,
+      "high_error_fraction": 0.9,
+      "threshold": 2.6408157348632812
+    },
+    {
+      "accepted": 11,
+      "coverage": 0.10784313725490197,
+      "high_error_fraction": 0.9090909090909091,
+      "threshold": 2.660414218902588
+    },
+    {
+      "accepted": 12,
+      "coverage": 0.11764705882352941,
+      "high_error_fraction": 0.9166666666666666,
+      "threshold": 2.6792800426483154
+    },
+    {
+      "accepted": 13,
+      "coverage": 0.12745098039215685,
+      "high_error_fraction": 0.9230769230769231,
+      "threshold": 2.745352029800415
+    },
+    {
+      "accepted": 14,
+      "coverage": 0.13725490196078433,
+      "high_error_fraction": 0.8571428571428571,
+      "threshold": 2.7584218978881836
+    },
+    {
+      "accepted": 15,
+      "coverage": 0.14705882352941177,
+      "high_error_fraction": 0.8,
+      "threshold": 2.8327765464782715
+    },
+    {
+      "accepted": 16,
+      "coverage": 0.1568627450980392,
+      "high_error_fraction": 0.75,
+      "threshold": 2.8694705963134766
+    },
+    {
+      "accepted": 17,
+      "coverage": 0.16666666666666666,
+      "high_error_fraction": 0.7058823529411765,
+      "threshold": 2.9019250869750977
+    },
+    {
+      "accepted": 18,
+      "coverage": 0.17647058823529413,
+      "high_error_fraction": 0.7222222222222222,
+      "threshold": 2.922363758087158
+    },
+    {
+      "accepted": 19,
+      "coverage": 0.18627450980392157,
+      "high_error_fraction": 0.7368421052631579,
+      "threshold": 2.9241011142730713
+    },
+    {
+      "accepted": 20,
+      "coverage": 0.19607843137254902,
+      "high_error_fraction": 0.7,
+      "threshold": 2.9311530590057373
+    },
+    {
+      "accepted": 21,
+      "coverage": 0.20588235294117646,
+      "high_error_fraction": 0.7142857142857143,
+      "threshold": 2.9401702880859375
+    },
+    {
+      "accepted": 22,
+      "coverage": 0.21568627450980393,
+      "high_error_fraction": 0.7272727272727273,
+      "threshold": 2.9691720008850098
+    },
+    {
+      "accepted": 23,
+      "coverage": 0.22549019607843138,
+      "high_error_fraction": 0.7391304347826086,
+      "threshold": 3.0007917881011963
+    },
+    {
+      "accepted": 24,
+      "coverage": 0.23529411764705882,
+      "high_error_fraction": 0.75,
+      "threshold": 3.004305839538574
+    },
+    {
+      "accepted": 25,
+      "coverage": 0.24509803921568626,
+      "high_error_fraction": 0.76,
+      "threshold": 3.0182135105133057
+    },
+    {
+      "accepted": 26,
+      "coverage": 0.2549019607843137,
+      "high_error_fraction": 0.7692307692307693,
+      "threshold": 3.059455394744873
+    },
+    {
+      "accepted": 27,
+      "coverage": 0.2647058823529412,
+      "high_error_fraction": 0.7777777777777778,
+      "threshold": 3.0713276863098145
+    },
+    {
+      "accepted": 28,
+      "coverage": 0.27450980392156865,
+      "high_error_fraction": 0.7857142857142857,
+      "threshold": 3.098609209060669
+    },
+    {
+      "accepted": 29,
+      "coverage": 0.28431372549019607,
+      "high_error_fraction": 0.7931034482758621,
+      "threshold": 3.1239240169525146
+    },
+    {
+      "accepted": 30,
+      "coverage": 0.29411764705882354,
+      "high_error_fraction": 0.8,
+      "threshold": 3.1335742473602295
+    },
+    {
+      "accepted": 31,
+      "coverage": 0.30392156862745096,
+      "high_error_fraction": 0.8064516129032258,
+      "threshold": 3.1638808250427246
+    },
+    {
+      "accepted": 32,
+      "coverage": 0.3137254901960784,
+      "high_error_fraction": 0.8125,
+      "threshold": 3.208136796951294
+    },
+    {
+      "accepted": 33,
+      "coverage": 0.3235294117647059,
+      "high_error_fraction": 0.8181818181818182,
+      "threshold": 3.262540340423584
+    },
+    {
+      "accepted": 34,
+      "coverage": 0.3333333333333333,
+      "high_error_fraction": 0.8235294117647058,
+      "threshold": 3.2743160724639893
+    },
+    {
+      "accepted": 35,
+      "coverage": 0.3431372549019608,
+      "high_error_fraction": 0.8285714285714286,
+      "threshold": 3.288094997406006
+    },
+    {
+      "accepted": 36,
+      "coverage": 0.35294117647058826,
+      "high_error_fraction": 0.8333333333333334,
+      "threshold": 3.3175876140594482
+    },
+    {
+      "accepted": 37,
+      "coverage": 0.3627450980392157,
+      "high_error_fraction": 0.8378378378378378,
+      "threshold": 3.342454671859741
+    },
+    {
+      "accepted": 38,
+      "coverage": 0.37254901960784315,
+      "high_error_fraction": 0.8421052631578947,
+      "threshold": 3.3554763793945312
+    },
+    {
+      "accepted": 39,
+      "coverage": 0.38235294117647056,
+      "high_error_fraction": 0.8461538461538461,
+      "threshold": 3.362118721008301
+    },
+    {
+      "accepted": 40,
+      "coverage": 0.39215686274509803,
+      "high_error_fraction": 0.825,
+      "threshold": 3.3630738258361816
+    },
+    {
+      "accepted": 41,
+      "coverage": 0.4019607843137255,
+      "high_error_fraction": 0.8292682926829268,
+      "threshold": 3.365814447402954
+    },
+    {
+      "accepted": 42,
+      "coverage": 0.4117647058823529,
+      "high_error_fraction": 0.8333333333333334,
+      "threshold": 3.36643648147583
+    },
+    {
+      "accepted": 43,
+      "coverage": 0.4215686274509804,
+      "high_error_fraction": 0.8372093023255814,
+      "threshold": 3.3861265182495117
+    },
+    {
+      "accepted": 44,
+      "coverage": 0.43137254901960786,
+      "high_error_fraction": 0.8409090909090909,
+      "threshold": 3.3870491981506348
+    },
+    {
+      "accepted": 45,
+      "coverage": 0.4411764705882353,
+      "high_error_fraction": 0.8444444444444444,
+      "threshold": 3.3895199298858643
+    },
+    {
+      "accepted": 46,
+      "coverage": 0.45098039215686275,
+      "high_error_fraction": 0.8478260869565217,
+      "threshold": 3.395623207092285
+    },
+    {
+      "accepted": 47,
+      "coverage": 0.46078431372549017,
+      "high_error_fraction": 0.851063829787234,
+      "threshold": 3.396263599395752
+    },
+    {
+      "accepted": 48,
+      "coverage": 0.47058823529411764,
+      "high_error_fraction": 0.8541666666666666,
+      "threshold": 3.4047658443450928
+    },
+    {
+      "accepted": 49,
+      "coverage": 0.4803921568627451,
+      "high_error_fraction": 0.8571428571428571,
+      "threshold": 3.4071812629699707
+    },
+    {
+      "accepted": 50,
+      "coverage": 0.49019607843137253,
+      "high_error_fraction": 0.86,
+      "threshold": 3.4112491607666016
+    },
+    {
+      "accepted": 51,
+      "coverage": 0.5,
+      "high_error_fraction": 0.8431372549019608,
+      "threshold": 3.4113776683807373
+    },
+    {
+      "accepted": 52,
+      "coverage": 0.5098039215686274,
+      "high_error_fraction": 0.8269230769230769,
+      "threshold": 3.4213125705718994
+    },
+    {
+      "accepted": 53,
+      "coverage": 0.5196078431372549,
+      "high_error_fraction": 0.8301886792452831,
+      "threshold": 3.43145489692688
+    },
+    {
+      "accepted": 54,
+      "coverage": 0.5294117647058824,
+      "high_error_fraction": 0.8333333333333334,
+      "threshold": 3.449678659439087
+    },
+    {
+      "accepted": 55,
+      "coverage": 0.5392156862745098,
+      "high_error_fraction": 0.8363636363636363,
+      "threshold": 3.465322494506836
+    },
+    {
+      "accepted": 56,
+      "coverage": 0.5490196078431373,
+      "high_error_fraction": 0.8214285714285714,
+      "threshold": 3.466830015182495
+    },
+    {
+      "accepted": 57,
+      "coverage": 0.5588235294117647,
+      "high_error_fraction": 0.8245614035087719,
+      "threshold": 3.4721529483795166
+    },
+    {
+      "accepted": 58,
+      "coverage": 0.5686274509803921,
+      "high_error_fraction": 0.8275862068965517,
+      "threshold": 3.472412347793579
+    },
+    {
+      "accepted": 59,
+      "coverage": 0.5784313725490197,
+      "high_error_fraction": 0.8305084745762712,
+      "threshold": 3.474199056625366
+    },
+    {
+      "accepted": 60,
+      "coverage": 0.5882352941176471,
+      "high_error_fraction": 0.8333333333333334,
+      "threshold": 3.477987766265869
+    },
+    {
+      "accepted": 61,
+      "coverage": 0.5980392156862745,
+      "high_error_fraction": 0.8360655737704918,
+      "threshold": 3.4869613647460938
+    },
+    {
+      "accepted": 62,
+      "coverage": 0.6078431372549019,
+      "high_error_fraction": 0.8387096774193549,
+      "threshold": 3.491205930709839
+    },
+    {
+      "accepted": 63,
+      "coverage": 0.6176470588235294,
+      "high_error_fraction": 0.8253968253968254,
+      "threshold": 3.503810405731201
+    },
+    {
+      "accepted": 64,
+      "coverage": 0.6274509803921569,
+      "high_error_fraction": 0.8125,
+      "threshold": 3.5436415672302246
+    },
+    {
+      "accepted": 65,
+      "coverage": 0.6372549019607843,
+      "high_error_fraction": 0.8,
+      "threshold": 3.5879383087158203
+    },
+    {
+      "accepted": 66,
+      "coverage": 0.6470588235294118,
+      "high_error_fraction": 0.803030303030303,
+      "threshold": 3.5903730392456055
+    },
+    {
+      "accepted": 67,
+      "coverage": 0.6568627450980392,
+      "high_error_fraction": 0.8059701492537313,
+      "threshold": 3.590541124343872
+    },
+    {
+      "accepted": 68,
+      "coverage": 0.6666666666666666,
+      "high_error_fraction": 0.8088235294117647,
+      "threshold": 3.5954859256744385
+    },
+    {
+      "accepted": 69,
+      "coverage": 0.6764705882352942,
+      "high_error_fraction": 0.8115942028985508,
+      "threshold": 3.6151411533355713
+    },
+    {
+      "accepted": 70,
+      "coverage": 0.6862745098039216,
+      "high_error_fraction": 0.8142857142857143,
+      "threshold": 3.630051374435425
+    },
+    {
+      "accepted": 71,
+      "coverage": 0.696078431372549,
+      "high_error_fraction": 0.8028169014084507,
+      "threshold": 3.702087879180908
+    },
+    {
+      "accepted": 72,
+      "coverage": 0.7058823529411765,
+      "high_error_fraction": 0.7916666666666666,
+      "threshold": 3.7510223388671875
+    },
+    {
+      "accepted": 73,
+      "coverage": 0.7156862745098039,
+      "high_error_fraction": 0.7945205479452054,
+      "threshold": 3.7822365760803223
+    },
+    {
+      "accepted": 74,
+      "coverage": 0.7254901960784313,
+      "high_error_fraction": 0.7972972972972973,
+      "threshold": 3.798880100250244
+    },
+    {
+      "accepted": 75,
+      "coverage": 0.7352941176470589,
+      "high_error_fraction": 0.8,
+      "threshold": 3.8063671588897705
+    },
+    {
+      "accepted": 76,
+      "coverage": 0.7450980392156863,
+      "high_error_fraction": 0.8026315789473685,
+      "threshold": 3.8217484951019287
+    },
+    {
+      "accepted": 77,
+      "coverage": 0.7549019607843137,
+      "high_error_fraction": 0.8051948051948052,
+      "threshold": 3.849601984024048
+    },
+    {
+      "accepted": 78,
+      "coverage": 0.7647058823529411,
+      "high_error_fraction": 0.8076923076923077,
+      "threshold": 3.8589930534362793
+    },
+    {
+      "accepted": 79,
+      "coverage": 0.7745098039215687,
+      "high_error_fraction": 0.810126582278481,
+      "threshold": 3.8593850135803223
+    },
+    {
+      "accepted": 80,
+      "coverage": 0.7843137254901961,
+      "high_error_fraction": 0.8125,
+      "threshold": 3.868323564529419
+    },
+    {
+      "accepted": 81,
+      "coverage": 0.7941176470588235,
+      "high_error_fraction": 0.8148148148148148,
+      "threshold": 3.923267126083374
+    },
+    {
+      "accepted": 82,
+      "coverage": 0.803921568627451,
+      "high_error_fraction": 0.8170731707317073,
+      "threshold": 3.9668667316436768
+    },
+    {
+      "accepted": 83,
+      "coverage": 0.8137254901960784,
+      "high_error_fraction": 0.8192771084337349,
+      "threshold": 3.9837591648101807
+    },
+    {
+      "accepted": 84,
+      "coverage": 0.8235294117647058,
+      "high_error_fraction": 0.8214285714285714,
+      "threshold": 4.026752948760986
+    },
+    {
+      "accepted": 85,
+      "coverage": 0.8333333333333334,
+      "high_error_fraction": 0.8235294117647058,
+      "threshold": 4.037912368774414
+    },
+    {
+      "accepted": 86,
+      "coverage": 0.8431372549019608,
+      "high_error_fraction": 0.8255813953488372,
+      "threshold": 4.0583720207214355
+    },
+    {
+      "accepted": 87,
+      "coverage": 0.8529411764705882,
+      "high_error_fraction": 0.8275862068965517,
+      "threshold": 4.05994176864624
+    },
+    {
+      "accepted": 88,
+      "coverage": 0.8627450980392157,
+      "high_error_fraction": 0.8295454545454546,
+      "threshold": 4.175349235534668
+    },
+    {
+      "accepted": 89,
+      "coverage": 0.8725490196078431,
+      "high_error_fraction": 0.8314606741573034,
+      "threshold": 4.2164306640625
+    },
+    {
+      "accepted": 90,
+      "coverage": 0.8823529411764706,
+      "high_error_fraction": 0.8333333333333334,
+      "threshold": 4.254568576812744
+    },
+    {
+      "accepted": 91,
+      "coverage": 0.8921568627450981,
+      "high_error_fraction": 0.8241758241758241,
+      "threshold": 4.2748122215271
+    },
+    {
+      "accepted": 92,
+      "coverage": 0.9019607843137255,
+      "high_error_fraction": 0.8260869565217391,
+      "threshold": 4.29660177230835
+    },
+    {
+      "accepted": 93,
+      "coverage": 0.9117647058823529,
+      "high_error_fraction": 0.8172043010752689,
+      "threshold": 4.309902667999268
+    },
+    {
+      "accepted": 94,
+      "coverage": 0.9215686274509803,
+      "high_error_fraction": 0.8191489361702128,
+      "threshold": 4.347898483276367
+    },
+    {
+      "accepted": 95,
+      "coverage": 0.9313725490196079,
+      "high_error_fraction": 0.8210526315789474,
+      "threshold": 4.3531975746154785
+    },
+    {
+      "accepted": 96,
+      "coverage": 0.9411764705882353,
+      "high_error_fraction": 0.8229166666666666,
+      "threshold": 4.371970176696777
+    },
+    {
+      "accepted": 97,
+      "coverage": 0.9509803921568627,
+      "high_error_fraction": 0.8247422680412371,
+      "threshold": 4.519032955169678
+    },
+    {
+      "accepted": 98,
+      "coverage": 0.9607843137254902,
+      "high_error_fraction": 0.826530612244898,
+      "threshold": 4.536509037017822
+    },
+    {
+      "accepted": 99,
+      "coverage": 0.9705882352941176,
+      "high_error_fraction": 0.8282828282828283,
+      "threshold": 4.554856300354004
+    },
+    {
+      "accepted": 100,
+      "coverage": 0.9803921568627451,
+      "high_error_fraction": 0.83,
+      "threshold": 4.897123336791992
+    },
+    {
+      "accepted": 101,
+      "coverage": 0.9901960784313726,
+      "high_error_fraction": 0.8316831683168316,
+      "threshold": 5.001291751861572
+    },
+    {
+      "accepted": 102,
+      "coverage": 1.0,
+      "high_error_fraction": 0.8333333333333334,
+      "threshold": 5.177461624145508
+    }
+  ],
+  "validation_rows": 102
+}

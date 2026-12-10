@@ -1,0 +1,206 @@
+{
+  "abort_behaviour": "stop_and_retain_incomplete_without_replacement",
+  "budget": {
+    "cpu_threads": 1,
+    "decisions": 0,
+    "evidence_bytes": 33554432,
+    "model_rows": 100000,
+    "teacher_queries": 0,
+    "updates": 96,
+    "wall_s": 120
+  },
+  "datasets": {
+    "test": [
+      {
+        "prior_use": "consumed",
+        "scenario_id": "5e08db59bcc37535a4b5baf1ca1f0d9185d292b94b7b82fcf0938c67c8267acf",
+        "seed": 19020,
+        "source_sha256": "f3e55665e98fa80b9c7fd3cf5a4e02011a372ce43f961a372afa2eb624765d66",
+        "trajectory_id": "13-off"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "635c2c6b059f051e1517359b2872374100e91aaff732065c5a1f4c4151e613c3",
+        "seed": 19020,
+        "source_sha256": "9b59f63af803207b7a2086147a03f68d7dc63e92264b4ab3b0d24780a58258ba",
+        "trajectory_id": "14-off"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "5e08db59bcc37535a4b5baf1ca1f0d9185d292b94b7b82fcf0938c67c8267acf",
+        "seed": 19020,
+        "source_sha256": "f199738d3a80ef37ae7e79ba7251bc232ccdf5be367eb403f0b6770c6fc21884",
+        "trajectory_id": "15-off"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "5e08db59bcc37535a4b5baf1ca1f0d9185d292b94b7b82fcf0938c67c8267acf",
+        "seed": 19020,
+        "source_sha256": "350b08c4851d81fcbab0ff1ed328e10664d19e9018863c7a93dec05fde128c46",
+        "trajectory_id": "16-off"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "5e08db59bcc37535a4b5baf1ca1f0d9185d292b94b7b82fcf0938c67c8267acf",
+        "seed": 19020,
+        "source_sha256": "f176ac0014564b5075ade3c30a19bb441cb46b0dfbb9a2a4bb12d8557728bf99",
+        "trajectory_id": "17-off"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "5e08db59bcc37535a4b5baf1ca1f0d9185d292b94b7b82fcf0938c67c8267acf",
+        "seed": 19020,
+        "source_sha256": "8042e85a9eb62b6aeadd1790ad5ce270cebe824bdba1906c35608e5da7af75e2",
+        "trajectory_id": "18-off"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "5e08db59bcc37535a4b5baf1ca1f0d9185d292b94b7b82fcf0938c67c8267acf",
+        "seed": 19020,
+        "source_sha256": "2132083f584f8d74c0c45bc9d032491a8e0f9e9c31b0dbc3fee8f05d41ff28de",
+        "trajectory_id": "19-off"
+      }
+    ],
+    "train": [
+      {
+        "prior_use": "consumed",
+        "scenario_id": "01339458c0fa02ef3f6f8c649c3566625db9ae75b2c95cc9c44392b7df7a0af4",
+        "seed": 207419,
+        "source_sha256": "e4a0757e1ad2030be9b053e4642c55ffee1cbf71fc78cb9dee78c37abd89f083",
+        "trajectory_id": "00-off"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "5d31bd105aca82008b8ba66cc03db37061e7a40870fc0550426557fe7209ba13",
+        "seed": 207419,
+        "source_sha256": "335875753c9f6ee7aea0d5364e449537cc313791a4b0357372cb297d2f8f53fd",
+        "trajectory_id": "02-off"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "cf05e7eccfcb08d0251f9acfbaaf1cea9c3900a6d1580e657b2cf237522ad9d0",
+        "seed": 207419,
+        "source_sha256": "eb1e7ee2907656a07e05915767ece8ec6bd54c938968f422f837cd581c55a92c",
+        "trajectory_id": "03-off"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "6f1951d51dc270480d0a36dd234b12d597a04de6218396ed15cb226c32294fb0",
+        "seed": 207419,
+        "source_sha256": "d7b2558573e87e4471c926478476e7f4faa1dddf7eefb4d2ed713ecd93d6ead5",
+        "trajectory_id": "04-off"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "ad9e7d996930ae8d37d4a3921e2844fc9a1ca5fdd4a97c6f09da4f22a4419dca",
+        "seed": 207419,
+        "source_sha256": "9c7d131a93d1e0c8e4d423dad6e1efd418c5c4d16311d6437fe86688508da7e3",
+        "trajectory_id": "05-off"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "04e7e9a9c87735379aed965511cfac8366695d4b26116c195a1b9e472335ff53",
+        "seed": 207419,
+        "source_sha256": "8ac9a8ae7d35070b942cb84555ae028efd3c94f65bf53abd1e3f642cf5f52f62",
+        "trajectory_id": "06-off"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "faac746deb03c9f087510394308359c77af31ad431be40f81446d9b1470df6fd",
+        "seed": 207419,
+        "source_sha256": "007b63556bb8b80942d133ebabbf9f71d61b989b0959c8e329fba1f8a6b55a58",
+        "trajectory_id": "07-off"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "a94d647e7de6fa9148239b9df6fc09844aa8c916462170d04a21f3581e6c7390",
+        "seed": 207419,
+        "source_sha256": "975c39d6fd80495438cffe0186f0488d6cd7b427f6991e259919ec6998936d97",
+        "trajectory_id": "08-off"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "5beadca0f9f5b811901ca1fc1269f4cfb858765cb647f6c924dddd154afb9ddd",
+        "seed": 207419,
+        "source_sha256": "8a7d87629b8e7211cbc609430fb4a2890c30f30887a520e9ede47037d7683312",
+        "trajectory_id": "09-off"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "01339458c0fa02ef3f6f8c649c3566625db9ae75b2c95cc9c44392b7df7a0af4",
+        "seed": 207419,
+        "source_sha256": "e5056782ddc570bade6f3cf190583d2769ff8b58618b360bc90f7fccc4812f9c",
+        "trajectory_id": "10-off"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "01339458c0fa02ef3f6f8c649c3566625db9ae75b2c95cc9c44392b7df7a0af4",
+        "seed": 207419,
+        "source_sha256": "72ba908da4eacb6c6f637ecb63915aa587a0f04661fd0f6f2fea21d07a1f3df5",
+        "trajectory_id": "11-off"
+      },
+      {
+        "prior_use": "consumed",
+        "scenario_id": "f535036a6c60c350cb3d1402b623f743c617c184a61cf56ba510753e2cff524a",
+        "seed": 207419,
+        "source_sha256": "0b820c63be57862391038c0067b7304dc672efdc28cd2a6fca31f234d1d4f994",
+        "trajectory_id": "12-off"
+      }
+    ],
+    "validation": [
+      {
+        "prior_use": "consumed",
+        "scenario_id": "7765497e2d5d254534f214bfa1af094c46ab06d79cf8d2b6aaa5f14434f17293",
+        "seed": 207422,
+        "source_sha256": "ab862517d543c1d3240d6d042e03cbe94c8888c2973f21f2010aac18769700c0",
+        "trajectory_id": "01-off"
+      }
+    ]
+  },
+  "diagnostic_reuse": true,
+  "hyperparameters": {
+    "batch_size": 8,
+    "ensemble_seeds": [
+      7,
+      19,
+      43
+    ],
+    "evaluation_stride": 4,
+    "horizons": [
+      1,
+      2,
+      3
+    ],
+    "learning_rate": 0.0003,
+    "maximum_error": 0.1,
+    "minimum_coverage": 0.5,
+    "one_step_pays_full_three_step_forward_budget": true,
+    "updates_per_member": 16
+  },
+  "method": "matched observed residual one-step and three-step ensemble diagnostic comparison",
+  "metrics": [
+    "per-horizon_teacher_forced_errors",
+    "per-horizon_open_loop_errors",
+    "conditional_interval_width_coverage",
+    "family_event_error",
+    "empirical_disagreement",
+    "coverage_error_tradeoff"
+  ],
+  "schema": "experimental-study-1",
+  "selection_rule": "fixed architecture and budgets; threshold from low-family validation only; no tuning on consumed test diagnostics",
+  "sources": {
+    "docs/phase-11/recorded-sensor-demo/catalogue.json": "ce69735af4d9411600d32ae1c880f9780e9b13b91c48c73a71c151b08b819bae",
+    "scripts/run-bounded-experimental-study.py": "cf1983fdc9c5c3893b9fa81fb0e596d2c67c5f76e9e92b690771d105c2316b8a",
+    "scripts/run-experimental-world-study.py": "5d2b14108befe7a1d82b19e271e4b78f17042d3931a86d9916036bed8d7481f9",
+    "training/kessel_experimental/__init__.py": "17efad5477a597d741a5b1e946ebd59a83762a3658ca971dac8c3f23249e792d",
+    "training/kessel_experimental/budget.py": "75c8361211bedbabdc146ae7f39202f3df27aedcd9a87500a0395dc87d5dabb1",
+    "training/kessel_experimental/contracts.py": "5439b512eee7364dd108d0edbdcb3f00149f7398dbfbc19a83d89c004d4d5580",
+    "training/kessel_experimental/qualification.py": "831793bad607ed20bc7d190b5f2632325ea9c41cd0a561c1fe22288f767c08bd",
+    "training/kessel_experimental/recordings.py": "30429cd56353c7fa4dad880ede29d3adff2e79a6a8be3a05fd408355531342f1",
+    "training/kessel_experimental/recurrent.py": "58ec2b5ae8201865c549f9b5a165280f4eb5f91ccfc190083dbfb8333a8bdbfd",
+    "training/kessel_experimental/scoring.py": "5cb4e02fcdde7ef6df70e7770cb00eea634a3eb0765038581687600b20315d82",
+    "training/kessel_experimental/world_study.py": "5ea9d7152539c996ffefc4faa79bcde061ef000f9640f829102a858ddee5e96f",
+    "training/kessel_training/wm_state.py": "a6239b83ba015fc9c6fc21a01e32915f68ac2d043da538a727dfa2fe01cdedce",
+    "training/uv.lock": "f2dd3cb4a9ab02677266e358ad17f875245daf56aa8330f2b7f61cef6390d50c"
+  }
+}
