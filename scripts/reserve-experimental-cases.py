@@ -8,6 +8,7 @@ import io
 import json
 from pathlib import Path
 import pickletools
+import re
 import struct
 import subprocess
 import time
@@ -21,6 +22,7 @@ def scan(seeds,baseline,shard=0,shards=1):
     started=time.monotonic();decoded=0;members=0;hits=[];files=[];seen={};aliases=[]
     patterns={seed:[str(seed).encode(),*[struct.pack(order+kind,seed if kind in ('i','q') else float(seed))
         for order in ('<','>') for kind in ('i','q','d','f')]] for seed in seeds}
+    tokens={seed:re.compile(rb'(?<![0-9.eE])(?:'+str(seed).encode()+b'|'+format(seed,'_').encode()+rb')(?![0-9])') for seed in seeds}
     def inspect(name,raw,depth=0):
         nonlocal decoded,members
         decoded+=len(raw);members+=1
@@ -38,8 +40,9 @@ def scan(seeds,baseline,shard=0,shards=1):
         # name and archive comment instead. Textual numbers use text encodings;
         # binary arrays retain both-endian integer/float searches.
         for seed,needles in patterns.items():
-            candidates=[needles[0],format(seed,'_').encode()] if text else needles
-            if str(seed) in name or (not container and any(needle in raw for needle in candidates)):
+            matched=(bool(tokens[seed].search(raw)) if text and any(n in raw for n in (needles[0],format(seed,'_').encode()))
+                     else False if text else any(needle in raw for needle in needles))
+            if str(seed) in name or (not container and matched):
                 hits.append(dict(seed=seed,path=name))
         if suffix=='.npy' and raw.startswith(b'\x93NUMPY'):
             width=2 if raw[6]==1 else 4;start=8+width

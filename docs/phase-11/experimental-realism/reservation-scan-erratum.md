@@ -30,3 +30,13 @@ one CPU thread. An assembler requires all four exact-scope receipts, checks thei
 union against every eligible baseline and local evidence path, and reserves only
 seeds with no occurrence in any shard. No path is omitted or chosen by outcome.
 All incomplete attempts remain recorded; no scenario was executed during audit.
+
+The four-shard byte scan completed over 8,353,959,770 decoded bytes and all
+2,775 eligible paths, but conservatively rejected every proposed seed. Inspection
+showed textual hits embedded in fractional mantissas, not integer seed tokens.
+The original complete empty reservation and shard bytes are retained in
+`reservation-byte-scan.zip`. The corrected text matcher requires numeric token
+boundaries, including underscored source literals, while binary/NumPy/pickle
+checks remain unchanged. It is rerun over the same complete scopes before any
+case execution. This corrects identity parsing, not a performance-based choice
+or a change to an experimental outcome.
