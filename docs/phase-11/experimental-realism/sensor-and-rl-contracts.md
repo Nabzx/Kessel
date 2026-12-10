@@ -1,5 +1,9 @@
 # Experimental sensing and RL correctness
 
+Historical first-stage sensing/oracle implementation. Follow-on calibration,
+fault-matrix, recurrent PPO and bounded studies are now complete in
+[the progress record](progress.md); their negative admission results stay failed.
+
 Refs #516–#521 and #526. These components are isolated prototypes. They are not
 connected to an admitted policy or forecast, and do not constitute qualification.
 

@@ -1,8 +1,10 @@
 # Untrained recurrent policy and sensor dynamics
 
-Refs #527, #528 and #539. ADR-0111 permits small CPU architecture tests. These
-networks have not been trained on a task or promoted to any runtime. Their
-existence does not demonstrate improved control or predictive accuracy.
+Historical architecture checks for #527, #528 and #539. ADR-0111 permits small
+CPU architecture tests. At this stage these networks had not been trained on a
+task or promoted. Later bounded fits are in [the world-model study](world-study/README.md)
+and [learning study](learning-study/README.md). Those studies still demonstrate
+no useful learned full cycle or successful new admission.
 
 `Normalisation` uses per-feature Welford counts, means and second moments from
 the declared training partition only. Invalid values do not fit the statistics;

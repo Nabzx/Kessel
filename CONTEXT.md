@@ -435,6 +435,22 @@ docs/phase-11/experimental-realism/README.md and realism-learning-roadmap.json.
 
 ADR-0111 permits bounded CPU unit checks of isolated untrained recurrent policy
 and observed sensor-dynamics prototypes. Training-only normalisation and causal
-memory are implemented, but recurrent PPO training and empirical comparisons
-remain open. Thirty of #504's fifty scoped tickets are merged; component checks
-do not establish task proficiency, calibrated uncertainty or fresh qualification.
+memory are implemented. The later studies below supersede the initial untrained
+prototype status; component checks alone establish no proficiency or admission.
+
+ADRs 0112/0113 complete #504's fifty scoped implementation/evaluation tickets.
+Seven scalar sensor component gates pass. The matched one-/three-step residual
+ensemble uses 96 updates, but its validation refusal gate fails. Nine equal-cost
+recurrent PPO arm/seed runs each use 512 training decisions; all validation
+selections prefer the untrained initial checkpoint, with no successful test cycle.
+The learning/comparison study uses 8,873 total loader decisions, 76 optimiser
+operations and one CPU thread. Matched model assistance demonstrates no benefit.
+Four newly reserved final cases replay exactly and satisfy declared invariants,
+but fail task and predictive qualification. No method inherits old admission.
+See docs/phase-11/experimental-realism/claims-and-promotion.md.
+
+ADR-0114 withholds unmeasured height errors for empty received range masks in a
+source-linked corrected inspection. It preserves raw executed reports, all
+weights, accepted/refused decisions, controls and failed gates. Final cases are
+now consumed. Machine calibration, useful learned full-task control, human
+visual reviews and publication remain separate open work.

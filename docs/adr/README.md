@@ -242,3 +242,12 @@ isolates fifty new research and implementation jobs from admitted runtime eviden
 
 [Recurrent prototype unit checks](0111-bounded-recurrent-prototype-unit-checks.md)
 bounds CPU checks of untrained observation-only policy and sensor dynamics modules.
+
+[Remaining realism studies](0112-bounded-completion-of-realism-studies.md) bounds
+the final twenty sensor, learning, comparison and qualification jobs.
+
+[Learning and replay allocation](0113-accounted-learning-and-independent-replay-budget.md)
+accounts for equal-cost arms, complete comparisons and independent final replay.
+
+[Empty received targets](0114-withhold-empty-received-height-errors.md) corrects
+unmeasured height-error inspection while preserving frozen runs and failed gates.

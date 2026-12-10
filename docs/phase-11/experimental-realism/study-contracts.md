@@ -1,5 +1,9 @@
 # Consumed evidence, partitions and bounded study contracts
 
+This records the initial contract/inventory stage. Later bounded studies and the
+separately audited final-case reservation are in [the completion record](progress.md).
+Those final cases are now consumed and their method qualification failed.
+
 Refs #537, #538, #545–#547 and #549. This work validates future study inputs and
 provides descriptive statistics. It executes no trainer, simulator or model.
 
