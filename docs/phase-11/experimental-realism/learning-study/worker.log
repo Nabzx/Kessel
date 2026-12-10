@@ -1,0 +1,1 @@
+{"complete": true, "cost": {"decisions": 8873, "updates": 76, "model_rows": 60096, "teacher_queries": 256, "wall_s": 29.720664749853313, "cpu_threads": 1}, "qualification": false, "evidence_bytes": 4110576}

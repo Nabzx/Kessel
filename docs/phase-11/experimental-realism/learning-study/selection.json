@@ -1,0 +1,56 @@
+[
+  {
+    "arm": "curriculum_shaping",
+    "seed": 7,
+    "selected": "initial",
+    "checkpoint": "curriculum_shaping-7.pt"
+  },
+  {
+    "arm": "curriculum_shaping",
+    "seed": 19,
+    "selected": "initial",
+    "checkpoint": "curriculum_shaping-19.pt"
+  },
+  {
+    "arm": "curriculum_shaping",
+    "seed": 43,
+    "selected": "initial",
+    "checkpoint": "curriculum_shaping-43.pt"
+  },
+  {
+    "arm": "no_curriculum",
+    "seed": 7,
+    "selected": "initial",
+    "checkpoint": "no_curriculum-7.pt"
+  },
+  {
+    "arm": "no_curriculum",
+    "seed": 19,
+    "selected": "initial",
+    "checkpoint": "no_curriculum-19.pt"
+  },
+  {
+    "arm": "no_curriculum",
+    "seed": 43,
+    "selected": "initial",
+    "checkpoint": "no_curriculum-43.pt"
+  },
+  {
+    "arm": "no_shaping",
+    "seed": 7,
+    "selected": "initial",
+    "checkpoint": "no_shaping-7.pt"
+  },
+  {
+    "arm": "no_shaping",
+    "seed": 19,
+    "selected": "initial",
+    "checkpoint": "no_shaping-19.pt"
+  },
+  {
+    "arm": "no_shaping",
+    "seed": 43,
+    "selected": "initial",
+    "checkpoint": "no_shaping-43.pt"
+  }
+]

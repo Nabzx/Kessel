@@ -1,0 +1,15 @@
+{
+  "scan_complete": false,
+  "requested": [
+    9000101,
+    9000127,
+    9000139,
+    9000161,
+    9000181,
+    9000193,
+    9000211,
+    9000233
+  ],
+  "reserved": [],
+  "error": "reservation scan incomplete: decoded=2631275546, members=7512, wall=118.484, path=.local/pytest-of-nabilshah/pytest-3/test_final_selection_is_immuta0/transaction-000008.pt!archive/.format_version"
+}

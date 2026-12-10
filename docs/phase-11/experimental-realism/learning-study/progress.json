@@ -1,0 +1,375 @@
+{
+  "phase": "rl",
+  "arm": "no_shaping",
+  "seed": 43,
+  "curves": [
+    {
+      "update": 0,
+      "decisions": 64,
+      "stage": "fill",
+      "training_return": -0.07611513137817383,
+      "raw_return": -0.07611513137817383,
+      "raw_terms": {
+        "delivered_kg": 0.0,
+        "spilled_kg": 218.92295001529936,
+        "effort_proxy_j": 25523.845192997895,
+        "slip_s": 0.0,
+        "elapsed_s": 6.400000000000004,
+        "collision_count": 0.0
+      },
+      "ppo": {
+        "minibatch_updates": 1,
+        "kl_stopped": false,
+        "neural_rows": 64,
+        "configuration": {
+          "gamma": 0.995,
+          "gae_lambda": 0.95,
+          "clip": 0.2,
+          "value_weight": 0.5,
+          "entropy_weight": 0.005,
+          "learning_rate": 0.0003,
+          "max_grad_norm": 0.5,
+          "target_kl": 0.03,
+          "epochs": 1,
+          "minibatch": 128
+        },
+        "burn_in": 4,
+        "records": [
+          {
+            "policy_loss": -2.4835269396561444e-09,
+            "value_loss": 0.0017037057550624013,
+            "kl": 0.0,
+            "entropy": 2.3836324214935303,
+            "gradient_norm": 2.9873411655426025,
+            "scored_rows": 48,
+            "burn_in_rows": 16
+          }
+        ]
+      },
+      "stage_event": null
+    },
+    {
+      "update": 1,
+      "decisions": 128,
+      "stage": "fill",
+      "training_return": -0.08229463547468185,
+      "raw_return": -0.08229463547468185,
+      "raw_terms": {
+        "delivered_kg": 0.0,
+        "spilled_kg": 240.56033931181813,
+        "effort_proxy_j": 25436.852951236193,
+        "slip_s": 0.0,
+        "elapsed_s": 6.400000000000006,
+        "collision_count": 0.0
+      },
+      "ppo": {
+        "minibatch_updates": 1,
+        "kl_stopped": false,
+        "neural_rows": 64,
+        "configuration": {
+          "gamma": 0.995,
+          "gae_lambda": 0.95,
+          "clip": 0.2,
+          "value_weight": 0.5,
+          "entropy_weight": 0.005,
+          "learning_rate": 0.0003,
+          "max_grad_norm": 0.5,
+          "target_kl": 0.03,
+          "epochs": 1,
+          "minibatch": 128
+        },
+        "burn_in": 4,
+        "records": [
+          {
+            "policy_loss": -7.450580596923828e-09,
+            "value_loss": 0.0009806971065700054,
+            "kl": 0.0,
+            "entropy": 2.2884373664855957,
+            "gradient_norm": 1.109750509262085,
+            "scored_rows": 48,
+            "burn_in_rows": 16
+          }
+        ]
+      },
+      "stage_event": null
+    },
+    {
+      "update": 2,
+      "decisions": 192,
+      "stage": "fill",
+      "training_return": -0.029341166839003563,
+      "raw_return": -0.029341166839003563,
+      "raw_terms": {
+        "delivered_kg": 0.0,
+        "spilled_kg": 52.36495870863598,
+        "effort_proxy_j": 52658.34762230971,
+        "slip_s": 0.0,
+        "elapsed_s": 6.399999999999933,
+        "collision_count": 0.0
+      },
+      "ppo": {
+        "minibatch_updates": 1,
+        "kl_stopped": false,
+        "neural_rows": 64,
+        "configuration": {
+          "gamma": 0.995,
+          "gae_lambda": 0.95,
+          "clip": 0.2,
+          "value_weight": 0.5,
+          "entropy_weight": 0.005,
+          "learning_rate": 0.0003,
+          "max_grad_norm": 0.5,
+          "target_kl": 0.03,
+          "epochs": 1,
+          "minibatch": 128
+        },
+        "burn_in": 4,
+        "records": [
+          {
+            "policy_loss": -9.934107758624577e-09,
+            "value_loss": 0.0008208919898606837,
+            "kl": 0.0,
+            "entropy": 2.314194679260254,
+            "gradient_norm": 1.9942396879196167,
+            "scored_rows": 48,
+            "burn_in_rows": 16
+          }
+        ]
+      },
+      "stage_event": null
+    },
+    {
+      "update": 3,
+      "decisions": 256,
+      "stage": "fill",
+      "training_return": -0.015116187743842602,
+      "raw_return": -0.015116187743842602,
+      "raw_terms": {
+        "delivered_kg": 0.0,
+        "spilled_kg": 2.4596216247105644,
+        "effort_proxy_j": 53781.30751494536,
+        "slip_s": 0.0,
+        "elapsed_s": 6.399999999999864,
+        "collision_count": 0.0
+      },
+      "ppo": {
+        "minibatch_updates": 1,
+        "kl_stopped": false,
+        "neural_rows": 64,
+        "configuration": {
+          "gamma": 0.995,
+          "gae_lambda": 0.95,
+          "clip": 0.2,
+          "value_weight": 0.5,
+          "entropy_weight": 0.005,
+          "learning_rate": 0.0003,
+          "max_grad_norm": 0.5,
+          "target_kl": 0.03,
+          "epochs": 1,
+          "minibatch": 128
+        },
+        "burn_in": 4,
+        "records": [
+          {
+            "policy_loss": 9.934107758624577e-09,
+            "value_loss": 0.0006846380420029163,
+            "kl": 0.0,
+            "entropy": 2.3510186672210693,
+            "gradient_norm": 1.761702299118042,
+            "scored_rows": 48,
+            "burn_in_rows": 16
+          }
+        ]
+      },
+      "stage_event": null
+    },
+    {
+      "update": 4,
+      "decisions": 320,
+      "stage": "fill",
+      "training_return": -5.014309883117676,
+      "raw_return": -5.014309883117676,
+      "raw_terms": {
+        "delivered_kg": 0.0,
+        "spilled_kg": 0.2085889197213362,
+        "effort_proxy_j": 48336.80668520948,
+        "slip_s": 0.0,
+        "elapsed_s": 6.399999999999865,
+        "collision_count": 1.0
+      },
+      "ppo": {
+        "minibatch_updates": 1,
+        "kl_stopped": false,
+        "neural_rows": 64,
+        "configuration": {
+          "gamma": 0.995,
+          "gae_lambda": 0.95,
+          "clip": 0.2,
+          "value_weight": 0.5,
+          "entropy_weight": 0.005,
+          "learning_rate": 0.0003,
+          "max_grad_norm": 0.5,
+          "target_kl": 0.03,
+          "epochs": 1,
+          "minibatch": 128
+        },
+        "burn_in": 4,
+        "records": [
+          {
+            "policy_loss": -3.973643103449831e-08,
+            "value_loss": 1.7301729917526245,
+            "kl": 0.0,
+            "entropy": 2.206494092941284,
+            "gradient_norm": 2.4478957653045654,
+            "scored_rows": 48,
+            "burn_in_rows": 16
+          }
+        ]
+      },
+      "stage_event": null
+    },
+    {
+      "update": 5,
+      "decisions": 384,
+      "stage": "fill",
+      "training_return": -0.026410233229398727,
+      "raw_return": -0.026410233229398727,
+      "raw_terms": {
+        "delivered_kg": 0.0,
+        "spilled_kg": 43.28477974466446,
+        "effort_proxy_j": 41438.521258884684,
+        "slip_s": 0.0,
+        "elapsed_s": 6.399999999999899,
+        "collision_count": 0.0
+      },
+      "ppo": {
+        "minibatch_updates": 1,
+        "kl_stopped": false,
+        "neural_rows": 64,
+        "configuration": {
+          "gamma": 0.995,
+          "gae_lambda": 0.95,
+          "clip": 0.2,
+          "value_weight": 0.5,
+          "entropy_weight": 0.005,
+          "learning_rate": 0.0003,
+          "max_grad_norm": 0.5,
+          "target_kl": 0.03,
+          "epochs": 1,
+          "minibatch": 128
+        },
+        "burn_in": 4,
+        "records": [
+          {
+            "policy_loss": -1.4901161193847656e-08,
+            "value_loss": 0.00045403846888802946,
+            "kl": 0.0,
+            "entropy": 2.5076892375946045,
+            "gradient_norm": 1.1927050352096558,
+            "scored_rows": 48,
+            "burn_in_rows": 16
+          }
+        ]
+      },
+      "stage_event": null
+    },
+    {
+      "update": 6,
+      "decisions": 448,
+      "stage": "fill",
+      "training_return": -0.028576666489243507,
+      "raw_return": -0.028576666489243507,
+      "raw_terms": {
+        "delivered_kg": 0.0,
+        "spilled_kg": 50.10836073575554,
+        "effort_proxy_j": 48666.42796571883,
+        "slip_s": 0.0,
+        "elapsed_s": 6.399999999999897,
+        "collision_count": 0.0
+      },
+      "ppo": {
+        "minibatch_updates": 1,
+        "kl_stopped": false,
+        "neural_rows": 64,
+        "configuration": {
+          "gamma": 0.995,
+          "gae_lambda": 0.95,
+          "clip": 0.2,
+          "value_weight": 0.5,
+          "entropy_weight": 0.005,
+          "learning_rate": 0.0003,
+          "max_grad_norm": 0.5,
+          "target_kl": 0.03,
+          "epochs": 1,
+          "minibatch": 128
+        },
+        "burn_in": 4,
+        "records": [
+          {
+            "policy_loss": 1.4901161193847656e-08,
+            "value_loss": 0.0003351329651195556,
+            "kl": 0.0,
+            "entropy": 2.196030378341675,
+            "gradient_norm": 1.6274690628051758,
+            "scored_rows": 48,
+            "burn_in_rows": 16
+          }
+        ]
+      },
+      "stage_event": null
+    },
+    {
+      "update": 7,
+      "decisions": 512,
+      "stage": "fill",
+      "training_return": -10.03867244720459,
+      "raw_return": -10.03867244720459,
+      "raw_terms": {
+        "delivered_kg": 0.0,
+        "spilled_kg": 88.01295540716303,
+        "effort_proxy_j": 32182.942167020414,
+        "slip_s": 0.0,
+        "elapsed_s": 6.279999999999929,
+        "collision_count": 2.0
+      },
+      "ppo": {
+        "minibatch_updates": 1,
+        "kl_stopped": false,
+        "neural_rows": 64,
+        "configuration": {
+          "gamma": 0.995,
+          "gae_lambda": 0.95,
+          "clip": 0.2,
+          "value_weight": 0.5,
+          "entropy_weight": 0.005,
+          "learning_rate": 0.0003,
+          "max_grad_norm": 0.5,
+          "target_kl": 0.03,
+          "epochs": 1,
+          "minibatch": 128
+        },
+        "burn_in": 4,
+        "records": [
+          {
+            "policy_loss": -0.0,
+            "value_loss": 1.043678641319275,
+            "kl": 0.0,
+            "entropy": 2.250239133834839,
+            "gradient_norm": 1.582215666770935,
+            "scored_rows": 48,
+            "burn_in_rows": 16
+          }
+        ]
+      },
+      "stage_event": null
+    }
+  ],
+  "cost": {
+    "decisions": 5509,
+    "updates": 72,
+    "model_rows": 14625,
+    "teacher_queries": 0,
+    "wall_s": 12.12026883289218,
+    "cpu_threads": 1
+  }
+}
