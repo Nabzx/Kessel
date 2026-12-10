@@ -12,3 +12,12 @@ bytes still have to match their Git blob identities. These changes avoid repeate
 work without excluding any distinct available evidence. The same 90-second,
 4 GiB decoded-byte and 100,000-member caps remain. No learning or qualification
 has consumed the proposed final cases before the corrected audit.
+
+The deduplicated scan also stopped at its unchanged wall cap, after examining
+1,411,394,315 decoded bytes and 9,942 members in 90.155 seconds. The incomplete
+receipt reserves no seeds. A second correction stops searching compressed
+payload bytes as though they were numeric metadata: all archive members, names
+and comments are still examined after decoding. Text uses decimal/underscored
+number encodings; binary arrays keep integer/float byte searches in both endian
+orders, including decoded Unicode/object NumPy metadata. This removes false
+compressed-byte coincidences and redundant work without dropping evidence.

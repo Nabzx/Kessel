@@ -31,11 +31,16 @@ def scan(seeds,baseline):
         if identity in seen:
             aliases.append(dict(path=name,identical_to=seen[identity],sha256=identity));return
         seen[identity]=name
-        # Conservative raw matching may reject an unrelated numeric occurrence;
-        # it can never silently certify a seed hidden in an examined byte stream.
-        for seed,needles in patterns.items():
-            if any(needle in raw for needle in needles):hits.append(dict(seed=seed,path=name))
         suffix=Path(name).suffix
+        container=(suffix in ('.zip','.npz','.pt') and raw.startswith(b'PK')) or suffix=='.gz'
+        text=suffix in ('.json','.jsonl','.py','.md','.txt') or name.endswith('[unicode]')
+        # Compressed bytes are not decoded seed metadata. Examine every member,
+        # name and archive comment instead. Textual numbers use text encodings;
+        # binary arrays retain both-endian integer/float searches.
+        for seed,needles in patterns.items():
+            candidates=[needles[0],format(seed,'_').encode()] if text else needles
+            if str(seed) in name or (not container and any(needle in raw for needle in candidates)):
+                hits.append(dict(seed=seed,path=name))
         if suffix=='.npy' and raw.startswith(b'\x93NUMPY'):
             width=2 if raw[6]==1 else 4;start=8+width
             size=int.from_bytes(raw[8:start],'little')
@@ -48,6 +53,7 @@ def scan(seeds,baseline):
                 inspect(name+'.pkl',raw[start+size:],depth+1)
         if suffix in ('.zip','.npz','.pt') and raw.startswith(b'PK'):
             with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                if z.comment:inspect(name+'[archive-comment]',z.comment,depth+1)
                 for info in z.infolist():
                     if info.file_size>96*1024**2:raise RuntimeError('reservation scan incomplete: large archive member')
                     if not info.is_dir():inspect(name+'!'+info.filename,z.read(info),depth+1)
