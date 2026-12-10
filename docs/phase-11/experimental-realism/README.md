@@ -3,16 +3,20 @@
 Fifty jobs are tracked under [#504](https://github.com/Nabzx/Kessel/issues/504) and
 in [the dependency ledger](../realism-learning-roadmap.json). ADR-0110 isolates
 new code from admitted methods and old source-bound evidence. This directory is
-diagnostic work, not a new qualification or machine deployment.
+diagnostic and bounded experimental work. The new method fails qualification;
+no new controller/model is admitted and no machine deployment is performed.
 
-Thirty tickets are merged through #555–#558; twenty remain. The current frontier
-includes recurrent PPO collection (#529), reward-exploit probes (#530), multi-step
-prediction (#540), ensemble diagnostics (#541), calibration (#522), the sensor
-fault matrix (#523), scenario coverage (#548) and deterministic probe replay
-(#551). See [the progress record](progress.md),
+All fifty scoped jobs are complete through #555–#558 and #560–#563. The seven
+sensor component gates pass, but the new RL screen has no useful full cycle,
+the new predictor refuses every forecast and useful model assistance is not
+demonstrated. Four final cases replay exactly but fail qualification. See
+[the progress record](progress.md), [component evidence](components/README.md),
+[world-model study](world-study/README.md), [learning study](learning-study/README.md),
+[claims and promotion requirements](claims-and-promotion.md),
 [sensor/PPO contracts](sensor-and-rl-contracts.md),
 [study contracts](study-contracts.md) and
-[untrained recurrent prototypes](recurrent-prototypes.md).
+[prototype architecture](recurrent-prototypes.md). Missing target-height errors
+are unavailable in the ADR-0114 corrected inspection; no gate or model is retuned.
 
 ## Mechanical fidelity decision: #505
 

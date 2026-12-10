@@ -1,5 +1,9 @@
 # Observed recurrent PPO execution
 
+The subsequent [bounded learning study](learning-study/README.md) executes the
+three arm/seed comparisons and final gate. This page retains the collector/update
+contract; correct execution did not yield a successful learned full cycle.
+
 Refs #529. `kessel_experimental.recurrent_ppo` collects observed numeric channels
 with fixed documented physical scales, masks invalid range cells and carries
 explicit previous-action/known bits and recurrent state. Neither phase nor

@@ -300,10 +300,13 @@
         41
       ],
       "kind": "task",
-      "status": "open",
+      "status": "complete",
       "number": 522,
       "database_id": 6903514492,
-      "linked": true
+      "linked": true,
+      "merged_pr": 560,
+      "verified_head": "cb5bb31a9d677d4954b96d8bfaad8b90c852016f",
+      "evidence": "docs/phase-11/experimental-realism/components/README.md"
     },
     {
       "index": 19,
@@ -317,10 +320,13 @@
         42
       ],
       "kind": "task",
-      "status": "open",
+      "status": "complete",
       "number": 523,
       "database_id": 6903515143,
-      "linked": true
+      "linked": true,
+      "merged_pr": 560,
+      "verified_head": "cb5bb31a9d677d4954b96d8bfaad8b90c852016f",
+      "evidence": "docs/phase-11/experimental-realism/components/README.md"
     },
     {
       "index": 20,
@@ -332,10 +338,13 @@
         18
       ],
       "kind": "task",
-      "status": "open",
+      "status": "complete",
       "number": 524,
       "database_id": 6903515835,
-      "linked": true
+      "linked": true,
+      "merged_pr": 560,
+      "verified_head": "cb5bb31a9d677d4954b96d8bfaad8b90c852016f",
+      "evidence": "docs/phase-11/experimental-realism/components/README.md"
     },
     {
       "index": 21,
@@ -415,10 +424,13 @@
         24
       ],
       "kind": "task",
-      "status": "open",
+      "status": "complete",
       "number": 529,
       "database_id": 6903519290,
-      "linked": true
+      "linked": true,
+      "merged_pr": 561,
+      "verified_head": "a5ff3faa84e92fc35e9a178f538b68cfccda583e",
+      "evidence": "docs/phase-11/experimental-realism/recurrent-ppo.md"
     },
     {
       "index": 26,
@@ -429,10 +441,13 @@
         21
       ],
       "kind": "task",
-      "status": "open",
+      "status": "complete",
       "number": 530,
       "database_id": 6903520030,
-      "linked": true
+      "linked": true,
+      "merged_pr": 563,
+      "verified_head": "7eb78eefc7e1006c4c45bc05d1fb26002aaef213",
+      "evidence": "docs/phase-11/experimental-realism/learning-study/README.md"
     },
     {
       "index": 27,
@@ -445,10 +460,13 @@
         42
       ],
       "kind": "task",
-      "status": "open",
+      "status": "complete",
       "number": 531,
       "database_id": 6903520611,
-      "linked": true
+      "linked": true,
+      "merged_pr": 563,
+      "verified_head": "7eb78eefc7e1006c4c45bc05d1fb26002aaef213",
+      "evidence": "docs/phase-11/experimental-realism/learning-study/README.md"
     },
     {
       "index": 28,
@@ -461,10 +479,13 @@
         42
       ],
       "kind": "task",
-      "status": "open",
+      "status": "complete",
       "number": 532,
       "database_id": 6903521302,
-      "linked": true
+      "linked": true,
+      "merged_pr": 563,
+      "verified_head": "7eb78eefc7e1006c4c45bc05d1fb26002aaef213",
+      "evidence": "docs/phase-11/experimental-realism/learning-study/README.md"
     },
     {
       "index": 29,
@@ -476,10 +497,13 @@
         43
       ],
       "kind": "task",
-      "status": "open",
+      "status": "complete",
       "number": 533,
       "database_id": 6903522021,
-      "linked": true
+      "linked": true,
+      "merged_pr": 563,
+      "verified_head": "7eb78eefc7e1006c4c45bc05d1fb26002aaef213",
+      "evidence": "docs/phase-11/experimental-realism/learning-study/README.md"
     },
     {
       "index": 30,
@@ -491,10 +515,13 @@
         29
       ],
       "kind": "task",
-      "status": "open",
+      "status": "complete",
       "number": 534,
       "database_id": 6903522721,
-      "linked": true
+      "linked": true,
+      "merged_pr": 563,
+      "verified_head": "7eb78eefc7e1006c4c45bc05d1fb26002aaef213",
+      "evidence": "docs/phase-11/experimental-realism/learning-study/README.md"
     },
     {
       "index": 31,
@@ -592,10 +619,13 @@
         42
       ],
       "kind": "task",
-      "status": "open",
+      "status": "complete",
       "number": 540,
       "database_id": 6903526625,
-      "linked": true
+      "linked": true,
+      "merged_pr": 562,
+      "verified_head": "c26647a5742bd589f72f0bc4517e18a87bcb73c4",
+      "evidence": "docs/phase-11/experimental-realism/world-study/README.md"
     },
     {
       "index": 37,
@@ -607,10 +637,13 @@
         43
       ],
       "kind": "task",
-      "status": "open",
+      "status": "complete",
       "number": 541,
       "database_id": 6903527305,
-      "linked": true
+      "linked": true,
+      "merged_pr": 562,
+      "verified_head": "c26647a5742bd589f72f0bc4517e18a87bcb73c4",
+      "evidence": "docs/phase-11/experimental-realism/world-study/README.md"
     },
     {
       "index": 38,
@@ -622,10 +655,13 @@
         37
       ],
       "kind": "task",
-      "status": "open",
+      "status": "complete",
       "number": 542,
       "database_id": 6903528062,
-      "linked": true
+      "linked": true,
+      "merged_pr": 562,
+      "verified_head": "c26647a5742bd589f72f0bc4517e18a87bcb73c4",
+      "evidence": "docs/phase-11/experimental-realism/world-study/README.md"
     },
     {
       "index": 39,
@@ -637,10 +673,13 @@
         19
       ],
       "kind": "task",
-      "status": "open",
+      "status": "complete",
       "number": 543,
       "database_id": 6903528697,
-      "linked": true
+      "linked": true,
+      "merged_pr": 562,
+      "verified_head": "c26647a5742bd589f72f0bc4517e18a87bcb73c4",
+      "evidence": "docs/phase-11/experimental-realism/world-study/README.md"
     },
     {
       "index": 40,
@@ -654,10 +693,13 @@
         42
       ],
       "kind": "task",
-      "status": "open",
+      "status": "complete",
       "number": 544,
       "database_id": 6903529364,
-      "linked": true
+      "linked": true,
+      "merged_pr": 563,
+      "verified_head": "7eb78eefc7e1006c4c45bc05d1fb26002aaef213",
+      "evidence": "docs/phase-11/experimental-realism/learning-study/README.md"
     },
     {
       "index": 41,
@@ -721,10 +763,13 @@
         41
       ],
       "kind": "task",
-      "status": "open",
+      "status": "complete",
       "number": 548,
       "database_id": 6903532016,
-      "linked": true
+      "linked": true,
+      "merged_pr": 560,
+      "verified_head": "cb5bb31a9d677d4954b96d8bfaad8b90c852016f",
+      "evidence": "docs/phase-11/experimental-realism/components/README.md"
     },
     {
       "index": 45,
@@ -753,10 +798,13 @@
         44
       ],
       "kind": "task",
-      "status": "open",
+      "status": "complete",
       "number": 550,
       "database_id": 6903533479,
-      "linked": true
+      "linked": true,
+      "merged_pr": 560,
+      "verified_head": "cb5bb31a9d677d4954b96d8bfaad8b90c852016f",
+      "evidence": "docs/phase-11/experimental-realism/components/README.md"
     },
     {
       "index": 47,
@@ -769,10 +817,13 @@
         45
       ],
       "kind": "task",
-      "status": "open",
+      "status": "complete",
       "number": 551,
       "database_id": 6903534138,
-      "linked": true
+      "linked": true,
+      "merged_pr": 560,
+      "verified_head": "cb5bb31a9d677d4954b96d8bfaad8b90c852016f",
+      "evidence": "docs/phase-11/experimental-realism/components/README.md"
     },
     {
       "index": 48,
@@ -784,10 +835,13 @@
         47
       ],
       "kind": "task",
-      "status": "open",
+      "status": "complete",
       "number": 552,
       "database_id": 6903534762,
-      "linked": true
+      "linked": true,
+      "merged_pr": 560,
+      "verified_head": "cb5bb31a9d677d4954b96d8bfaad8b90c852016f",
+      "evidence": "docs/phase-11/experimental-realism/components/README.md"
     },
     {
       "index": 49,
@@ -803,10 +857,13 @@
         47
       ],
       "kind": "task",
-      "status": "open",
+      "status": "complete",
       "number": 553,
       "database_id": 6903535490,
-      "linked": true
+      "linked": true,
+      "merged_pr": 563,
+      "verified_head": "7eb78eefc7e1006c4c45bc05d1fb26002aaef213",
+      "evidence": "docs/phase-11/experimental-realism/learning-study/README.md"
     },
     {
       "index": 50,
@@ -819,26 +876,29 @@
         49
       ],
       "kind": "task",
-      "status": "open",
+      "status": "complete",
       "number": 554,
       "database_id": 6903536144,
-      "linked": true
+      "linked": true,
+      "merged_pr": 563,
+      "verified_head": "7eb78eefc7e1006c4c45bc05d1fb26002aaef213",
+      "evidence": "docs/phase-11/experimental-realism/claims-and-promotion.md"
     }
   ],
   "parent_database_id": 6903500838,
   "summary": {
     "created": 50,
-    "complete": 30,
-    "remaining": 20,
-    "frontier": [
-      522,
-      523,
-      529,
-      530,
-      540,
-      541,
-      548,
-      551
-    ]
+    "complete": 50,
+    "remaining": 0,
+    "frontier": [],
+    "scientific_outcomes": {
+      "new_rl_full_task_proficiency": false,
+      "new_predictive_refusal_gate_passed": false,
+      "useful_model_control_benefit": false,
+      "new_method_qualification_passed": false,
+      "new_runtime_admission": false
+    },
+    "numerical_ci_tests": 418,
+    "stdlib_script_tests": 24
   }
 }
