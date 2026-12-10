@@ -59,6 +59,12 @@ complete audit/correction history remain retained.
 
 ## Remaining beyond these fifty scoped jobs
 
+The subsequent [#565 complete-cycle observed imitation study](cycle-imitation/README.md)
+finishes 240 updates and three aggregation collections within its frozen caps.
+All four independent validation candidates time out with no delivery. The final
+candidate carries 1,198 kg but does not finish the task. The reference succeeds;
+both conditional final seeds remain unused. No qualification or admission follows.
+
 Useful learned full-task control, successful new qualification, calibrated
 machine physics/sensing and actual field data remain unresolved. Changed methods
 need new source-bound plans and untouched final identities. See

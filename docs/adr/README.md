@@ -251,3 +251,7 @@ accounts for equal-cost arms, complete comparisons and independent final replay.
 
 [Empty received targets](0114-withhold-empty-received-height-errors.md) corrects
 unmeasured height-error inspection while preserving frozen runs and failed gates.
+
+[Complete-cycle observed imitation](0115-complete-cycle-observed-imitation.md)
+tests full-episode learned memory and training-only aggregation before further
+PPO, with validation-gated final queries and no inherited admission.
