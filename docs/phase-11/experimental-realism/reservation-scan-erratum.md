@@ -40,3 +40,11 @@ boundaries, including underscored source literals, while binary/NumPy/pickle
 checks remain unchanged. It is rerun over the same complete scopes before any
 case execution. This corrects identity parsing, not a performance-based choice
 or a change to an experimental outcome.
+
+The semantic scan completed its first three shards without any seed matches.
+Its fourth shard failed its time allowance while processing local test artifacts;
+it was not accepted. An unused compressed-container byte search was still being
+computed before its result was discarded. Removing that computation changes no
+identity semantics. The compatible scanner hashes are explicitly recorded so the
+three completed receipts stay untouched; only the incomplete shard is retried.
+The assembler additionally rejects any receipt over its time/byte/member caps.

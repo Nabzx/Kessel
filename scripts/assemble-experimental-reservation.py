@@ -12,11 +12,15 @@ OUT=ROOT/'docs/phase-11/experimental-realism'
 def main():
     parts=[json.loads((OUT/f'reservation-part-{i}.json').read_bytes()) for i in range(4)]
     first=parts[0];seen={}
+    compatible=json.loads((OUT/'compatible-reservation-scanners.json').read_bytes())['compatible_sha256']
+    compatible.append(hashlib.sha256((ROOT/'scripts/reserve-experimental-cases.py').read_bytes()).hexdigest())
     for i,part in enumerate(parts):
         if part['shard']!=i or part['shards']!=4 or not part['scan_complete'] or part['requested']!=first['requested'] or part['baseline_commit']!=first['baseline_commit']:
             raise ValueError('incomplete or mismatched reservation shard')
-        if part['scanner_sha256']!=hashlib.sha256((ROOT/'scripts/reserve-experimental-cases.py').read_bytes()).hexdigest():
+        if part['scanner_sha256'] not in compatible:
             raise ValueError('reservation scanner changed between shards')
+        if part['wall_s']>90 or part['decoded_bytes']>4*1024**3 or part['examined_members']>100000:
+            raise ValueError('reservation shard exceeded its resource cap')
         for file in part['files']:
             if file['path'] in seen:raise ValueError('reservation scopes overlap')
             seen[file['path']]=file['sha256']

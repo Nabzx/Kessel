@@ -1,0 +1,6 @@
+{
+  "compatible_sha256": [
+    "a416b756915840cf6c1f351bae4e34ee34f3b7967114c9a3ecdd14ec7b458d32"
+  ],
+  "reason": "identical token/array/pickle semantics; later version skips an unused compressed-container search"
+}

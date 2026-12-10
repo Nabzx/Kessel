@@ -40,7 +40,7 @@ def scan(seeds,baseline,shard=0,shards=1):
         # name and archive comment instead. Textual numbers use text encodings;
         # binary arrays retain both-endian integer/float searches.
         for seed,needles in patterns.items():
-            matched=(bool(tokens[seed].search(raw)) if text and any(n in raw for n in (needles[0],format(seed,'_').encode()))
+            matched=False if container else (bool(tokens[seed].search(raw)) if text and any(n in raw for n in (needles[0],format(seed,'_').encode()))
                      else False if text else any(needle in raw for needle in needles))
             if str(seed) in name or (not container and matched):
                 hits.append(dict(seed=seed,path=name))
